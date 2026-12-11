@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found - Social Fanout</title>
+    <meta name="robots" content="noindex,follow" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-32.png?v=relay-20261102" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png?v=relay-20261102" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#18201f" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f7f2ec;
+        --muted: #9aa5a2;
+        --line: rgba(245, 243, 238, 0.16);
+        --paper: #18201f;
+        --accent: #ff6f61;
+        --accent-soft: rgba(255, 111, 97, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          "Geist",
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      main {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 32px;
+      }
+
+      .panel {
+        width: min(100%, 620px);
+      }
+
+      .brand {
+        margin: 0 0 28px;
+        color: var(--accent);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 10ch;
+        font-size: clamp(42px, 8vw, 78px);
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      p {
+        margin: 22px 0 0;
+        max-width: 54ch;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0 16px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      a.primary {
+        border-color: transparent;
+        background: var(--accent);
+        color: #fff;
+      }
+
+      a:hover {
+        border-color: rgba(255, 111, 97, 0.4);
+        background: var(--accent-soft);
+      }
+
+      a.primary:hover {
+        background: #ff9188;
+      }
+    </style>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/brand-identity.css" />
+  </head>
+  <body>
+    <main>
+      <section class="panel" aria-labelledby="not-found-title">
+        <p class="brand sf-brand" role="img" aria-label="Social Fanout"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></p>
+        <h1 id="not-found-title">Page not found.</h1>
+        <p>
+          That link is not part of the current public surface. The API,
+          dashboard, and launch docs are still here.
+        </p>
+        <nav aria-label="Helpful links">
+          <a class="primary" href="/">Home</a>
+          <a href="/signup">Get started</a>
+          <a href="/faq">FAQ</a>
+          <a href="/quickstart">Quickstart</a>
+          <a href="/docs/api.md">API docs</a>
+          <a href="/health/ready">API readiness</a>
+          <a href="/login">Sign in</a>
+        </nav>
+      </section>
+    </main>
+  </body>
+</html>

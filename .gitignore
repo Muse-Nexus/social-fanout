@@ -1,0 +1,15 @@
+node_modules/
+data/
+.env
+.env.*
+!.env.example
+coverage/
+.DS_Store
+dist/
+# Local scratch dirs
+.spa-tmp/
+
+# Local tool state and compiled test helpers
+supabase/.temp/
+__pycache__/
+*.pyc

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>API Keys — Social Publisher</title><link rel="stylesheet" href="/dashboard/style.css" /></head>
+<body>
+  <nav class="sidebar">
+    <div class="logo">📡 Social Publisher</div>
+    <a href="/dashboard/">Overview</a><a href="/dashboard/api-keys" class="active">API Keys</a>
+    <a href="/dashboard/connections">Connections</a><a href="/dashboard/channels">Channels</a>
+    <a href="/dashboard/posts">Posts</a><a href="/dashboard/jobs">Jobs</a>
+    <a href="/dashboard/webhooks">Webhooks</a><a href="/dashboard/logs">Logs</a><a href="/docs/quickstart.md">Docs</a>
+  </nav>
+  <main class="content">
+    <h1>API Keys</h1>
+    <div class="card">
+      <h2>Your API Key</h2>
+      <p style="color:#666;font-size:14px;margin-bottom:16px">Use in Authorization header: <code>Bearer YOUR_KEY</code></p>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="password" id="key-display" placeholder="Enter your Social Fanout API key" />
+        <button class="btn btn-ghost" onclick="toggleKey()">Show</button>
+        <button class="btn btn-primary" onclick="saveKey()">Save</button>
+      </div>
+      <p id="key-status" style="font-size:13px;color:#666;margin-top:8px"></p>
+    </div>
+    <div class="card">
+      <h2>Test Connection</h2>
+      <button class="btn btn-primary" onclick="testConnection()">Test API Key</button>
+      <pre id="test-result" style="margin-top:16px;background:#0a0a0a;padding:16px;border-radius:8px;font-size:13px;display:none"></pre>
+    </div>
+  </main>
+  <script>
+    const keyInput = document.getElementById('key-display');
+    const saved = localStorage.getItem('sp_api_key') || '';
+    if (saved) keyInput.value = saved;
+    function toggleKey() { keyInput.type = keyInput.type === 'password' ? 'text' : 'password'; }
+    function saveKey() { localStorage.setItem('sp_api_key', keyInput.value.trim()); document.getElementById('key-status').textContent = '✅ Saved'; }
+    async function testConnection() {
+      const key = localStorage.getItem('sp_api_key') || '';
+      const result = document.getElementById('test-result');
+      result.style.display = 'block'; result.textContent = 'Testing...';
+      try {
+        const res = await fetch('/v1/accounts', { headers: { 'Authorization': `Bearer ${key}` } });
+        result.textContent = JSON.stringify(await res.json(), null, 2);
+      } catch (e) { result.textContent = `Error: ${e.message}`; }
+    }
+  </script>
+</body></html>

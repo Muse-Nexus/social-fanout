@@ -1,0 +1,40 @@
+{
+  "name": "socialfanout-mcp",
+  "version": "0.1.7",
+  "mcpName": "io.github.Muse-Nexus/socialfanout-mcp",
+  "description": "Local MCP server for Social Fanout — a focused, zero-dependency toolset for publishing, scheduling, and reviewing post history over the Social Fanout REST API.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "social-media",
+    "social-publishing",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "bluesky",
+    "social-fanout"
+  ],
+  "homepage": "https://socialfanout.com/quickstart?ref=g1-npm",
+  "bugs": {
+    "url": "https://socialfanout.com"
+  },
+  "license": "MIT",
+  "author": "Muse Nexus",
+  "type": "module",
+  "bin": {
+    "socialfanout-mcp": "bin/socialfanout-mcp.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  }
+}

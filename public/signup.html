@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get Started - socialfanout.com</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'"
+    />
+    <meta
+      name="description"
+      content="Create a socialfanout.com API key for REST and local MCP social publishing across connected and approved destinations."
+    />
+    <meta
+      name="robots"
+      content="index,follow,max-snippet:-1,max-image-preview:large"
+    />
+    <link rel="canonical" href="https://socialfanout.com/signup" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="https://socialfanout.com/signup.md"
+    />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-32.png?v=relay-20261102" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png?v=relay-20261102" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+    <script src="/attribution.js"></script>
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta property="og:title" content="Get Started with socialfanout.com" />
+    <meta
+      property="og:description"
+      content="Create an API key for REST and local MCP social publishing through connected, approved destinations."
+    />
+    <meta property="og:url" content="https://socialfanout.com/signup" />
+    <meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Social Fanout branches one API call to connected and approved social destinations." />
+    <meta property="fb:app_id" content="1336771441751912" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Get Started with socialfanout.com" />
+    <meta
+      name="twitter:description"
+      content="Create an API key for REST and local MCP social publishing through connected, approved destinations."
+    />
+    <meta name="twitter:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <meta name="twitter:image:alt" content="Social Fanout branches one API call to connected and approved social destinations." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Get Started with socialfanout.com",
+        "url": "https://socialfanout.com/signup",
+        "description": "Create a socialfanout.com API key for REST and local MCP social publishing."
+      }
+    </script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --cream: #18201f;
+        --cream-light: #202827;
+        --espresso: #18201f;
+        --terracotta: #ff6f61;
+        --warm-brown: #d8d2ca;
+        --tan: #9aa5a2;
+        --border: rgba(26, 22, 18, 0.1);
+        --bg: var(--cream);
+        --surface: var(--cream-light);
+        --accent: var(--terracotta);
+        --text: var(--espresso);
+        --muted: var(--tan);
+        --green: #258344;
+        --red: #b42318;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+      .logo {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 40px;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 40px;
+        width: 100%;
+        max-width: 520px;
+      }
+      h1 {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 32px;
+      }
+      .steps {
+        display: flex;
+        gap: 0;
+        margin-bottom: 32px;
+      }
+      .step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+      }
+      .step::after {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        width: 100%;
+        height: 1px;
+        background: var(--border);
+        z-index: 0;
+      }
+      .step:last-child::after {
+        display: none;
+      }
+      .step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 6px;
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s;
+      }
+      .step.active .step-num {
+        background: var(--accent);
+        color: #fff;
+      }
+      .step.done .step-num {
+        background: var(--green);
+        color: #fff;
+      }
+      .step-label {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .step.active .step-label {
+        color: var(--text);
+      }
+
+      /* panels */
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+        color: var(--warm-brown);
+      }
+      input[type="email"],
+      input[type="text"] {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 11px 14px;
+        color: var(--text);
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      input:focus {
+        border-color: var(--accent);
+      }
+      :where(a, button, input, select, textarea):focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .field {
+        margin-bottom: 20px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 13px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+        box-sizing: border-box;
+        transition: all 0.2s;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        filter: brightness(1.1);
+      }
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 111, 97, 0.06);
+      }
+      .or-divider {
+        margin: 18px 0 12px;
+        font-weight: 600;
+        opacity: 0.75;
+      }
+      .intent-trust {
+        border: 1px solid rgba(47, 183, 168, 0.35);
+        border-radius: 10px;
+        background: rgba(47, 183, 168, 0.07);
+        color: var(--warm-brown);
+        font-size: 13px;
+        line-height: 1.55;
+        margin: 0 0 22px;
+        padding: 12px 14px;
+      }
+      .intent-trust strong {
+        color: var(--text);
+        display: block;
+        margin-bottom: 3px;
+      }
+      .intent-trust a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      body.paid-intent #free-start-block {
+        display: none;
+      }
+      .err {
+        color: var(--red);
+        font-size: 13px;
+        margin-top: 10px;
+        display: none;
+      }
+      .err.show {
+        display: block;
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      /* plan selector */
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .plan-opt {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        width: 100%;
+        font: inherit;
+        text-align: left;
+      }
+      .plan-opt:hover {
+        border-color: rgba(255, 111, 97, 0.35);
+      }
+      .plan-opt.selected {
+        border-color: var(--accent);
+        background: rgba(255, 111, 97, 0.08);
+      }
+      .plan-opt.founder {
+        position: relative;
+        border-color: rgba(47, 183, 168, 0.5);
+        background: rgba(47, 183, 168, 0.08);
+      }
+      .plan-opt.founder::after {
+        position: absolute;
+        top: -9px;
+        right: 10px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #2fb7a8;
+        color: var(--cream);
+        content: "Founder rate";
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+      .plan-opt.founder.selected {
+        border-color: #2fb7a8;
+        box-shadow: 0 0 0 1px rgba(47, 183, 168, 0.2);
+      }
+      .plan-opt .name {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .plan-opt .price {
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .plan-opt .price span {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .plan-opt .perks {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      #annual-cadence button, #annual-use-monthly {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--warm-brown);
+        font: inherit;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      #annual-cadence button[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: rgba(255, 111, 97, 0.08);
+        font-weight: 600;
+      }
+      #annual-policy, #annual-details, .plan-opt .price { overflow-wrap: anywhere; }
+      #annual-use-monthly { margin-bottom: 16px; }
+
+      /* existing-key upgrade picker */
+      .key-picker {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 20px;
+      }
+      .key-picker legend {
+        padding: 0 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--warm-brown);
+      }
+      .key-picker .sub {
+        margin-bottom: 10px;
+      }
+      .key-option {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 10px;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin: 0 0 8px;
+        cursor: pointer;
+      }
+      .key-option:has(input:checked) {
+        border-color: var(--accent);
+        background: rgba(255, 111, 97, 0.08);
+      }
+      .key-option input {
+        grid-row: span 2;
+        accent-color: var(--accent);
+      }
+      .key-option-name {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .key-option-meta {
+        font-size: 12px;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .plan-notice {
+        border: 1px solid var(--accent);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .plan-notice a {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* success key display */
+      .api-key-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-family: monospace;
+        font-size: 13px;
+        word-break: break-all;
+        margin-bottom: 16px;
+        color: var(--green);
+        position: relative;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: var(--border);
+        border: none;
+        border-radius: 4px;
+        color: var(--text);
+        font-size: 11px;
+        padding: 4px 8px;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background: var(--accent);
+      }
+      .warning {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 13px;
+        color: #fca5a5;
+        margin-bottom: 20px;
+      }
+
+      .divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 24px 0;
+      }
+      .back-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .back-link a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      /* spinner */
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+      }
+      @media (max-width: 560px) {
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          padding: 28px 22px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/island-dusk.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/inked-auth.css" />
+    <link rel="stylesheet" href="/brand-identity.css" />
+  </head>
+  <body class="inked-auth">
+    <a class="logo inked-wordmark sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a>
+
+    <div class="card">
+      <div class="steps">
+        <div class="step active" id="step1">
+          <div class="step-num">1</div>
+          <div class="step-label">Plan</div>
+        </div>
+        <div class="step" id="step2">
+          <div class="step-num">2</div>
+          <div class="step-label">Checkout (paid)</div>
+        </div>
+        <div class="step" id="step3">
+          <div class="step-num">3</div>
+          <div class="step-label">Connect</div>
+        </div>
+      </div>
+
+      <!-- Panel 1: Choose plan -->
+      <div class="panel active" id="panel1">
+        <h1 id="signup-heading">Pick your plan</h1>
+        <p class="sub" id="signup-subhead">
+          Try everything free for 7 days first, with no card. After the trial,
+          posting pauses until you pick a plan. Your keys and connected
+          accounts stay.
+        </p>
+        <div id="free-start-block">
+          <a class="btn btn-primary" href="/start">
+            Start your 7-day trial →
+          </a>
+          <p class="sub or-divider">
+            Already know what you need? Choose a plan:
+          </p>
+        </div>
+        <fieldset id="annual-cadence" class="key-picker" hidden>
+          <legend>Billing frequency</legend>
+          <button type="button" id="cadence-month" onclick="selectCadence('month')" aria-pressed="true">Monthly</button>
+          <button type="button" id="cadence-year" onclick="selectCadence('year')" aria-pressed="false">Yearly</button>
+        </fieldset>
+        <p id="annual-details" class="sub" role="status" hidden></p>
+        <p id="annual-policy" class="sub" hidden></p>
+        <button type="button" id="annual-use-monthly" onclick="selectCadence('month')" hidden>Choose monthly billing instead</button>
+        <div class="plans">
+          <button
+            type="button"
+            class="plan-opt selected"
+            id="plan-builder"
+            onclick="selectPlan('builder')"
+          >
+            <div class="name">Builder</div>
+            <div class="price" id="price-builder">$5.99<span>/mo</span></div>
+            <div class="perks">
+              Every available destination · 3,000 destination publishes a month
+            </div>
+          </button>
+          <button type="button" class="plan-opt" id="plan-pro" onclick="selectPlan('pro')">
+            <div class="name">Pro</div>
+            <div class="price" id="price-pro">$7.99<span>/mo</span></div>
+            <div class="perks">
+              Everything in Builder · comments, replies and messages
+            </div>
+          </button>
+        </div>
+        <p class="sub">
+          Need custom volume or onboarding? Scale is available by
+          <a href="mailto:hello@socialfanout.com?subject=Social%20Fanout%20Scale%20inquiry">contact</a>.
+        </p>
+        <p class="sub">
+          Both plans include the dashboard, the REST API and MCP for AI
+          agents. Comments and messages work with Facebook Pages and Instagram
+          today. Pro can also add one automatic first comment, up to 2,000 characters, to a post sent only to one Facebook Page, after you connect Facebook Comments for that Page. It works on a text post published right away, or on an uploaded JPEG or PNG image published right away or scheduled to go live within 3 days of upload. If the comment can't be sent, your post stays up. X includes 100 text-only posts per API key per UTC month; X
+          posts containing links use prepaid Link Packs (40 linked posts for
+          $10).
+        </p>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@example.com" />
+        </div>
+        <!-- Carries a ?promo= code from a link. -->
+        <input type="hidden" id="promo-code" value="" />
+        <p class="sub">
+          For paid plans, Stripe shows the exact recurring price, promotion,
+          and billing terms before payment. No charge is submitted on this page.
+        </p>
+        <p class="plan-notice" id="checkout-existing-plan" role="status" hidden></p>
+        <fieldset
+          class="key-picker"
+          id="checkout-key-picker"
+          aria-describedby="checkout-key-help"
+          hidden
+        >
+          <legend>Choose the key to upgrade</legend>
+          <p class="sub" id="checkout-key-help">
+            You have more than one key that can be upgraded. The key you
+            choose keeps its secret, its connected accounts, and its history.
+            No new key is created.
+          </p>
+          <div id="checkout-key-options"></div>
+        </fieldset>
+        <button
+          class="btn btn-ghost"
+          id="checkout-button"
+          onclick="goCheckout()"
+        >
+          Continue to payment →
+        </button>
+        <div class="err" id="err1"></div>
+        <div class="back-link">
+          <a href="/">← Back to home</a> ·
+          <a id="account-link" href="/login.html">Sign in</a> ·
+          <a href="mailto:hello@socialfanout.com">Need help?</a>
+        </div>
+      </div>
+
+      <!-- Panel 2: Processing / Stripe redirect -->
+      <div class="panel" id="panel2">
+        <h1>Redirecting to checkout…</h1>
+        <p class="sub">
+          You'll be sent to Stripe to review the price and complete payment.
+          Your selected key is upgraded after checkout is confirmed.
+        </p>
+        <p class="sub" id="checkout-key-summary" hidden></p>
+        <div style="text-align: center; margin: 32px 0">
+          <div
+            class="spinner"
+            style="margin: 0 auto; width: 32px; height: 32px; border-width: 3px"
+          ></div>
+        </div>
+        <div class="err" id="err2"></div>
+      </div>
+
+      <!-- Panel 3: Success — show API key + connect accounts -->
+      <div class="panel" id="panel3">
+        <h1 id="checkout-heading">Confirming your checkout…</h1>
+        <p class="sub" id="checkout-status" role="status" aria-live="polite">
+          Checking payment and the key attached to this checkout.
+        </p>
+        <div class="warning" id="key-warning" hidden>⚠ Save this key in your password manager. It cannot be retrieved from the server.</div>
+        <div class="api-key-box" id="key-display" hidden>
+          <span id="key-value"></span>
+          <button class="copy-btn" onclick="copyKey()">Copy</button>
+        </div>
+        <div class="err" id="err3"></div>
+        <button type="button" class="btn btn-ghost" id="checkout-retry" onclick="provisionKey(params.get('session_id'))" hidden>Check checkout again</button>
+        <div id="connection-setup" hidden>
+        <hr class="divider" />
+        <p
+          style="
+            font-size: 14px;
+            color: var(--warm-brown);
+            margin-bottom: 16px;
+            font-weight: 600;
+          "
+        >
+          Connect your social accounts
+        </p>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 20px">
+          OAuth providers ask you to confirm this key in your signed-in account
+          before provider authorization. Bluesky App Passwords and Discord
+          webhooks are entered in the dashboard's Publishing setup. Provider
+          approval and account-specific permissions still apply.
+        </p>
+        <div
+          id="platform-grid"
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 24px;
+          "
+        ></div>
+        </div>
+        <a href="/dashboard" class="btn btn-primary" onclick="selectConfirmedKeyForDashboard()">Open Dashboard →</a>
+        <p class="back-link"><a href="/quickstart">Validate your first post with the quickstart →</a></p>
+        <div class="back-link">
+          <a href="mailto:hello@socialfanout.com">Need help getting set up?</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API = "";
+      let selectedPlan = "builder";
+      let selectedCadence = new URLSearchParams(location.search).get("cadence") === "year" ? "year" : "month";
+      let annualAvailability = null;
+      let annualCheckPending = false;
+      let annualRequestVersion = 0;
+      const PLAN_PRICES = { builder: "$5.99", pro: "$7.99" };
+      let apiKey = "";
+      let apiKeyId = "";
+      let confirmedUserId = "";
+      let confirmedKeyPrefix = "";
+      let confirmedAccess = false;
+      let checkoutPending = false;
+      let provisionPending = false;
+      // Free keys offered in the upgrade picker, scoped to one signed-in user.
+      let upgradeKeyChoice = null;
+      let upgradeKeyRadios = [];
+
+      // Check if returning from Stripe checkout
+      const params = new URLSearchParams(location.search);
+      if (params.get("checkout") === "success") {
+        const sessionId = params.get("session_id");
+        if (!hasFreshAccountSession()) {
+          const next =
+            location.pathname +
+            "?checkout=success&session_id=" +
+            encodeURIComponent(sessionId || "");
+          location.replace(
+            "/login.html?next=" + encodeURIComponent(next),
+          );
+        } else {
+          showPanel(3);
+          if (sessionId) {
+            provisionKey(sessionId);
+          } else {
+            document.getElementById("checkout-heading").textContent = "Checkout could not be confirmed";
+            document.getElementById("checkout-status").textContent = "Open your dashboard to check your plan, or return using the complete checkout link.";
+            showErr(
+              document.getElementById("err3"),
+              "Stripe returned without a checkout session id. Please contact support.",
+            );
+          }
+        }
+      } else if (params.get("checkout") === "cancelled") {
+        showErr(
+          document.getElementById("err1"),
+          "Checkout was cancelled. Pick a plan when you are ready.",
+        );
+      }
+
+      // Pre-select plan from URL
+      const planParam = params.get("plan");
+      const promoParam =
+        params.get("promo") ||
+        params.get("coupon") ||
+        params.get("promotionCode");
+      const normalizedPromo = promoParam
+        ? promoParam.trim().toUpperCase()
+        : "";
+
+      function resolveSignupIntent(requestedPlan, requestedPromo) {
+        const explicitPlan = ["builder", "pro"].includes(
+          requestedPlan,
+        )
+          ? requestedPlan
+          : null;
+        // This code is no longer offered; the server drops it too.
+        const promotion = requestedPromo === "RIDEORDIE" ? "" : requestedPromo;
+
+        return {
+          plan: explicitPlan || "builder",
+          promotion,
+          paidIntent: explicitPlan !== null,
+        };
+      }
+
+      const signupIntent = resolveSignupIntent(planParam, normalizedPromo);
+      selectPlan(signupIntent.plan, selectedCadence === "year" ? "" : signupIntent.promotion);
+      setTimeout(() => { void refreshAnnualAvailability(); }, 0);
+      if (signupIntent.paidIntent) {
+        document.body.classList.add("paid-intent");
+        updateSignupPlanCopy();
+      }
+      // Auth return only restores this page. Stripe is reached from the
+      // visitor's deliberate checkout click below.
+
+      // Already signed in? The footer link is their way out of the wizard.
+      if (hasFreshAccountSession()) {
+        const payload = jwtPayload(localStorage.getItem("spa_sb_token") || "");
+        if (payload?.email) document.getElementById("email").value = payload.email;
+        const accountLink = document.getElementById("account-link");
+        accountLink.href = "/dashboard";
+        accountLink.textContent = "Open my dashboard";
+      }
+
+      function signupBeacon(name) {
+        window.SFTelemetry?.beacon(name, {
+          variant: "signup-v1",
+          plan: selectedPlan,
+        });
+      }
+
+      let signupViewRecorded = false;
+      function recordSignupView() {
+        if (signupViewRecorded || !window.SFTelemetry || !window.SFConsent?.allowed()) return;
+        signupViewRecorded = true;
+        signupBeacon("signup_view");
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", recordSignupView);
+      else recordSignupView();
+      window.addEventListener?.("sf-consent-change", recordSignupView);
+
+      function selectPlan(plan, promotionCode = "") {
+        if (checkoutPending || annualCheckPending) return;
+        selectedPlan = plan;
+        if (promotionCode) {
+          document.getElementById("promo-code").value = promotionCode;
+        }
+        document
+          .getElementById("plan-builder")
+          .classList.toggle("selected", plan === "builder");
+        document
+          .getElementById("plan-pro")
+          .classList.toggle("selected", plan === "pro");
+        updateSignupPlanCopy();
+      }
+
+      function validAnnualAvailability(value) {
+        return value?.available === true && value.currency === "usd" &&
+          value.policy?.renewal === "year" && value.policy.termsPath === "/terms" &&
+          [value.policy.version, value.policy.cancellation, value.policy.refunds].every(text => typeof text === "string" && text.trim() && text.length <= 1000) &&
+          ["builder", "pro"].every(plan => Number.isSafeInteger(value.plans?.[plan]?.amount) && value.plans[plan].amount > 0 && /^[a-f0-9]{64}$/.test(value.plans[plan].offerId));
+      }
+
+      async function refreshAnnualAvailability() {
+        const requestVersion = ++annualRequestVersion;
+        const controller = new AbortController();
+        let timer;
+        try {
+          const data = await Promise.race([
+            (async () => {
+              const response = await fetch(API + "/v1/billing/annual-availability", { cache: "no-store", signal: controller.signal });
+              const payload = await response.json();
+              return response.ok && payload.ok ? payload.annual : null;
+            })(),
+            new Promise((_, reject) => {
+              timer = setTimeout(() => { controller.abort(); reject(new Error("Availability timed out")); }, 10000);
+            }),
+          ]);
+          if (requestVersion !== annualRequestVersion) return annualAvailability;
+          annualAvailability = validAnnualAvailability(data) ? data : null;
+        } catch { if (requestVersion !== annualRequestVersion) return annualAvailability; annualAvailability = null; }
+        finally { clearTimeout(timer); }
+        updateSignupPlanCopy();
+        return annualAvailability;
+      }
+
+      function selectCadence(cadence) {
+        if (checkoutPending || annualCheckPending || !["month", "year"].includes(cadence)) return;
+        if (cadence === "year" && !annualAvailability) return;
+        selectedCadence = cadence;
+        if (cadence === "year") document.getElementById("promo-code").value = "";
+        updateSignupPlanCopy();
+      }
+
+      function annualMoney(amount) { return "$" + (amount / 100).toFixed(2); }
+
+      function updateSignupPlanCopy() {
+        const customPromotion = Boolean(
+          document.getElementById("promo-code").value.trim(),
+        );
+        const paidIntent = ["builder", "pro"].includes(params.get("plan"));
+        const plan = selectedPlan === "pro" ? "Pro" : "Builder";
+        const annual = selectedCadence === "year";
+        const offer = annualAvailability?.plans[selectedPlan];
+        const price = annual && offer ? annualMoney(offer.amount) : PLAN_PRICES[selectedPlan] || PLAN_PRICES.builder;
+        const interval = annual ? "/year" : "/month";
+        document.getElementById("annual-cadence").hidden = !annualAvailability;
+        document.getElementById("cadence-month").setAttribute("aria-pressed", String(!annual));
+        document.getElementById("cadence-year").setAttribute("aria-pressed", String(annual));
+        document.getElementById("annual-use-monthly").hidden = !annual || !!annualAvailability;
+        document.getElementById("annual-details").hidden = !annual;
+        document.getElementById("annual-policy").hidden = !annual || !annualAvailability;
+        document.getElementById("annual-details").textContent = annual && annualAvailability
+          ? price + " USD charged upfront for one year. Renews yearly at " + price + " USD. Includes 3,000 destination publishes per UTC month, not an annual pool. X Link Packs remain separate. Promotions cannot be combined."
+          : annual ? "Yearly billing is not available right now. No checkout will start. You can choose monthly billing instead." : "";
+        document.getElementById("annual-policy").textContent = annual && annualAvailability
+          ? annualAvailability.policy.cancellation + " " + annualAvailability.policy.refunds : "";
+        for (const id of ["builder", "pro"]) {
+          const yearly = annual && annualAvailability;
+          const amount = yearly ? annualMoney(annualAvailability.plans[id].amount) : PLAN_PRICES[id];
+          const cadence = document.createElement("span");
+          cadence.textContent = yearly ? "/year upfront" : "/mo";
+          document.getElementById("price-" + id).replaceChildren(document.createTextNode(amount), cadence);
+        }
+        document.getElementById("checkout-button").disabled = checkoutPending || annualCheckPending || (annual && !annualAvailability);
+        document.getElementById("checkout-button").setAttribute("aria-busy", String(checkoutPending || annualCheckPending));
+        const signedIn = hasFreshAccountSession();
+        if (paidIntent) {
+          document.getElementById("signup-heading").textContent =
+            annual && !annualAvailability ? "Yearly billing unavailable" : "Start " + plan + " at " + price + interval;
+          document.getElementById("signup-subhead").textContent =
+            annual ? "Review the full yearly total and billing policy below before continuing. No charge is submitted on this page." : (signedIn ? "Review " : "Create your account, then review ") + plan + " at " + price + "/month in Stripe. " + (customPromotion ? "Any valid promotion is shown before payment. " : "") + "Cancel anytime.";
+        }
+        const choosingKey = !document.getElementById("checkout-key-picker").hidden;
+        const action = choosingKey
+          ? "Upgrade selected key"
+          : signedIn ? "Continue to secure checkout" : "Create account & continue";
+        document.getElementById("checkout-button").textContent = annual && !annualAvailability ? "Yearly billing unavailable" : action + " — " + plan + " " + price + interval + (annual ? " upfront" : customPromotion ? " before promotion" : "") + " →";
+      }
+
+      function showPanel(n) {
+        document
+          .querySelectorAll(".panel")
+          .forEach((p, i) => p.classList.toggle("active", i === n - 1));
+        document.querySelectorAll(".step").forEach((s, i) => {
+          s.classList.toggle("active", i === n - 1);
+          s.classList.toggle("done", i < n - 1);
+        });
+      }
+
+      function jwtPayload(token) {
+        try {
+          return JSON.parse(
+            atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
+          );
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function hasFreshAccountSession() {
+        const payload = jwtPayload(
+          localStorage.getItem("spa_sb_token") || "",
+        );
+        return Boolean(
+          payload?.sub &&
+            typeof payload.exp === "number" &&
+            payload.exp * 1000 > Date.now(),
+        );
+      }
+
+      function paidSignupReturnPath(promotionCode) {
+        const next = new URL("/signup.html", location.origin);
+        next.searchParams.set("plan", selectedPlan);
+        if (selectedCadence === "year") next.searchParams.set("cadence", "year");
+        if (promotionCode && selectedCadence !== "year") next.searchParams.set("promo", promotionCode);
+        next.searchParams.set("resumeCheckout", "1");
+        return next.pathname + next.search;
+      }
+
+      function clearPendingCheckoutKey() {
+        localStorage.removeItem("pf_pending_key");
+        localStorage.removeItem("pf_pending_key_existing");
+        localStorage.removeItem("pf_pending_key_unused");
+        localStorage.removeItem("pf_pending_api_key_id");
+        localStorage.removeItem("pf_pending_user_id");
+        localStorage.removeItem("pf_pending_checkout_session");
+      }
+
+      // Paid checkout upgrades a key the customer already uses, so its
+      // connections, integrations, and acquisition source stay with it.
+      function isUpgradeCandidate(key) {
+        if (
+          !key ||
+          typeof key.id !== "string" ||
+          !key.id ||
+          key.revokedAt ||
+          !key.billing
+        ) {
+          return false;
+        }
+        // A canceled subscription leaves its key on Free limits. Subscribing
+        // again rebinds that same key instead of minting an empty one.
+        if (key.billing.status === "canceled") return true;
+        return (
+          key.billing.plan === "free" &&
+          key.billing.source !== "stripe" &&
+          key.billing.source !== "internal"
+        );
+      }
+
+      // Live paid billing (including unpaid or past due) on any key means a
+      // new checkout would start a second subscription for the same account.
+      function hasLivePaidPlan(key) {
+        const billing = key && key.billing;
+        if (!billing || key.revokedAt || billing.status === "canceled") {
+          return false;
+        }
+        return (
+          billing.plan !== "free" ||
+          billing.source === "stripe" ||
+          billing.source === "internal"
+        );
+      }
+
+      async function listAccountKeys(sb) {
+        const response = await fetch(API + "/dashboard/api/api-keys", {
+          headers: { Authorization: "Bearer " + sb },
+        });
+        let data = null;
+        try {
+          data = await response.json();
+        } catch (e) {
+          data = null;
+        }
+        if (!response.ok || !Array.isArray(data?.keys)) {
+          throw new Error("Could not load your API keys. Refresh and try again.");
+        }
+        return data.keys;
+      }
+
+      function planName(plan) {
+        if (plan === "pro") return "Pro";
+        if (plan === "starter") return "Starter";
+        if (plan === "scale") return "Scale";
+        if (plan === "free") return "Free";
+        return "Builder";
+      }
+
+      function keyLabel(key) {
+        const name = typeof key?.name === "string" ? key.name : "";
+        const prefix = typeof key?.keyPrefix === "string" ? key.keyPrefix : "";
+        return name && prefix ? name + " (" + prefix + "…)" : name || (prefix ? prefix + "…" : "");
+      }
+
+      function showExistingPlanNotice(key) {
+        const billing = key.billing || {};
+        const plan = planName(billing.plan);
+        const label = keyLabel(key) || "your key";
+        const text =
+          billing.status === "past_due" || billing.status === "unpaid"
+            ? "Your " + plan + " subscription on key " + label + " needs a payment update. Fix it from Manage billing in your dashboard. No new checkout was started, so you are not billed twice. "
+            : (billing.source === "stripe" ? "You already pay for " : "You already have ") + plan + " on key " + label + ". Change plans from Manage billing in your dashboard. No new checkout was started. ";
+        const link = document.createElement("a");
+        link.href = "/dashboard";
+        link.textContent = "Open your dashboard →";
+        const notice = document.getElementById("checkout-existing-plan");
+        notice.replaceChildren(document.createTextNode(text), link);
+        notice.hidden = false;
+      }
+
+      function hideExistingPlanNotice() {
+        const notice = document.getElementById("checkout-existing-plan");
+        notice.hidden = true;
+        notice.replaceChildren();
+      }
+
+      // A key with no publishes this month may never have been used here, so
+      // the return page should not promise it holds connected accounts.
+      function hasPublishHistory(key) {
+        const usage = key.usage || {};
+        return (
+          usage.publishAttempts > 0 ||
+          usage.trialPublishAttempts > 0 ||
+          (Array.isArray(usage.platformTypes) && usage.platformTypes.length > 0)
+        );
+      }
+
+      function lastPublishedAt(key) {
+        const usage = key.usage || {};
+        if (!(usage.publishAttempts > 0)) return 0;
+        const at = Date.parse(usage.updatedAt || "");
+        return Number.isFinite(at) ? at : 0;
+      }
+
+      function preferredUpgradeKey(candidates) {
+        // The key selected in this browser's dashboard is the one in use.
+        const selected = localStorage.getItem("spa_key") || "";
+        const dashboardKey = candidates.find(
+          (key) =>
+            selected === "id:" + key.id ||
+            (!selected.startsWith("id:") &&
+              typeof key.keyPrefix === "string" &&
+              key.keyPrefix.length >= 8 &&
+              selected.startsWith(key.keyPrefix)),
+        );
+        if (dashboardKey) return dashboardKey;
+        // Otherwise the most recently published, then the widest, then the
+        // original key (the one that usually holds the connections).
+        return candidates.slice().sort(
+          (a, b) =>
+            lastPublishedAt(b) - lastPublishedAt(a) ||
+            (b.usage?.platformTypes?.length || 0) -
+              (a.usage?.platformTypes?.length || 0) ||
+            (Date.parse(a.createdAt || "") || 0) -
+              (Date.parse(b.createdAt || "") || 0),
+        )[0];
+      }
+
+      function keyCreatedLabel(createdAt) {
+        const at = new Date(createdAt || "");
+        if (Number.isNaN(at.getTime())) return "";
+        return (
+          "Created " +
+          at.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "UTC",
+          })
+        );
+      }
+
+      function showUpgradeKeyPicker(candidates, userId) {
+        const preferred = preferredUpgradeKey(candidates);
+        upgradeKeyRadios = [];
+        const labels = candidates.map((key) => {
+          const label = document.createElement("label");
+          label.className = "key-option";
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "checkout-key";
+          radio.value = key.id;
+          radio.checked = key.id === preferred.id;
+          const name = document.createElement("span");
+          name.className = "key-option-name";
+          name.textContent = key.name || "Unnamed key";
+          const meta = document.createElement("span");
+          meta.className = "key-option-meta";
+          meta.textContent = [
+            (key.keyPrefix || "") + "…",
+            keyCreatedLabel(key.createdAt),
+            key.billing?.status === "canceled"
+              ? planName(key.billing.plan) + " canceled"
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          label.append(radio, name, meta);
+          upgradeKeyRadios.push(radio);
+          return label;
+        });
+        document.getElementById("checkout-key-options").replaceChildren(...labels);
+        upgradeKeyChoice = { userId, candidates };
+        document.getElementById("checkout-key-picker").hidden = false;
+        updateSignupPlanCopy();
+        const checked = upgradeKeyRadios.find((radio) => radio.checked);
+        if (checked && typeof checked.focus === "function") checked.focus();
+      }
+
+      function resetUpgradeKeyPicker() {
+        upgradeKeyChoice = null;
+        upgradeKeyRadios = [];
+        document.getElementById("checkout-key-options").replaceChildren();
+        document.getElementById("checkout-key-picker").hidden = true;
+        updateSignupPlanCopy();
+      }
+
+      // The choice is re-validated against the freshly listed keys.
+      function chosenUpgradeKey(userId, candidates) {
+        if (!upgradeKeyChoice || upgradeKeyChoice.userId !== userId) return null;
+        const checked = upgradeKeyRadios.find((radio) => radio.checked);
+        if (!checked) return null;
+        return candidates.find((key) => key.id === checked.value) || null;
+      }
+
+      function upgradeTarget(key, userId) {
+        // A Checkout key minted by an earlier, abandoned attempt in this
+        // browser still reveals its one-time secret after payment.
+        const cachedKey = localStorage.getItem("pf_pending_key");
+        if (
+          cachedKey &&
+          localStorage.getItem("pf_pending_key_existing") !== "1" &&
+          localStorage.getItem("pf_pending_api_key_id") === key.id &&
+          localStorage.getItem("pf_pending_user_id") === userId
+        ) {
+          return { id: key.id, key: cachedKey, name: key.name, keyPrefix: key.keyPrefix, existing: false };
+        }
+        return {
+          id: key.id,
+          key: "",
+          name: key.name,
+          keyPrefix: key.keyPrefix,
+          existing: true,
+          unused: !hasPublishHistory(key),
+        };
+      }
+
+      // Resolves the owned key checkout upgrades. Returns null while the
+      // customer still has to choose a key, or when the account already has
+      // a live paid plan and must change plans from the dashboard instead.
+      async function ensureCheckoutApiKey(sb) {
+        const currentUserId = jwtPayload(sb)?.sub || "";
+        // Never keep showing, or reuse, another account's keys.
+        if (upgradeKeyChoice && upgradeKeyChoice.userId !== currentUserId) {
+          resetUpgradeKeyPicker();
+        }
+        const keys = await listAccountKeys(sb);
+        const paidKey = keys.find(hasLivePaidPlan);
+        if (paidKey) {
+          resetUpgradeKeyPicker();
+          showExistingPlanNotice(paidKey);
+          return null;
+        }
+        const candidates = keys.filter(isUpgradeCandidate);
+        if (upgradeKeyChoice) {
+          const chosen = chosenUpgradeKey(currentUserId, candidates);
+          if (chosen) return upgradeTarget(chosen, currentUserId);
+          if (candidates.length > 0) showUpgradeKeyPicker(candidates, currentUserId);
+          else resetUpgradeKeyPicker();
+          throw new Error("Your keys changed. Check the choice above and continue.");
+        }
+        if (candidates.length === 1) {
+          return upgradeTarget(candidates[0], currentUserId);
+        }
+        if (candidates.length > 1) {
+          showUpgradeKeyPicker(candidates, currentUserId);
+          return null;
+        }
+
+        // No Free key to upgrade: create one, reusing this browser's pending
+        // Checkout key for the same user rather than minting duplicates.
+        const cachedKey = localStorage.getItem("pf_pending_key");
+        const cachedId = localStorage.getItem("pf_pending_api_key_id");
+        const cachedUserId = localStorage.getItem("pf_pending_user_id");
+        if (
+          cachedKey &&
+          cachedId &&
+          cachedUserId === currentUserId &&
+          localStorage.getItem("pf_pending_key_existing") !== "1"
+        ) {
+          return { key: cachedKey, id: cachedId, existing: false };
+        }
+        clearPendingCheckoutKey();
+
+        const response = await fetch(API + "/dashboard/api/api-keys", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + sb,
+          },
+          body: JSON.stringify({
+            name: "Checkout key",
+            attribution:
+              window.SFAttribution && window.SFAttribution.get
+                ? window.SFAttribution.get()
+                : {},
+          }),
+        });
+        const created = await response.json();
+        if (!response.ok || !created?.id || !created?.key) {
+          throw new Error(
+            created?.message || created?.error?.message || (typeof created?.error === "string" ? created.error : "Could not prepare your API key."),
+          );
+        }
+        localStorage.setItem("pf_pending_key", created.key);
+        localStorage.setItem("pf_pending_api_key_id", created.id);
+        localStorage.setItem("pf_pending_user_id", currentUserId);
+        return { key: created.key, id: created.id, existing: false };
+      }
+
+      function showCheckoutKeySummary(checkoutKey) {
+        const summary = document.getElementById("checkout-key-summary");
+        summary.textContent = checkoutKey.existing
+          ? "Upgrading your key " + keyLabel(checkoutKey) + "." +
+            (checkoutKey.unused ? " No new key is created." : " Its connected accounts stay connected.")
+          : "";
+        summary.hidden = !checkoutKey.existing;
+      }
+
+      async function goCheckout() {
+        if (checkoutPending || annualCheckPending) return;
+        if (selectedCadence === "year") {
+          const previousOffer = annualAvailability?.plans[selectedPlan]?.offerId;
+          annualCheckPending = true;
+          updateSignupPlanCopy();
+          try { await refreshAnnualAvailability(); }
+          finally { annualCheckPending = false; updateSignupPlanCopy(); }
+          if (!annualAvailability || !previousOffer || annualAvailability.plans[selectedPlan].offerId !== previousOffer) {
+            showErr(document.getElementById("err1"), "Yearly billing availability or terms changed. Review the current selection before continuing.");
+            return;
+          }
+          document.getElementById("promo-code").value = "";
+        }
+        const checkoutIntent = { plan: selectedPlan, cadence: selectedCadence, annualOfferId: annualAvailability?.plans[selectedPlan]?.offerId };
+        const email = document.getElementById("email").value.trim();
+        const promotionCode = document
+          .getElementById("promo-code")
+          .value.trim()
+          .toUpperCase();
+        const err = document.getElementById("err1");
+        if (!email || !email.includes("@")) {
+          showErr(err, "Please enter a valid email address.");
+          return;
+        }
+        // Count the initial intent separately from the deliberate post-auth
+        // continuation. Returning from login never submits checkout itself.
+        // Confirming a key in the upgrade picker is not a second intent.
+        const confirmingPickedKey = !document.getElementById("checkout-key-picker").hidden;
+        if (params.get("resumeCheckout") !== "1") {
+          if (!confirmingPickedKey) {
+            signupBeacon("signup_checkout_click");
+          }
+        }
+        if (!hasFreshAccountSession()) {
+          try {
+            sessionStorage.setItem("pf_checkout_email", email);
+          } catch (e) {
+            /* storage may be unavailable in locked-down browsers */
+          }
+          const next = paidSignupReturnPath(promotionCode);
+          location.href =
+            "/login.html?mode=signup&next=" + encodeURIComponent(next);
+          return;
+        }
+        showErr(err, "");
+        hideExistingPlanNotice();
+        checkoutPending = true;
+        const button = document.getElementById("checkout-button");
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+        button.textContent = "Checking your keys…";
+
+        try {
+          const sb = localStorage.getItem("spa_sb_token") || "";
+          const currentUserId = jwtPayload(sb)?.sub || "";
+          const checkoutKey = await ensureCheckoutApiKey(sb);
+          // Several Free keys: wait for the customer's explicit choice.
+          if (!checkoutKey) return;
+          showCheckoutKeySummary(checkoutKey);
+          showPanel(2);
+
+          const resp = await fetch(API + "/v1/billing/checkout", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + sb,
+            },
+            body: JSON.stringify({
+              plan: checkoutIntent.plan,
+              ...(checkoutIntent.cadence === "year" ? { cadence: "year", annualOfferId: checkoutIntent.annualOfferId } : {}),
+              customerEmail: email,
+              apiKeyId: checkoutKey.id,
+              ...(promotionCode ? { promotionCode } : {}),
+              attribution:
+                window.SFAttribution && window.SFAttribution.get
+                  ? window.SFAttribution.get()
+                  : {},
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok || !data.session?.url)
+            throw new Error(data.error?.message || "Checkout failed");
+          if (checkoutKey.existing) {
+            // An existing key's secret is never held by this page. The
+            // marker lets the return screen say the same key was upgraded.
+            localStorage.removeItem("pf_pending_key");
+            localStorage.setItem("pf_pending_key_existing", "1");
+            if (checkoutKey.unused) localStorage.setItem("pf_pending_key_unused", "1");
+            else localStorage.removeItem("pf_pending_key_unused");
+          } else {
+            localStorage.setItem("pf_pending_key", checkoutKey.key);
+            localStorage.removeItem("pf_pending_key_existing");
+            localStorage.removeItem("pf_pending_key_unused");
+          }
+          localStorage.setItem("pf_pending_api_key_id", checkoutKey.id);
+          localStorage.setItem("pf_pending_user_id", currentUserId);
+          localStorage.setItem("pf_pending_checkout_session", data.session.id);
+          localStorage.setItem("pf_signup_email", email);
+          localStorage.setItem("pf_signup_plan", selectedPlan);
+          location.href = data.session.url;
+        } catch (e) {
+          showPanel(1);
+          showErr(document.getElementById("err1"), e.message);
+        } finally {
+          checkoutPending = false;
+          button.disabled = false;
+          button.setAttribute("aria-busy", "false");
+          updateSignupPlanCopy();
+        }
+      }
+
+      async function provisionKey(sessionId) {
+        if (provisionPending || !sessionId) return false;
+        provisionPending = true;
+        apiKey = "";
+        apiKeyId = "";
+        confirmedUserId = "";
+        confirmedKeyPrefix = "";
+        confirmedAccess = false;
+        document.getElementById("checkout-heading").textContent = "Confirming your checkout…";
+        document.getElementById("checkout-status").textContent = "Checking payment and the key attached to this checkout.";
+        document.getElementById("key-warning").hidden = true;
+        document.getElementById("key-display").hidden = true;
+        document.getElementById("connection-setup").hidden = true;
+        document.getElementById("checkout-retry").hidden = true;
+        showErr(document.getElementById("err3"), "");
+        try {
+          const sb = localStorage.getItem("spa_sb_token");
+          const userId = jwtPayload(sb || "")?.sub;
+          if (!hasFreshAccountSession()) throw new Error("Sign in again to confirm this checkout.");
+          const resp = await fetch(API + "/v1/billing/provision", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(sb ? { Authorization: "Bearer " + sb } : {}),
+            },
+            body: JSON.stringify({ sessionId }),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            const error = new Error(data.error?.message || "Could not confirm checkout. Please try again.");
+            error.code = data.error?.code;
+            throw error;
+          }
+          if (typeof data.apiKey?.id !== "string" || !data.apiKey.id || data.billing?.sessionId !== sessionId) {
+            throw new Error("Checkout confirmation did not identify its key. Please try again.");
+          }
+          if (!hasFreshAccountSession() || jwtPayload(localStorage.getItem("spa_sb_token") || "")?.sub !== userId) {
+            throw new Error("The signed-in account changed. Sign in to the checkout account and check again.");
+          }
+          apiKeyId = data.apiKey.id;
+          confirmedUserId = userId;
+          confirmedKeyPrefix = typeof data.apiKey.keyPrefix === "string" ? data.apiKey.keyPrefix : "";
+          const matchingCache =
+            localStorage.getItem("pf_pending_checkout_session") === sessionId &&
+            localStorage.getItem("pf_pending_api_key_id") === apiKeyId &&
+            localStorage.getItem("pf_pending_user_id") === userId;
+          // An upgraded existing key was already in use, so no secret is
+          // revealed and nothing implies a new key was created.
+          const upgradedExistingKey =
+            matchingCache && localStorage.getItem("pf_pending_key_existing") === "1";
+          const unusedExistingKey =
+            upgradedExistingKey && localStorage.getItem("pf_pending_key_unused") === "1";
+          apiKey = matchingCache && !upgradedExistingKey ? localStorage.getItem("pf_pending_key") || "" : "";
+          // Dashboard JWT auth resolves this exact owned key without needing
+          // its plaintext. Clear an unrelated pending secret so dashboard's
+          // legacy signup bootstrap cannot override the confirmed selection.
+          if (!matchingCache) {
+            clearPendingCheckoutKey();
+          } else if (upgradedExistingKey) {
+            localStorage.removeItem("pf_pending_key");
+          }
+          // Keep a dashboard selection that already holds this key's secret:
+          // id: selection needs a stored fingerprint that legacy keys lack.
+          localStorage.setItem("spa_key", apiKey || selectedSecretFor(confirmedKeyPrefix) || "id:" + apiKeyId);
+          const status = data.billing.status;
+          const graceUntil = Date.parse(data.billing.graceUntil || "");
+          const inGrace = status === "past_due" && Number.isFinite(graceUntil) && graceUntil > Date.now();
+          confirmedAccess = status === "active" || status === "trialing" || inGrace;
+          document.getElementById("checkout-heading").textContent = "Checkout confirmed";
+          document.getElementById("checkout-status").textContent = confirmedAccess
+            ? (upgradedExistingKey
+              ? existingKeyUpgradeCopy(data.apiKey, data.billing.plan, unusedExistingKey)
+              : apiKey
+              ? "Save your API key for REST, MCP, or GPT Actions. This same key is selected for connecting accounts and publishing in your dashboard."
+              : "Your checkout is confirmed and its key is selected. Continue connecting and publishing in the dashboard while signed in. For REST, MCP, or GPT Actions, use your saved key; the server cannot retrieve its secret.")
+            : (status
+              ? "This payment record is confirmed, but current publishing access is inactive. The key is selected in your dashboard. Open Manage billing there before publishing."
+              : "This payment record is confirmed and its key is selected. Open your dashboard to check current billing access before connecting or publishing.");
+          if (inGrace) {
+            showErr(document.getElementById("err3"), "Payment needs attention. Publishing access continues until " + new Date(graceUntil).toISOString() + ". Open Manage billing in your dashboard before then.");
+          }
+          if (apiKey) setKeyDisplay(apiKey);
+          document.getElementById("connection-setup").hidden = !confirmedAccess;
+          if (confirmedAccess) await renderPlatforms();
+          return true;
+        } catch (e) {
+          // Neither outcome changes by checking again right away: a superseded
+          // session's subscription has ended, and a conflict needs support to act
+          // first. So neither offers a retry; reopening this link checks again.
+          if (e.code === "checkout_superseded") {
+            document.getElementById("checkout-heading").textContent = "Your key is already on another subscription";
+            document.getElementById("checkout-status").textContent = e.message + " Open your dashboard to see your key and current plan.";
+            return false;
+          }
+          if (e.code === "checkout_conflict") {
+            document.getElementById("checkout-heading").textContent = "Checkout needs support";
+            document.getElementById("checkout-status").textContent = e.message;
+            showErr(document.getElementById("err3"), "Email hello@socialfanout.com and we will sort out this checkout.");
+            return false;
+          }
+          document.getElementById("checkout-heading").textContent = "Checkout needs confirmation";
+          document.getElementById("checkout-status").textContent = "We have not confirmed this checkout. Check again or open your dashboard to review your plan.";
+          document.getElementById("checkout-retry").hidden = false;
+          showErr(
+            document.getElementById("err3"),
+            e.message || "Could not provision API key.",
+          );
+          return false;
+        } finally {
+          provisionPending = false;
+        }
+      }
+
+      function existingKeyUpgradeCopy(key, plan, unused) {
+        const label = keyLabel(key);
+        const upgraded = "Your key " + (label ? label + " " : "") + "is now on " + planName(plan) + ".";
+        // A key with no recent publishes may be one this browser never saw,
+        // so say where its secret is instead of promising connections.
+        return unused
+          ? upgraded + " This page can't show its secret. Use the copy from your key email, or create a new key in your dashboard — new keys share your paid plan."
+          : upgraded + " Keep using it — your connected accounts stay connected.";
+      }
+
+      // The dashboard selection when it already holds the plaintext of the
+      // key with this prefix; otherwise empty.
+      function selectedSecretFor(keyPrefix) {
+        const selected = localStorage.getItem("spa_key") || "";
+        return typeof keyPrefix === "string" &&
+          keyPrefix.length >= 8 &&
+          !selected.startsWith("id:") &&
+          selected.startsWith(keyPrefix)
+          ? selected
+          : "";
+      }
+
+      function setKeyDisplay(key) {
+        document.getElementById("key-value").textContent = key;
+        document.getElementById("key-warning").hidden = false;
+        document.getElementById("key-display").hidden = false;
+      }
+
+      async function copyKey() {
+        if (!apiKey) return;
+        try {
+          confirmedOwnerSession();
+        } catch (error) {
+          showErr(document.getElementById("err3"), error.message);
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(apiKey);
+          const btn = document.querySelector(".copy-btn");
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy"), 2000);
+        } catch {
+          showErr(document.getElementById("err3"), "Clipboard access was blocked. Select and copy the key above, then save it privately.");
+        }
+      }
+
+      const PLATFORMS = [
+        { id: "meta", name: "Facebook Pages", emoji: "📘" },
+        { id: "instagram", name: "Instagram Publishing", emoji: "📸" },
+        { id: "twitter", name: "X / Twitter", emoji: "𝕏" },
+        { id: "linkedin", name: "LinkedIn", emoji: "💼" },
+        { id: "tiktok", name: "TikTok", emoji: "🎵" },
+        { id: "pinterest", name: "Pinterest", emoji: "📌" },
+        { id: "youtube", name: "YouTube", emoji: "▶️" },
+        { id: "threads", name: "Threads", emoji: "🧵" },
+        { id: "bluesky", name: "Bluesky · App Password in dashboard", emoji: "🦋", dashboard: true },
+        { id: "reddit", name: "Reddit", emoji: "R" },
+        { id: "discord", name: "Discord · webhook in dashboard", emoji: "D", dashboard: true },
+      ];
+
+      function confirmedOwnerSession() {
+        const sessionToken = localStorage.getItem("spa_sb_token") || "";
+        if (!apiKeyId || !hasFreshAccountSession() || jwtPayload(sessionToken)?.sub !== confirmedUserId) {
+          const selected = localStorage.getItem("spa_key");
+          if (
+            (apiKey && selected === apiKey) ||
+            (apiKeyId && selected === "id:" + apiKeyId) ||
+            (apiKeyId && selectedSecretFor(confirmedKeyPrefix))
+          ) {
+            localStorage.removeItem("spa_key");
+          }
+          if (confirmedUserId && localStorage.getItem("pf_pending_user_id") === confirmedUserId) {
+            clearPendingCheckoutKey();
+          }
+          apiKey = "";
+          apiKeyId = "";
+          confirmedUserId = "";
+          confirmedKeyPrefix = "";
+          confirmedAccess = false;
+          document.getElementById("key-value").textContent = "";
+          document.getElementById("key-display").hidden = true;
+          document.getElementById("key-warning").hidden = true;
+          document.getElementById("connection-setup").hidden = true;
+          throw new Error("The signed-in account changed or expired. Sign in to the checkout account and check again.");
+        }
+        return sessionToken;
+      }
+
+      function selectConfirmedKeyForDashboard() {
+        if (!apiKeyId) return;
+        try {
+          confirmedOwnerSession();
+          localStorage.setItem(
+            "spa_key",
+            selectedSecretFor(confirmedKeyPrefix) || "id:" + apiKeyId,
+          );
+          const matchingPending =
+            localStorage.getItem("pf_pending_api_key_id") === apiKeyId &&
+            localStorage.getItem("pf_pending_user_id") === confirmedUserId &&
+            localStorage.getItem("pf_pending_key") === apiKey;
+          if (!matchingPending) {
+            clearPendingCheckoutKey();
+          }
+        } catch (error) {
+          showErr(document.getElementById("err3"), error.message);
+        }
+      }
+
+      function confirmedKeyHeaders() {
+        const sessionToken = confirmedOwnerSession();
+        if (!confirmedAccess) throw new Error("Open your dashboard to check billing access before connecting.");
+        const key = apiKey || selectedSecretFor(confirmedKeyPrefix) || "id:" + apiKeyId;
+        const headers = { Accept: "application/json" };
+        headers["x-api-key"] = key;
+        headers.Authorization = "Bearer " + sessionToken;
+        return headers;
+      }
+
+      async function renderPlatforms() {
+        const grid = document.getElementById("platform-grid");
+        grid.innerHTML = "<p class=\"sub\">Checking currently available destinations…</p>";
+        try {
+          const headers = confirmedKeyHeaders();
+          const response = await fetch(API + "/v1/providers", {
+            headers,
+          });
+          const data = await response.json();
+          if (!response.ok || !Array.isArray(data.providers)) {
+            throw new Error("Provider readiness is unavailable.");
+          }
+          const sellable = new Set(
+            data.providers
+              .filter((provider) => provider?.readiness?.sellableToday === true)
+              .map((provider) => provider.id),
+          );
+          const available = PLATFORMS.filter((platform) => sellable.has(platform.id));
+          if (!available.length) {
+            throw new Error("No destinations are currently marked ready for customer setup.");
+          }
+          grid.innerHTML = available.map(
+          (p) => `
+      <button onclick="connectPlatform('${p.id}')" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--espresso);font-size:13px;font-weight:500;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(255, 111, 97,0.28)'" onmouseout="this.style.borderColor='var(--border)'">
+        <span style="font-size:20px">${p.emoji}</span>${p.name}
+      </button>`,
+          ).join("");
+        } catch (error) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : "Provider readiness is unavailable.";
+          grid.textContent = "";
+          const paragraph = document.createElement("p");
+          paragraph.className = "sub";
+          paragraph.append(document.createTextNode(message + " Open the "));
+          const dashboardLink = document.createElement("a");
+          dashboardLink.href = "/dashboard";
+          dashboardLink.textContent = "dashboard";
+          paragraph.append(dashboardLink);
+          paragraph.append(
+            document.createTextNode(" to check live readiness before connecting."),
+          );
+          grid.append(paragraph);
+        }
+      }
+
+      async function connectPlatform(providerId) {
+        const platform = PLATFORMS.find((item) => item.id === providerId);
+        if (!platform) return;
+        let headers;
+        try {
+          headers = confirmedKeyHeaders();
+        } catch (error) {
+          alert(error.message);
+          return;
+        }
+        if (platform.dashboard) {
+          selectConfirmedKeyForDashboard();
+          location.href = "/dashboard?setup=" + providerId;
+          return;
+        }
+
+        const popup = window.open("", "oauth_" + providerId, "width=600,height=700");
+        if (!popup) {
+          alert("Allow popups to connect a channel.");
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            API +
+              "/v1/connections/" +
+              providerId +
+              "/start?returnTo=/dashboard",
+            {
+              headers,
+            },
+          );
+          const data = await response.json();
+          if (!response.ok || !data.authorizationUrl) {
+            throw new Error(data.error?.message || "Connection start failed.");
+          }
+          popup.location.href = data.authorizationUrl;
+        } catch (error) {
+          popup.close();
+          alert(
+            error instanceof Error ? error.message : "Connection start failed.",
+          );
+        }
+      }
+
+      function showErr(el, msg) {
+        el.textContent = msg;
+        el.classList.toggle("show", !!msg);
+      }
+    </script>
+    <script src="/consented-ga4.js" defer></script>
+  </body>
+</html>

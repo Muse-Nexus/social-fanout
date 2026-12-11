@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Changelog - Social Fanout</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'"
+    />
+    <meta
+      name="description"
+      content="Dated, customer-visible Social Fanout product changes with explicit availability boundaries."
+    />
+    <meta name="robots" content="index,follow,max-snippet:-1" />
+    <link rel="canonical" href="https://socialfanout.com/changelog" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta property="og:title" content="Social Fanout Product Changelog" />
+    <meta
+      property="og:description"
+      content="What changed, when it changed, and what customers can actually use."
+    />
+    <meta property="og:url" content="https://socialfanout.com/changelog" />
+    <meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <link rel="stylesheet" href="/trust-pages.css" />
+
+    <link rel="stylesheet" href="/brand-identity.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/inked-pages.css?v=20261104" />
+  </head>
+  <body class="trust-page inked sf-editorial sf-guide">
+    <a class="editorial-skip" href="#editorial-main">Skip to content</a>
+    <nav class="editorial-nav" aria-label="Primary navigation"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="nav-links"><a href="/quickstart">Quickstart</a><a href="/agents">For agents</a><a href="/compare">Compare</a><a href="/changelog" aria-current="page">Changelog</a><a href="/login">Sign in</a><a href="/start" class="nav-cta">Start free trial</a></div></nav>
+
+    <main id="editorial-main" class="trust-main">
+      <p class="trust-eyebrow">Customer-visible releases</p>
+      <h1>What changed—and what it means.</h1>
+      <p class="trust-lede">
+        A dated record of meaningful Social Fanout product changes. Provider
+        availability is still stated separately: shipped code is not presented
+        as account access or a successful destination receipt.
+      </p>
+      <p class="trust-updated">Last updated: November 1, 2026</p>
+
+      <ol class="change-list">
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-11-01">Nov 1, 2026</time><span>Availability</span></div>
+          <div class="change-copy">
+            <h2>Pinterest publishing now available</h2>
+            <p>
+              Eligible connected accounts can publish image Pins to a public
+              Board they choose. Each Pin can carry a title and, new with this
+              release, an optional destination link: send an absolute http or
+              https URL in <code>link</code>. Pins publish immediately; scheduling is not
+              available. Social Fanout never creates or edits Boards.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-09-08">Sep 8, 2026</time><span>Availability</span></div>
+          <div class="change-copy">
+            <h2>Instagram Comments and Messages available</h2>
+            <p>Eligible Professional accounts can authorize Comments and Messages
+              separately. Comments supports explicit replies, hide/unhide, and
+              deletion of app-created replies. Messages supports customer-initiated,
+              text-only replies inside 24 hours. Automatic replies and media replies
+              are not offered. Each app's approval, account grant, subscription,
+              native results, and production app mapping were verified.</p>
+          </div>
+        </li>
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-09-07">Sep 7, 2026</time><span>Availability</span></div>
+          <div class="change-copy">
+            <h2>Facebook comments and Messenger now available</h2>
+            <p>
+              The approved apps are now available to
+              eligible Page admins after per-Page authorization. Comments replies
+              require an explicit request; Social Fanout does not auto-reply, and
+              the dashboard requires a human click. Messenger remains customer-initiated,
+              text-only, and inside the standard 24-hour window; cold outreach,
+              automation, media replies, and Human Agent are not offered.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-09-06">Sep 6, 2026</time><span>Approval</span></div>
+          <div class="change-copy">
+            <h2>Facebook Page comments and Messenger approved</h2>
+            <p>
+              Meta approved the dedicated least-privilege apps for Page comment
+              receive and explicit public replies, plus customer-initiated
+              Messenger receive and explicit text-only replies inside the
+              standard 24-hour window. Each capability still needs its own
+              eligible Page grant, webhook subscription, and deployed native
+              receive/reply verification before becoming available. Cold outreach,
+              automatic replies, media replies, and Human Agent are not offered.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-09-06">Sep 6, 2026</time><span>Publishing</span></div>
+          <div class="change-copy">
+            <h2>Clearer validation and precise media handling</h2>
+            <p>
+              Private validation is labeled as not sent, and publishing asks
+              you to review the selected destinations and exact text. API
+              validation and live requests use separate request keys. Excess
+              media is rejected instead of silently discarded; TikTok Direct
+              Post requires an explicit supported privacy choice. Links in
+              Bluesky post text now include native clickable URL facets.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-09-06">Sep 6, 2026</time><span>Connections</span></div>
+          <div class="change-copy">
+            <h2>Confirm the API key before connecting an account</h2>
+            <p>
+              OAuth connection links from the dashboard, API, and MCP now open a
+              Social Fanout confirmation step. Sign in as the selected API
+              key's owner before continuing to the social platform. The
+              callback must return to that browser and can be used only once.
+              Start again if a connection attempt began before this update.
+              Provider permissions and availability are unchanged.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-09-01">Sep 1, 2026</time><span>Verification</span></div>
+          <div class="change-copy">
+            <h2>Pinterest reconnect and public Board lookup verified</h2>
+            <p>
+              Production-host OAuth reconnect preserved the existing connection
+              without deletion or a duplicate, and a fresh public Board lookup
+              succeeded. The dashboard now refreshes its Board cache after
+              reconnect, ignores stale responses, and leaves Board selection
+              explicit. Pinterest publishing remains limited while final publishing checks are completed.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-09-01">Sep 1, 2026</time><span>Connections</span></div>
+          <div class="change-copy">
+            <h2>Reconnect Pinterest without starting over</h2>
+            <p>
+              Publishing setup now offers Reconnect for an existing Pinterest
+              connection. A successful authorization replaces its credentials
+              while keeping the same connection ID and local labels, without
+              deleting the row or creating a duplicate. Confirm the live Board
+              owner afterward. Standard approval is complete; public native
+              publishing proof remains a separate availability gate.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-08-31">Aug 31, 2026</time><span>Verification</span></div>
+          <div class="change-copy">
+            <h2>Pinterest Standard access approved</h2>
+            <p>
+              Pinterest Standard access is active. Publishing remains limited while final publishing checks are completed. Immediate posts only; scheduling is not available.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-08-28">Aug 28, 2026</time><span>Available</span></div>
+          <div class="change-copy">
+            <h2>Secret-free Postman starter</h2>
+            <p>
+              Download or import a reviewed collection covering health,
+              provider and connection discovery, dry-run publishing, one-job
+              receipt lookup, and supported metrics. Every included publish
+              request remains in <code>dryRun</code> mode.
+            </p>
+            <a class="endpoint-link" href="/downloads/SocialFanout.postman_collection.json">Download the collection →</a>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-08-28">Aug 28, 2026</time><span>Available</span></div>
+          <div class="change-copy">
+            <h2>Threads Publishing available</h2>
+            <p>
+              Threads text and image publishing is available for eligible
+              connected accounts after Meta approval, with token renewal in the
+              production connector. Required scopes and account eligibility
+              still apply.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-08-25">Aug 25, 2026</time><span>Available</span></div>
+          <div class="change-copy">
+            <h2>Instagram Publishing available</h2>
+            <p>
+              Standalone Instagram image and Reel publishing is available for
+              eligible Professional accounts after Meta approved the required
+              basic and content-publish permissions. Instagram Comments and
+              Messages remain separate review lanes.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-07-28">Jul 28, 2026</time><span>Available</span></div>
+          <div class="change-copy">
+            <h2>Post Flight Deck and seven-day agenda</h2>
+            <p>
+              Open a receipt to see its state timeline, provider details,
+              available metrics, safe recovery guidance, clone and schedule
+              controls, and secret-free REST/MCP examples. Templates remain in
+              that browser rather than becoming a server-side workspace claim.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-07-28">Jul 28, 2026</time><span>Available</span></div>
+          <div class="change-copy">
+            <h2>Cancel safely before dispatch</h2>
+            <p>
+              Cancel an unclaimed schedule from Posts, REST, or MCP while
+              retaining its canceled receipt. Once dispatch begins, Social
+              Fanout fails closed rather than pretending it can recall a post.
+            </p>
+          </div>
+        </li>
+
+        <li class="change-entry">
+          <div class="change-date"><time datetime="2026-07-26">Jul 26, 2026</time><span>Available</span></div>
+          <div class="change-copy">
+            <h2>Schedule posts with durable receipts</h2>
+            <p>
+              Schedule future posts from the dashboard, REST, or MCP. The Posts
+              agenda distinguishes scheduled, provider-accepted, published,
+              failed, and action-required work. Pinterest Trial remains
+              immediate-only.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="trust-callout warning">
+        <strong>Changelog is not incident history.</strong> Use
+        <a href="/status">Service Status</a> for fresh runtime checks. A green
+        runtime does not establish provider approval, customer account access,
+        or a particular post's native outcome.
+      </div>
+    </main>
+
+    <footer class="editorial-footer"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="editorial-footer-links"><a href="/quickstart">Docs</a><a href="/compare">Comparisons</a><a href="/status">Status</a><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@socialfanout.com">Contact</a></div><p>© 2026 Muse Nexus · Made in Hawai‘i.</p></footer>
+  </body>
+</html>

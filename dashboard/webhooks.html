@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>Webhooks — Social Publisher</title><link rel="stylesheet" href="/dashboard/style.css" /></head>
+<body>
+  <nav class="sidebar">
+    <div class="logo">📡 Social Publisher</div>
+    <a href="/dashboard/">Overview</a><a href="/dashboard/api-keys">API Keys</a>
+    <a href="/dashboard/connections">Connections</a><a href="/dashboard/channels">Channels</a>
+    <a href="/dashboard/posts">Posts</a><a href="/dashboard/jobs">Jobs</a>
+    <a href="/dashboard/webhooks" class="active">Webhooks</a><a href="/dashboard/logs">Logs</a><a href="/docs/quickstart.md">Docs</a>
+  </nav>
+  <main class="content">
+    <h1>Webhooks</h1>
+    <div class="card">
+      <h2>Register Endpoint</h2>
+      <input type="text" id="wh-url" placeholder="https://your-server.com/webhook" />
+      <input type="text" id="wh-secret" placeholder="Signing secret (optional)" />
+      <select id="wh-event"><option value="post.completed">post.completed</option><option value="post.failed">post.failed</option><option value="job.queued">job.queued</option></select>
+      <button class="btn btn-primary" onclick="alert('Coming in v1.1')">Register</button>
+      <p style="color:#666;font-size:14px;margin-top:12px">Supported events: <span id="supported-events">Loading...</span></p>
+    </div>
+    <div id="webhooks-list"><p style="color:#666">Loading webhooks...</p></div>
+  </main>
+  <script src="/dashboard/app.js"></script>
+</body></html>

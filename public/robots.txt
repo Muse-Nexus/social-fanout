@@ -1,0 +1,81 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /dashboard/api
+Disallow: /v1/
+Disallow: /internal/
+Disallow: /config.js
+Crawl-delay: 5
+
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /dashboard
+Disallow: /v1/
+Disallow: /internal/
+Crawl-delay: 5
+
+Sitemap: https://socialfanout.com/sitemap.xml

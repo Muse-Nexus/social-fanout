@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Connect Social Fanout</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0b0f;
+        --card: #14171c;
+        --line: #30353d;
+        --text: #f5f3ee;
+        --muted: #aeb4bd;
+        --accent: #ff6f61;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main {
+        width: min(100%, 620px);
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--card);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      }
+      .brand { color: var(--accent); font-weight: 750; letter-spacing: .02em; }
+      h1 { margin: 12px 0 8px; font-size: clamp(1.7rem, 4vw, 2.35rem); }
+      p, li { color: var(--muted); line-height: 1.55; }
+      .client {
+        margin: 20px 0;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .client strong, #client-name { color: var(--text); }
+      #redirect-uri { overflow-wrap: anywhere; }
+      fieldset {
+        margin: 20px 0;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      legend { padding: 0 8px; font-weight: 700; }
+      .key-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 0;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .key-option + .key-option { border-top: 1px solid var(--line); }
+      .key-option input { margin-top: 3px; }
+      .key-detail { display: block; margin-top: 3px; color: var(--muted); font-size: .9rem; }
+      .actions { display: flex; gap: 12px; margin-top: 24px; }
+      button {
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--text);
+        background: transparent;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.primary { border-color: var(--accent); background: var(--accent); color: #17100f; }
+      button:disabled { cursor: wait; opacity: .55; }
+      #status { display: none; color: #ffb6ae; }
+    </style>
+    <link rel="stylesheet" href="/brand-identity.css" />
+  </head>
+  <body>
+    <main>
+      <div class="brand sf-brand sf-brand--reverse" role="img" aria-label="Social Fanout"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></div>
+      <h1>Connect <span id="client-name">this assistant</span>?</h1>
+      <p id="access-intro">
+        This grants the assistant access to Social Fanout as your signed-in
+        account. It does not connect a social network or publish anything by
+        itself.
+      </p>
+      <div class="client">
+        <p><strong>Client</strong><br /><span id="client-detail">Loading…</span></p>
+        <p><strong>Callback</strong><br /><span id="redirect-uri">Loading…</span></p>
+        <p><strong>Identity permissions</strong></p>
+        <ul id="scopes"><li>Loading…</li></ul>
+      </div>
+      <p id="access-capabilities">If you allow access, the assistant can use the selected Social Fanout key to:</p>
+      <ul id="capabilities">
+        <li>read your connected accounts, capabilities, post history, and job receipts;</li>
+        <li>create a provider-connection link for you to finish in the browser;</li>
+        <li>prepare a dry run; and</li>
+        <li>publish, schedule, or cancel only through clearly labeled write tools.</li>
+      </ul>
+      <fieldset id="key-section">
+        <legend id="key-legend">Select one API key</legend>
+        <p id="key-help">Loading your active keys…</p>
+        <div id="keys"></div>
+      </fieldset>
+      <p id="publish-review">
+        Social Fanout's publishing tool requires a successful dry run first.
+        A live request is accepted only with its short-lived, exact-match
+        confirmation token. Review and explicitly approve the exact content,
+        destination, media, and schedule before any live publish.
+      </p>
+      <p id="status" role="alert"></p>
+      <div class="actions">
+        <button id="deny" type="button" disabled>Deny</button>
+        <button id="approve" class="primary" type="button" disabled>Allow access</button>
+      </div>
+    </main>
+    <script type="module">
+      const authorizationId = new URLSearchParams(location.search).get("authorization_id") || "";
+      const safeAuthorizationId = /^[A-Za-z0-9._~-]{1,1024}$/.test(authorizationId)
+        ? authorizationId
+        : "";
+      const status = document.getElementById("status");
+      const approve = document.getElementById("approve");
+      const deny = document.getElementById("deny");
+      const keys = document.getElementById("keys");
+      const keyHelp = document.getElementById("key-help");
+      let accessToken = "";
+
+      function jwtPayload(token) {
+        try {
+          return JSON.parse(
+            atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
+          );
+        } catch {
+          return null;
+        }
+      }
+
+      function fail(message) {
+        status.textContent = message;
+        status.style.display = "block";
+        approve.disabled = true;
+        deny.disabled = true;
+      }
+
+      if (!safeAuthorizationId) {
+        fail("This authorization request is missing or invalid. Start the connection again from your assistant.");
+        throw new Error("Invalid authorization_id");
+      }
+
+      try {
+        accessToken = localStorage.getItem("spa_sb_token") || "";
+      } catch {
+        accessToken = "";
+      }
+      const tokenPayload = jwtPayload(accessToken);
+      if (
+        !accessToken ||
+        typeof tokenPayload?.exp !== "number" ||
+        tokenPayload.exp * 1000 <= Date.now()
+      ) {
+        const next = `/oauth/consent?authorization_id=${encodeURIComponent(safeAuthorizationId)}`;
+        location.replace(`/login.html?next=${encodeURIComponent(next)}`);
+      } else {
+        const detailsResponse = await fetch(
+          `/oauth/consent/details?authorization_id=${encodeURIComponent(safeAuthorizationId)}`,
+          { headers: { Authorization: `Bearer ${accessToken}` } },
+        );
+        const details = await detailsResponse.json().catch(() => null);
+        if (detailsResponse.status === 401) {
+          const next = `/oauth/consent?authorization_id=${encodeURIComponent(safeAuthorizationId)}`;
+          location.replace(`/login.html?next=${encodeURIComponent(next)}`);
+        } else if (!detailsResponse.ok || !details?.ok) {
+          fail(details?.error?.message || "This authorization request is no longer valid.");
+        } else if (details.redirectUrl) {
+          location.replace(details.redirectUrl);
+        } else {
+          const clientName = details.client?.name || "this assistant";
+          document.getElementById("client-name").textContent = clientName;
+          document.getElementById("client-detail").textContent = clientName;
+          document.getElementById("redirect-uri").textContent = details.redirectUri || "Not provided";
+          const scopes = Array.isArray(details.scopes) ? details.scopes : [];
+          document.getElementById("scopes").replaceChildren(
+            ...(scopes.length ? scopes : ["account access"]).map((scope) => {
+              const item = document.createElement("li");
+              item.textContent = scope;
+              return item;
+            }),
+          );
+
+          if (Array.isArray(details.capabilities) && details.capabilities.length) {
+            document.getElementById("capabilities").replaceChildren(
+              ...details.capabilities.map((capability) => {
+                const item = document.createElement("li");
+                item.textContent = capability;
+                return item;
+              }),
+            );
+          }
+
+          const musa = details.mode === "musa";
+          if (musa) {
+            document.getElementById("access-intro").textContent = "Connect this Musa business workspace to SocialFanout. Connecting does not publish anything. Your SocialFanout plan and account limits still apply.";
+            document.getElementById("access-capabilities").textContent = "Musa can use the publishing workspace you choose to:";
+            document.getElementById("key-legend").textContent = "Choose your publishing workspace";
+            document.getElementById("publish-review").textContent = "Review each post, its destination and any artwork in Musa before publishing. No post is sent during this connection.";
+          }
+          const availableKeys = Array.isArray(details.keys) ? details.keys : [];
+          if (availableKeys.length === 0) {
+            keyHelp.textContent =
+              musa ? "No active publishing workspace is available. Finish SocialFanout setup in its dashboard, then return here to connect. Posting requires a plan that includes the selected network." : "No selection-ready key is available. Create or activate a key in the Social Fanout dashboard, then restart this connection.";
+          } else {
+            keyHelp.textContent =
+              musa ? "Choose the SocialFanout workspace for this Musa business. You won’t need to copy an API key." : "Choose the one key this assistant may use. No other Social Fanout key will be exposed.";
+            keys.replaceChildren(
+              ...availableKeys.map((key) => {
+                const label = document.createElement("label");
+                label.className = "key-option";
+                const input = document.createElement("input");
+                input.type = "radio";
+                input.name = "api-key";
+                input.value = key.id;
+                input.addEventListener("change", () => {
+                  approve.disabled = false;
+                });
+                const detail = document.createElement("span");
+                const name = document.createElement("strong");
+                name.textContent = key.name || "Social Fanout key";
+                const metadata = document.createElement("span");
+                metadata.className = "key-detail";
+                metadata.textContent = musa ? `${key.plan || "plan unknown"} plan · ${key.billingStatus || "status unknown"}` : `${key.keyPrefix || "masked"}… · ${key.plan || "plan unknown"}`;
+                detail.append(name, metadata);
+                label.append(input, detail);
+                return label;
+              }),
+            );
+          }
+          deny.disabled = false;
+
+          async function decide(action) {
+            approve.disabled = true;
+            deny.disabled = true;
+            status.style.display = "none";
+            const selected = document.querySelector('input[name="api-key"]:checked');
+            const decisionResponse = await fetch("/oauth/consent/decision", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${accessToken}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                authorizationId: safeAuthorizationId,
+                action,
+                ...(action === "approve" && selected
+                  ? { apiKeyId: selected.value }
+                  : {}),
+              }),
+            });
+            const result = await decisionResponse.json().catch(() => null);
+            if (!decisionResponse.ok || !result?.ok || !result.redirectUrl) {
+              fail(result?.error?.message || "The authorization decision could not be completed.");
+              return;
+            }
+            location.assign(result.redirectUrl);
+          }
+
+          approve.addEventListener("click", () => void decide("approve"));
+          deny.addEventListener("click", () => void decide("deny"));
+        }
+      }
+    </script>
+  </body>
+</html>

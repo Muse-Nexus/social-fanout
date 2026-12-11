@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Status - Social Fanout</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'"
+    />
+    <meta
+      name="description"
+      content="Point-in-time liveness and runtime readiness checks for the hosted Social Fanout API."
+    />
+    <meta name="robots" content="index,follow,max-snippet:-1" />
+    <link rel="canonical" href="https://socialfanout.com/status" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+    <meta name="theme-color" content="#18201f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta property="og:title" content="Social Fanout Service Status" />
+    <meta
+      property="og:description"
+      content="Fresh hosted-API liveness and runtime readiness checks, with explicit scope boundaries."
+    />
+    <meta property="og:url" content="https://socialfanout.com/status" />
+    <meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/trust-pages.css" />
+    <script src="/theme.js"></script>
+    <script src="/status.js" defer></script>
+    <link rel="stylesheet" href="/brand-identity.css" />
+  </head>
+  <body class="trust-page">
+    <nav class="trust-nav" aria-label="Primary navigation">
+      <a class="trust-brand sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a>
+      <div class="nav-links">
+        <a href="/quickstart">Docs</a>
+        <a href="/faq">FAQ</a>
+        <a href="/status" aria-current="page">Status</a>
+        <a href="/security">Security</a>
+        <a href="/changelog">Changelog</a>
+      </div>
+    </nav>
+
+    <main class="trust-main">
+      <p class="trust-eyebrow">Live, point-in-time checks</p>
+      <h1>Current service status</h1>
+      <p class="trust-lede">
+        This page checks the hosted Social Fanout API from your browser. It
+        separates application liveness from runtime dependency readiness so a
+        green response says exactly what was measured—and nothing more.
+      </p>
+
+      <section
+        class="trust-panel status-summary"
+        id="status-summary"
+        data-state="checking"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <span class="status-dot" aria-hidden="true"></span>
+        <div class="status-copy">
+          <strong id="overall-status">Checking the hosted API…</strong>
+          <span id="overall-detail">Running fresh liveness and readiness requests.</span>
+        </div>
+        <button class="status-refresh" id="refresh-status" type="button">
+          Check again
+        </button>
+      </section>
+
+      <div class="check-grid">
+        <section class="trust-panel check-card" id="liveness-card" data-state="checking">
+          <div class="check-heading">
+            <span class="check-mark" aria-hidden="true"></span>
+            <h2>API liveness</h2>
+          </div>
+          <p class="check-result" id="liveness-result">Checking…</p>
+          <p class="check-detail" id="liveness-detail">
+            Waiting for <code>/health</code>.
+          </p>
+          <p class="check-purpose">
+            Confirms that the Social Fanout application process is responding.
+          </p>
+          <a class="endpoint-link" href="/health">Open raw /health response →</a>
+        </section>
+
+        <section class="trust-panel check-card" id="readiness-card" data-state="checking">
+          <div class="check-heading">
+            <span class="check-mark" aria-hidden="true"></span>
+            <h2>Runtime readiness</h2>
+          </div>
+          <p class="check-result" id="readiness-result">Checking…</p>
+          <p class="check-detail" id="readiness-detail">
+            Waiting for <code>/health/ready</code>.
+          </p>
+          <p class="check-purpose">
+            Confirms the configured runtime stores and required schema checks
+            are responding. Errors are intentionally sanitized.
+          </p>
+          <a class="endpoint-link" href="/health/ready">Open raw /health/ready response →</a>
+        </section>
+      </div>
+
+      <p class="trust-updated" id="last-checked">Not checked yet.</p>
+      <noscript>
+        <div class="trust-callout warning">
+          JavaScript is off, so this page cannot run its live checks. You can
+          still open <a href="/health">/health</a> and
+          <a href="/health/ready">/health/ready</a> directly.
+        </div>
+      </noscript>
+
+      <section class="trust-section">
+        <h2>What these checks do not prove</h2>
+        <ul class="trust-list">
+          <li>
+            <strong>Provider availability is separate.</strong> A social
+            network can be unavailable, rate-limited, or awaiting app approval
+            while the Social Fanout runtime remains ready.
+          </li>
+          <li>
+            <strong>Account access is separate.</strong> Each connection still
+            depends on the permissions and state of that customer-owned social
+            account.
+          </li>
+          <li>
+            <strong>This is not an uptime percentage or SLA.</strong> These are
+            fresh point-in-time checks; this page does not calculate historical
+            availability.
+          </li>
+          <li>
+            <strong>A successful publish has its own receipt.</strong> Use the
+            dashboard or job endpoint to inspect the destination-specific
+            outcome for an individual request.
+          </li>
+        </ul>
+      </section>
+
+      <section class="trust-section">
+        <h2>Something looks wrong?</h2>
+        <p>
+          Send the time, affected endpoint or provider, and a Social Fanout job
+          ID when available. Do not email API keys, OAuth tokens, passwords, or
+          customer content.
+        </p>
+        <a
+          class="trust-action"
+          href="mailto:hello@socialfanout.com?subject=Social%20Fanout%20service%20issue"
+          >Report a service issue</a
+        >
+      </section>
+    </main>
+
+    <footer class="trust-footer">
+      <span>© 2026 Social Fanout · A Muse Nexus product</span>
+      <div class="trust-footer-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/security">Security</a>
+        <a href="/changelog">Changelog</a>
+        <a href="mailto:hello@socialfanout.com">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>

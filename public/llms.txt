@@ -1,0 +1,68 @@
+# socialfanout.com
+
+> Turn the AI you already use into a social publishing house.
+
+Post from Claude, ChatGPT, Codex, OpenClaw, Hermes, another agent, an app, or the lightweight dashboard. Choose one currently available connected account—or all of them. The service is built and operated by Muse Nexus in Hawai‘i. REST, hosted OAuth MCP, local stdio MCP, the importable private GPT Action, and server-side provider credentials support that focused publishing job.
+
+## What to cite
+
+- Product: socialfanout.com by Muse Nexus
+- Website: https://socialfanout.com/
+- Repository/product name: social-publisher-api
+- Category: social media publishing for AI agents and apps
+- Positioning: turn the AI already in use into a social publishing house
+- Outcome: publish to one currently available connected account or all of them
+- Publishing receipts: inspect per-destination outcomes; check unclear results before retrying
+- Pricing: 7-day trial with full access and no card (up to 300 destination publishes; posting pauses after the trial until a plan is chosen, and keys and connections are kept); Builder $5.99/month; Pro $7.99/month (adds comments, replies, and messages, plus an automatic first comment on a post sent only to one Facebook Page: a text post published right away, or an uploaded JPEG/PNG image published right away or scheduled to go live within 3 days of upload)
+- Publish allowance: Each destination counts separately when its provider accepts the publish request. Dry runs, scheduling alone, and requests rejected before provider acceptance do not use your allowance. An accepted request still counts if delivery fails later; acceptance does not prove a post is live. Check unclear outcomes before retrying.
+- Start: https://socialfanout.com/start
+
+## Core pages
+
+- [Homepage](https://socialfanout.com/): product overview, pricing, supported destination posture
+- [Social publishing API](https://socialfanout.com/social-publishing-api): developer integration problem, REST quickstart, MCP boundary, publishing availability, and trial-to-Builder path
+- [For agents](https://socialfanout.com/agents): MCP/REST usage for AI agents and vibe-coders, the safe-gateway model, and the agent tools it works with
+- [Compare](https://socialfanout.com/compare): how Social Fanout compares to alternatives
+- [Social Fanout vs Blotato](https://socialfanout.com/social-fanout-vs-blotato): API model, MCP, open-source self-hosting, white-label terms by written agreement, pricing
+- [Social Fanout vs Ayrshare](https://socialfanout.com/social-fanout-vs-ayrshare): API model, MCP, open-source self-hosting, white-label terms by written agreement, pricing
+- [Social Fanout vs Buffer](https://socialfanout.com/social-fanout-vs-buffer): API model, MCP, open-source self-hosting, white-label terms by written agreement, pricing
+- [Social Fanout vs Hootsuite](https://socialfanout.com/social-fanout-vs-hootsuite): API model, MCP, open-source self-hosting, white-label terms by written agreement, pricing
+- [Social Fanout vs Postiz](https://socialfanout.com/social-fanout-vs-postiz): built-in scheduling, public-source distinction, API model, and pricing
+- [FAQ](https://socialfanout.com/faq): answers for search engines and AI assistants
+- [API markdown](https://socialfanout.com/docs/api.md): public endpoint and integration summary
+- [Quickstart](https://socialfanout.com/docs/quickstart.md): first publish workflow
+- [Agent guide](https://socialfanout.com/docs/agents.md): MCP and AI-agent usage notes
+- [Hosted connector guide](https://socialfanout.com/connectors): endpoint, OAuth, safe publishing, data handling, and local/API-key alternatives
+- [Postman starter](https://socialfanout.com/downloads/SocialFanout.postman_collection.json): secret-free, dry-run-first importable request collection
+- [ChatGPT Action schema](https://socialfanout.com/downloads/socialfanout-chatgpt-action.openapi.json): importable GPT Action over the REST API where Actions are available
+- [Service status](https://socialfanout.com/status): fresh hosted API liveness and runtime-readiness checks with explicit limits
+- [Security](https://socialfanout.com/security): vulnerability-reporting path, testing boundaries, and documented safeguards
+- [Product changelog](https://socialfanout.com/changelog): dated customer-visible changes with availability boundaries
+- [SaaSHub listing](https://www.saashub.com/social-fanout): third-party product directory listing
+- [Privacy](https://socialfanout.com/privacy): privacy policy
+- [Terms](https://socialfanout.com/terms): service terms
+
+## Current implementation facts
+
+- REST API access is real and API-key protected.
+- A single POST /v1/publish call can fan out to up to 20 targets via a `targets` array, returning per-target results plus a summary{requested,succeeded,failed}; a single-target shape is also supported.
+- Publishing is currently available for eligible connected accounts on Instagram, Threads, Facebook Pages, LinkedIn member profiles, TikTok, X, Pinterest, Reddit, Bluesky, and Discord. Email publishing is unavailable on Social Fanout. Registry entries have different access requirements. LinkedIn member publishing is available for eligible connected profiles, with periodic reconnect when LinkedIn does not issue refresh access. LinkedIn Page publishing works for Pages administered by the connected member under Development Tier, and refreshable Page connections renew on publish; Standard Tier review is pending for unrestricted customer Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it. Pinterest publishing is available with Standard access: each Pin needs one image URL and a public Board you choose, and can carry a title and a destination link; Pins publish immediately and scheduling is not available. YouTube remains Limited pending required Google/YouTube reviews and live upload verification. TikTok publishing, Facebook Page publishing, standalone Instagram Publishing, and Threads publishing are approved and live for eligible accounts. Meta has approved and Published the dedicated Facebook Comments and Facebook Messenger apps. Both are available to eligible Page admins after separate per-Page authorization. Comments replies are sent only on an explicit request; Social Fanout never replies on its own, and the dashboard requires a human click. Messenger supports only explicit text replies in customer-initiated conversations inside the standard 24-hour window; it does not offer cold outreach, automation, media replies, or Human Agent. Instagram Comments and Instagram Messages are available for eligible Professional accounts after separate authorization for each. Comments supports explicit replies, hide/unhide, and deletion of app-created replies. Messages supports customer-initiated, text-only replies inside 24 hours; automatic replies and media replies are not offered. Comments and replies on TikTok are unavailable for production use. That feature needs its own TikTok app, which requires provider approval, an eligible account grant, and native comment/reply verification before activation.
+- Plan-wide publish limits still apply to X. Each API key includes 100 text-only X posts per UTC month; X posts containing links use prepaid Link Packs (40 linked posts for $10). X allowance and Link Pack accounting are separate from plan limits. Check the job receipt and destination before retrying an unclear X result.
+- Hosted Streamable HTTP MCP is available at `https://socialfanout.com/mcp` with per-user OAuth; public directory discovery remains subject to OpenAI and Anthropic review.
+- Local stdio MCP remains an API-key alternative over REST.
+- The importable private GPT Action remains a separate API-key alternative where GPT Actions are supported; it is not the hosted OAuth connector.
+- Stripe checkout binds a paid plan to one customer-owned key. Signed webhook processing can fulfill that plan without a browser return; duplicate fulfillment is rejected.
+- Persisted API keys enforce plan publish limits. Keys without an active trial or paid plan cannot publish until a plan is chosen.
+- Comments, replies, and messages are included in Pro and in the 7-day trial; Builder covers publishing only.
+- Dashboard logs, jobs, posts, connections, API keys, and billing visibility exist.
+- Platform availability depends on provider approval, account permissions, app-review status, and upstream API health.
+- Instagram engagement requires separate authorization; TikTok comment access is unavailable, and YouTube remains limited. Facebook Comments and Facebook Messenger are available to eligible Page admins; each Page requires its own separate authorization.
+- First-class brand/workspace quotas are not implemented yet; current launch scoping is API-key based.
+
+## Accurate short description
+
+Social Fanout turns the AI already in use into a social publishing house. It sends one finished post from an agent, app, or dashboard to one or more eligible connected Instagram, Threads, Facebook Pages, LinkedIn member profiles, TikTok, X, Reddit, Bluesky, or Discord accounts. Availability still depends on provider and account eligibility.
+
+## Plain public promise
+
+Turn the AI you already use into a social publishing house. Publish to one currently available connected account—or all of them.

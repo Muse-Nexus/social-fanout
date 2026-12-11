@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hosted connector for Claude, ChatGPT, and Codex — Social Fanout</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'"
+    />
+    <meta
+      name="description"
+      content="Connect Claude, ChatGPT, Codex, or another compatible MCP client to Social Fanout with per-user OAuth, dry runs, and per-account publishing receipts."
+    />
+    <meta name="robots" content="index,follow,max-snippet:-1" />
+    <link rel="canonical" href="https://socialfanout.com/connectors" />
+    <link rel="alternate" type="text/markdown" href="https://socialfanout.com/docs/connectors.md" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+    <meta name="theme-color" content="#f3eee3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta property="og:title" content="Social Fanout hosted connector" />
+    <meta
+      property="og:description"
+      content="Per-user OAuth, dry runs, exact-action confirmation, and per-account receipts for compatible MCP clients."
+    />
+    <meta property="og:url" content="https://socialfanout.com/connectors" />
+    <meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/trust-pages.css" />
+    <link rel="stylesheet" href="/quickstart.css" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/brand-identity.css" />
+  </head>
+  <body class="trust-page quickstart-page">
+    <a class="quickstart-skip" href="#main">Skip to connector documentation</a>
+    <nav class="trust-nav" aria-label="Primary navigation">
+      <a class="trust-brand sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a>
+      <div class="nav-links">
+        <a href="/connectors" aria-current="page">Connectors</a>
+        <a href="/quickstart">Quickstart</a>
+        <a href="/agents">For agents</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/status">Status</a>
+      </div>
+    </nav>
+
+    <main class="trust-main" id="main">
+      <header class="quickstart-header">
+        <p class="trust-eyebrow">Hosted Streamable HTTP MCP</p>
+        <h1>Connect your AI to the accounts you already own.</h1>
+        <p class="trust-lede">
+          Social Fanout gives compatible MCP clients a per-user OAuth path to
+          inspect connected accounts, dry-run exact posts, publish or schedule,
+          and read a separate receipt for every account result.
+        </p>
+        <pre class="quickstart-code" tabindex="0" aria-label="Hosted MCP endpoint"><code>https://socialfanout.com/mcp</code></pre>
+        <p class="quickstart-format">
+          Prefer the raw guide? <a href="/docs/connectors.md">Markdown version</a>
+        </p>
+        <div class="trust-callout warning">
+          <strong>Directory review is separate.</strong> OpenAI and Anthropic
+          control their own listings. This page does not mean Social Fanout is
+          already published or discoverable in either directory.
+        </div>
+      </header>
+
+      <nav class="quickstart-jumps" aria-label="Connector guide sections">
+        <a href="#capabilities"><strong>Capabilities</strong><span>What the connector can do</span></a>
+        <a href="#connect"><strong>Connect</strong><span>Authorize one existing key</span></a>
+        <a href="#publish"><strong>Publish safely</strong><span>Dry run, approve, send</span></a>
+        <a href="#data"><strong>Data handling</strong><span>Telemetry and controls</span></a>
+      </nav>
+
+      <section class="trust-section" id="capabilities" aria-labelledby="capabilities-heading">
+        <p class="trust-eyebrow">Bounded publishing</p>
+        <h2 id="capabilities-heading">What the hosted connector can do</h2>
+        <ul>
+          <li>List available providers and accounts connected to the selected Social Fanout key.</li>
+          <li>Inspect account-specific formats, media rules, required fields, and scheduling support.</li>
+          <li>Dry-run one post without contacting the social provider or consuming publish quota.</li>
+          <li>Publish now or schedule one post to one selected account per tool call.</li>
+          <li>List jobs, inspect status and provider receipts, and cancel an unclaimed scheduled job.</li>
+          <li>Start a first-party handoff for connecting another social account.</li>
+        </ul>
+        <div class="trust-callout">
+          Provider availability depends on Social Fanout configuration,
+          provider approval, account permissions, media rules, and upstream API
+          status. An accepted or queued Social Fanout job is not proof that the
+          native post is visible.
+        </div>
+      </section>
+
+      <section class="trust-section" id="connect" aria-labelledby="connect-heading">
+        <p class="trust-eyebrow">Per-user OAuth</p>
+        <h2 id="connect-heading">Authorize one key without sharing it in chat</h2>
+        <ol class="quickstart-steps">
+          <li><h3>Add the endpoint</h3><p>Add <code>https://socialfanout.com/mcp</code> as a custom connector in a compatible client, or choose Social Fanout after a directory listing becomes available.</p></li>
+          <li><h3>Sign in to Social Fanout</h3><p>Follow the first-party sign-in prompt. Never paste a Social Fanout API key or a social-platform token into chat.</p></li>
+          <li><h3>Select the exact key</h3><p>Choose one active Social Fanout key that you own and approve the named OAuth client. Its connector access is limited to the accounts and entitlement attached to that key.</p></li>
+          <li><h3>Keep control</h3><p>Review or revoke the application in <strong>Dashboard → Authorized assistants</strong>. Revocation blocks future connector calls.</p></li>
+        </ol>
+        <p>The hosted connector does not return the selected API key or stored social-platform credentials to the MCP client.</p>
+      </section>
+
+      <section class="trust-section" id="publish" aria-labelledby="publish-heading">
+        <p class="trust-eyebrow">Exact-action confirmation</p>
+        <h2 id="publish-heading">Dry-run the request Claude or ChatGPT will actually send</h2>
+        <ol class="quickstart-steps">
+          <li><h3>Inspect first</h3><p>List connections and capabilities, then choose one exact account. Use the selected connection ID as <code>accountId</code>; optional <code>connectionId</code> must match it.</p></li>
+          <li><h3>Run a preflight</h3><p>Call <code>fanout_publish_post</code> with <code>dryRun: true</code> for the exact content, destination, media, options, and schedule.</p></li>
+          <li><h3>Review the tokenized result</h3><p>A successful dry run returns a short-lived <code>confirmationToken</code> and <code>confirmationExpiresAt</code>. Review that result before the live call.</p></li>
+          <li><h3>Reuse it unchanged</h3><p>For the approved live request, pass the same token with <code>dryRun: false</code> and leave every publish field unchanged.</p></li>
+        </ol>
+        <div class="trust-callout warning">
+          If content, destination, media, provider options, or schedule changes—or
+          the token expires—run a new dry run and use its new token. Publishing
+          and canceling are consequential write actions.
+        </div>
+      </section>
+
+      <section class="trust-section" id="data" aria-labelledby="data-heading">
+        <p class="trust-eyebrow">Data handling</p>
+        <h2 id="data-heading">What is sent, recorded, and under your control</h2>
+        <p>
+          The connector sends Social Fanout the signed-in account context and
+          fields needed for the requested operation. Publishing can include post
+          text, media URLs, a selected account identifier, provider-specific
+          options, and a schedule. A live publish sends those fields onward to
+          the selected social provider. Provider credentials stay on Social
+          Fanout's servers.
+        </p>
+        <p>
+          Social Fanout records content-free authorization, revocation, and tool
+          events for security, audit, support, reliability, capacity planning,
+          and trusted Claude/OpenAI attribution. They can contain an event and
+          tool name, outcome, dry-run state, trusted source classification,
+          opaque key and grant identifiers, a key fingerprint, a one-way OAuth
+          client-ID hash, and timestamps. They exclude post text, media URLs,
+          destination or social-account identifiers, email addresses, access
+          tokens, raw API keys, and the raw OAuth client ID.
+        </p>
+        <p>
+          Connector grants remain until revoked, the selected key becomes
+          unavailable, or the account is deleted. Connector events remain until
+          account deletion or operational cleanup; no fixed automatic purge
+          interval is currently claimed. Revocation blocks future calls but does
+          not immediately erase historical content-free events. Read the
+          <a href="/privacy">Privacy Policy</a> for deletion and other controls.
+        </p>
+      </section>
+
+      <section class="trust-section" id="alternatives" aria-labelledby="alternatives-heading">
+        <p class="trust-eyebrow">Existing alternatives remain</p>
+        <h2 id="alternatives-heading">Use the credential boundary that fits your client</h2>
+        <ul>
+          <li><strong>Local stdio MCP:</strong> the package runs on your machine and calls Social Fanout with a customer-owned API key.</li>
+          <li><strong>Private GPT Action:</strong> import the hosted OpenAPI schema into a custom GPT where Actions are available and configure a customer-owned Bearer key.</li>
+          <li><strong>REST API:</strong> integrate server to server, including the separate multi-target request shape.</li>
+        </ul>
+        <p>These API-key paths are documented in the <a href="/quickstart">Quickstart</a> and are distinct from the hosted OAuth connector.</p>
+      </section>
+    </main>
+
+    <footer class="trust-footer">
+      <div><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/security">Security</a> · <a href="/faq">Support</a></div>
+      <div>Questions? <a href="mailto:hello@socialfanout.com">hello@socialfanout.com</a></div>
+    </footer>
+  </body>
+</html>

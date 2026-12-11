@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; media-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com; connect-src 'self' https://gdcfvscjmnfkfwsjpaxn.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://us.i.posthog.com https://eu.i.posthog.com; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'"
+    />
+<title>Social Publishing for AI Agents &amp; Apps | Social Fanout</title>
+<link rel="canonical" href="https://socialfanout.com/" />
+<link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+<link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+<meta
+      name="description"
+      content="Create, schedule and publish social media posts with AI. Connect Claude, Codex or compatible agents through MCP, or use ChatGPT Actions. 7-day trial, no card."
+    />
+<meta
+      name="robots"
+      content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+    />
+<link
+      rel="alternate"
+      type="text/markdown"
+      href="https://socialfanout.com/index.md"
+    />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="socialfanout.com" />
+<meta property="og:url" content="https://socialfanout.com/" />
+<meta property="og:title" content="Social Publishing for AI Agents &amp; Apps | Social Fanout" />
+<meta
+      property="og:description"
+      content="Create and schedule social posts with Claude, Codex, ChatGPT Actions or your own AI agent. Publish automatically to supported connected accounts."
+    />
+<meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Social Fanout branches one API call to connected and approved social destinations." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Social Publishing for AI Agents &amp; Apps | Social Fanout" />
+<meta
+      name="twitter:description"
+      content="Create and schedule social posts with Claude, Codex, ChatGPT Actions or your own AI agent. Publish automatically to supported connected accounts."
+    />
+<meta name="twitter:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+<meta name="twitter:image:alt" content="Social Fanout branches one API call to connected and approved social destinations." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/inked.css?v=20261129-trial-offer" />
+
+<script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://socialfanout.com/#organization",
+            "name": "socialfanout.com",
+            "url": "https://socialfanout.com/",
+            "logo": "https://socialfanout.com/favicon.png?v=relay-20261102"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://socialfanout.com/#website",
+            "url": "https://socialfanout.com/",
+            "name": "socialfanout.com",
+            "publisher": { "@id": "https://socialfanout.com/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://socialfanout.com/#app",
+            "name": "socialfanout.com",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://socialfanout.com/",
+            "description": "Create, schedule and publish social posts from one dashboard, your AI agent or your app. Publish to the supported connected accounts you choose.",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Builder",
+                "price": "5.99",
+                "priceCurrency": "USD",
+                "description": "Monthly plan after a 7-day trial with no card: every available publishing destination, 3,000 destination publishes a month, counted on provider acceptance, dashboard, REST API and MCP for AI agents.",
+                "url": "https://socialfanout.com/signup?plan=builder"
+              },
+              {
+                "@type": "Offer",
+                "name": "Pro",
+                "price": "7.99",
+                "priceCurrency": "USD",
+                "description": "Monthly plan after a 7-day trial with no card: everything in Builder, plus comments, replies and messages (Facebook Pages and Instagram today).",
+                "url": "https://socialfanout.com/signup?plan=pro"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+<link rel="stylesheet" href="/brand-identity.css" />
+</head>
+<body class="inked"><a class="skip-link" href="#main">Skip to content</a>
+<nav aria-label="Main navigation"><a class="wordmark sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="nav-links"><a href="#publishing">Product</a><a href="#developers">For developers</a><a href="#pricing">Pricing</a><a href="/compare">Compare</a><a href="/login">Sign in</a><a class="button nav-cta" href="/dashboard/setup">Start free <svg class="arrow-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></nav>
+<main id="main"><header class="hero" id="top"><p class="eyebrow">Social publishing for AI tools and apps.</p><h1 id="hero-h1">Approve one post.<br><em>Publish to the accounts you choose.</em></h1>
+<p class="hero-copy">Use your AI tools or the Social Fanout dashboard.</p>
+<a class="button" href="/dashboard/setup" aria-describedby="hero-offer-terms">Start your free 7-day trial <svg class="arrow-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<p class="hero-offer-terms" id="hero-offer-terms"><span>No credit card required.</span> <span>Then <a href="#pricing">$5.99/month</a> for publishing.</span></p>
+<p class="hero-proof"><a href="/quickstart">See the API &amp; MCP quickstart</a></p>
+<div class="hero-copy hero-tools" aria-label="Use Claude, Codex, ChatGPT Actions, OpenClaw, Hermes, or your own AI agent."><ul class="ai-tools ai-tool-marks" aria-label="Compatible AI tools"><li><span>Claude</span></li><li><img src="/assets/ai-codex.png" width="32" height="32" alt="" aria-hidden="true"><span>Codex</span></li><li><img src="/assets/ai-openai.svg" width="32" height="32" alt="" aria-hidden="true"><span>ChatGPT Actions</span></li><li><img src="/assets/ai-openclaw.svg" width="32" height="32" alt="" aria-hidden="true"><span>OpenClaw</span></li><li><img src="/assets/ai-hermes.png" width="32" height="32" alt="" aria-hidden="true"><span>Hermes</span></li></ul><span class="own-agent">Or use your own AI agent. You choose which accounts get the post.</span></div>
+<p class="fine">Choose a network first. Sign in when you connect.<br>Includes 300 destination publishes during your trial.</p>
+<p class="hero-proof"><a href="#networks">See our team’s published LinkedIn post</a></p>
+<details class="workflow-demo" id="workflow-demo"><summary>Watch the 23-second workflow <span aria-hidden="true">▶</span></summary><div class="workflow-demo-content"><video id="workflow-demo-video" controls playsinline preload="none" width="1280" height="720" poster="/assets/workflow-demo-poster.jpg?v=20261101-fanout-2" aria-describedby="workflow-demo-description"><source src="/assets/social-fanout-workflow.webm?v=20261101-fanout-2" type="video/webm"><source src="/assets/social-fanout-workflow.mp4?v=20261101-fanout-2" type="video/mp4"><p><a href="/assets/social-fanout-workflow.mp4?v=20261101-fanout-2">Watch the workflow video</a>.</p></video><p id="workflow-demo-description">The real Social Fanout interface shows a sample draft, image URL, selected accounts and schedule. The ending illustrates that same post fanning out to Bluesky and Threads—it is an illustrative preview, not a real send. No posts are sent. Media support varies by destination.</p></div></details>
+<section id="publishing-turnstile" class="publishing-turnstile" aria-label="Social publishing examples"><div class="turnstile-intro"><p>One idea. <em>Every connection.</em></p><span>DEMO POSTS · NOT PUBLISHED</span></div><div class="turnstile-stage" tabindex="0" role="region" aria-label="Demo publishing cards. Use left and right arrow keys to browse."><article class="turnstile-card" data-destination="instagram" aria-label="Demo post 1: Instagram"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#instagram"/></svg></span><div><span class="post-to">Post to</span><h2>Instagram</h2></div></div><img src="/assets/social-demo-still-life.webp" width="1254" height="1254" alt="Original AI-generated coffee and citrus editorial demo"><div class="demo-post-copy"><p>A little sunshine for your feed.</p><small>Professional accounts you connect</small></div></article><article class="turnstile-card" data-destination="facebook" aria-label="Demo post 2: Facebook Pages"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#facebook"/></svg></span><div><span class="post-to">Post to</span><h2>Facebook Pages</h2></div></div><img src="/assets/social-demo-still-life.webp" width="1254" height="1254" alt="Original AI-generated coffee and citrus editorial demo"><div class="demo-post-copy"><p>A fresh idea for your community.</p><small>Pages you are authorized to manage</small></div></article><article class="turnstile-card" data-destination="threads" aria-label="Demo post 3: Threads"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#threads"/></svg></span><div><span class="post-to">Post to</span><h2>Threads</h2></div></div><div class="type-post"><span>Small idea.<br><em>Big conversation.</em></span><i aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg></i></div><div class="demo-post-copy"><p>What are you making this week?</p><small>Eligible connected accounts</small></div></article><article class="turnstile-card" data-destination="bluesky" aria-label="Demo post 4: Bluesky"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#bluesky"/></svg></span><div><span class="post-to">Post to</span><h2>Bluesky</h2></div></div><img src="/assets/social-demo-coast.webp" width="1254" height="1254" alt="Original AI-generated coastal editorial demo"><div class="demo-post-copy"><p>A different view for your feed.</p><small>Eligible connected accounts</small></div></article><article class="turnstile-card" data-destination="linkedin" aria-label="Demo post 5: LinkedIn"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#linkedin"/></svg></span><div><span class="post-to">Post to</span><h2>LinkedIn</h2></div></div><img src="/assets/social-demo-coast.webp" width="1254" height="1254" alt="Original AI-generated coastal editorial demo"><div class="demo-post-copy"><p>Fresh perspectives start outside the usual routine.</p><small>Eligible member profiles</small></div></article><article class="turnstile-card" data-destination="twitter" aria-label="Demo post 6: X"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#twitter"/></svg></span><div><span class="post-to">Post to</span><h2>X</h2></div></div><div class="type-post"><span>Small idea.<br><em>Big conversation.</em></span><i aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg></i></div><div class="demo-post-copy"><p>Small ideas. Shared widely.</p><small>Text allowance · links use Link Packs</small></div></article><article class="turnstile-card" data-destination="tiktok" aria-label="Demo post 7: TikTok"><div class="post-card-heading"><span class="destination-logo"><img src="/assets/tiktok-official.png" width="56" height="56" alt="" aria-hidden="true"></span><div><span class="post-to">Post to</span><h2>TikTok</h2></div></div><div class="demo-video"><img src="/assets/fractal-video-poster.jpg" width="720" height="1280" alt="Frame from the existing abstract video preview"><span class="video-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="m8 4 12 8-12 8z"/></svg></span></div><div class="demo-post-copy"><p>Make a little room for motion.</p><small>Eligible accounts · privacy/disclosure review</small></div></article><article class="turnstile-card" data-destination="youtube" aria-label="Demo post 8: YouTube"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#youtube"/></svg></span><div><span class="post-to">Post to</span><h2>YouTube</h2></div></div><div class="demo-video"><img src="/assets/fractal-video-poster.jpg" width="720" height="1280" alt="Frame from the existing abstract video preview"><span class="video-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="m8 4 12 8-12 8z"/></svg></span></div><div class="demo-post-copy"><p>A new angle on your next video.</p><small>Limited/testing · not general availability</small></div></article><article class="turnstile-card" data-destination="reddit" aria-label="Demo post 9: Reddit"><div class="post-card-heading"><span class="destination-logo"><img src="/assets/reddit-official.png" width="56" height="56" alt="" aria-hidden="true"></span><div><span class="post-to">Post to</span><h2>Reddit</h2></div></div><img src="/assets/social-demo-still-life.webp" width="1254" height="1254" alt="Original AI-generated coffee and citrus editorial demo"><div class="demo-post-copy"><p>A weekend project worth sharing.</p><small>Community rules and account eligibility apply</small></div></article><article class="turnstile-card" data-destination="discord" aria-label="Demo post 10: Discord"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#discord"/></svg></span><div><span class="post-to">Post to</span><h2>Discord</h2></div></div><img src="/assets/social-demo-coast.webp" width="1254" height="1254" alt="Original AI-generated coastal editorial demo"><div class="demo-post-copy"><p>Share something with your community.</p><small>Authorized channels only</small></div></article><article class="turnstile-card" data-destination="pinterest" aria-label="Demo post 11: Pinterest"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#pinterest"/></svg></span><div><span class="post-to">Post to</span><h2>Pinterest</h2></div></div><img src="/assets/social-demo-still-life.webp" width="1254" height="1254" alt="Original AI-generated coffee and citrus editorial demo"><div class="demo-post-copy"><p>Save a little inspiration for later.</p><small>Public Boards you choose · publishes immediately</small></div></article><article class="turnstile-card" data-destination="linkedin-pages" aria-label="Demo post 12: LinkedIn Pages"><div class="post-card-heading"><span class="destination-logo"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/full-color-platform-marks.svg#linkedin-pages"/></svg></span><div><span class="post-to">Post to</span><h2>LinkedIn Pages</h2></div></div><img src="/assets/social-demo-coast.webp" width="1254" height="1254" alt="Original AI-generated coastal editorial demo"><div class="demo-post-copy"><p>An idea for your organization.</p><small>Existing approved access only</small></div></article></div><div class="turnstile-controls"><button id="turnstile-prev" type="button" hidden aria-label="Previous demo post" aria-controls="publishing-turnstile"><svg class="arrow-icon turnstile-arrow" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button id="turnstile-toggle" type="button" aria-controls="publishing-turnstile" hidden>Pause motion</button><button id="turnstile-next" type="button" hidden aria-label="Next demo post" aria-controls="publishing-turnstile"><svg class="arrow-icon turnstile-arrow" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><p class="turnstile-note">Original demo artwork, not customer posts. Account permissions and provider limits apply. <a href="#open">See availability</a>.</p></section></header>
+<section class="welcome-video-section section" id="welcome" aria-labelledby="welcome-title">
+  <div><p class="eyebrow">Meet the maker</p><h2 id="welcome-title">A welcome<br><em>from Mark.</em></h2></div>
+  <div class="section-copy"><p>How Social Fanout came to be, and how to use it with your apps and AI tools.</p><p class="fine">37 seconds · English captions available</p></div>
+  <figure class="welcome-video-frame">
+    <video id="welcome-video" controls playsinline preload="metadata" width="1920" height="1080" poster="/assets/social-fanout-welcome-poster.jpg?v=46f69960bdf1" aria-label="A welcome from Mark, the creator of Social Fanout" aria-describedby="welcome-video-description">
+      <source src="/assets/social-fanout-welcome.mp4?v=ef9f33a0e14d" type="video/mp4">
+      <track kind="captions" src="/assets/social-fanout-welcome.en.vtt" srclang="en" label="English" default>
+      <p><a href="/assets/social-fanout-welcome.mp4?v=ef9f33a0e14d">Watch the welcome video</a>.</p>
+    </video>
+    <figcaption id="welcome-video-description">Mark introduces Social Fanout. Use the player controls for sound and English captions. <a href="/dashboard/setup">Choose your first account</a>.</figcaption>
+  </figure>
+</section>
+
+<section class="publishing section" id="publishing"><div><p class="eyebrow" id="how">From idea to the accounts you choose</p><h2>Write it now.<br><em>Post it later.</em></h2></div><div class="section-copy"><p>Create your post, add an image or video URL, and choose when it goes out. Connect the accounts you want to publish to. No copying the same post into every app.</p><p>Choose “Schedule for later” and set a date and time. Social Fanout handles the send to supported destinations. You can also publish immediately.</p><a class="text-link" href="/dashboard/setup">Set up your connections <svg class="arrow-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><p class="fine">Choose a network first. Sign in for your free trial when you connect—no card required.</p></div><figure class="schedule-walkthrough"><a href="/dashboard/setup" aria-label="Open Social Fanout Publishing setup"><img src="/assets/publishing-schedule-walkthrough.jpg" width="1106" height="652" loading="lazy" alt="Social Fanout’s actual Publishing workspace: a post draft, image URL, Schedule for later selected, and a date and time field."></a><figcaption>Actual Social Fanout workspace · demonstration draft, not a scheduled or published post.</figcaption></figure>
+<div class="ai-workflow" aria-labelledby="ai-workflow-title"><div class="workflow-heading"><h3 id="ai-workflow-title">From your AI.<br>To your connections.</h3><button id="workflow-toggle" type="button" aria-controls="workflow-masonry" hidden>Pause preview</button></div><p class="fine">Illustrative workflow with original demo artwork—not a live AI conversation or a completed send.</p><div class="workflow-masonry" id="workflow-masonry">
+<figure class="workflow-card workflow-chatgpt"><header><span class="ai-mark-slot" data-ai-mark="chatgpt"><img src="/assets/ai-openai.svg" width="23" height="23" alt="" aria-hidden="true"></span><span>ChatGPT Actions</span><span class="workflow-stage">Draft</span></header><img src="/assets/social-demo-still-life.webp" width="1254" height="1254" loading="lazy" alt="Original generated still-life used in a demo drafting workflow"><figcaption><span class="draft-reveal">A little sunshine for your feed.</span><small>Demo copy · ready for your review</small></figcaption></figure>
+<figure class="workflow-card workflow-claude"><header><span>Claude</span><span class="workflow-stage">Review</span></header><blockquote>Publishing infrastructure for the AI you already use.</blockquote><div class="workflow-progress" aria-hidden="true"><i></i><i></i><i></i></div><figcaption>Real Muse Nexus copy, shown as a review step.</figcaption></figure>
+<figure class="workflow-card workflow-video"><video controls playsinline preload="none" poster="/assets/fractal-video-poster.jpg" aria-label="Owned fractal video used in the workflow"><source src="/tiktok-review-demo.mp4" type="video/mp4"></video><figcaption>Bring images and video into your workflow.</figcaption></figure>
+<figure class="workflow-card workflow-connect"><header><span>Social Fanout</span><span class="workflow-stage">Connect</span></header><img src="/assets/social-demo-coast.webp" width="1254" height="1254" loading="lazy" alt="Original generated coastal editorial demo"><div class="workflow-destinations"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/home-platform-marks.svg#instagram"/></svg><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/home-platform-marks.svg#facebook"/></svg><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/assets/home-platform-marks.svg#linkedin"/></svg></div><figcaption>Choose the eligible accounts you authorize.</figcaption></figure>
+<figure class="workflow-card workflow-proof"><a href="https://www.linkedin.com/feed/update/urn:li:share:7515704509579333632/" target="_blank" rel="noopener noreferrer"><img src="/assets/muse-nexus-linkedin-20261013.jpg" width="610" height="285" loading="lazy" alt="Actual Muse Nexus LinkedIn post published with Social Fanout"></a><figcaption>Our team published this post for Muse Nexus. <a href="https://www.linkedin.com/feed/update/urn:li:share:7515704509579333632/" target="_blank" rel="noopener noreferrer">View on LinkedIn</a></figcaption></figure>
+</div></div><ol class="schedule-steps"><li><span>01</span><strong>Create your post</strong><p>Add your words and an image or video URL.</p></li><li><span>02</span><strong>Choose the time</strong><p>Publish now, or pick a date and time for later.</p></li><li><span>03</span><strong>Connect and confirm</strong><p>Choose eligible accounts, then confirm your post.</p></li></ol><a class="text-link availability-link" href="#open">Account requirements and platform limits ↓</a></section>
+<section class="engagement section" id="engagement"><div><p class="eyebrow">Comments and messages</p><h2>Read and<br><em>reply.</em></h2></div><div class="section-copy"><h3>Facebook Pages.<br>Instagram Professional.</h3><p>Read comments. Reply to your audience.<br>Respond to customer-initiated messages.</p><p class="engagement-plan">Pro · $7.99 / month</p><p class="fine">Messages: text replies within 24 hours. Connect each feature separately. No automatic replies or cold outreach.</p><a class="button" href="#pricing">Explore Pro <svg class="arrow-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></section>
+<section class="developers section" id="developers"><div><p class="eyebrow">For your AI tools and your software</p><h2>Add social posting<br><em>to your app.</em></h2></div><div class="section-copy"><p>Let Claude or another compatible AI tool create and send posts through MCP. Building an app? Use our REST API to add social publishing without building each supported platform integration yourself.</p><p>Your users connect their own eligible accounts. Your software can send content, schedule supported posts and check job status. The same publishing tools work in the dashboard, too.</p><p>Dry run first. Review the content and destinations before you approve. After publishing, check the result for each account.</p><a class="text-link" href="/quickstart">Build your first integration <svg class="arrow-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><p><a class="text-link" href="/agents">Social posting for Claude and AI agents <svg class="arrow-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p><details class="integration-downloads"><summary>Integration files</summary><p><a href="/downloads/socialfanout-chatgpt-action.openapi.json">ChatGPT Action schema</a> · <a href="/downloads/SocialFanout.postman_collection.json">Postman starter</a></p></details><p class="fine">ChatGPT uses a private GPT Action where Actions are available; the current ChatGPT Action excludes LinkedIn publishing. Directory availability remains subject to provider review.</p></div></section><section class="pricing" id="pricing">
+      <div class="section-label reveal">Pricing</div>
+      <div class="section-title reveal" role="heading" aria-level="2" data-delay="1" style="margin: 0 auto 8px">
+        Try publishing free for 7 days. Pick a plan to keep posting.
+      </div>
+      <p class="price-lede reveal" data-delay="1">
+        Every plan includes the REST API, hosted OAuth MCP, and local MCP.
+      </p>
+      <ul class="price-facts reveal" data-delay="1">
+        <li><b>How publishes are counted</b><span>If two networks accept your post, it uses two publishes.</span></li>
+        <li><b>Check your network</b><span>See the <a href="#open">account requirements</a> for each destination.</span></li>
+        <li><b>X has its own allowance</b><span>100 text-only posts a month; linked posts use Link Packs — 40 linked posts for $10.</span></li>
+      </ul>
+      <div class="price-cards">
+        <div class="price-card reveal" data-delay="1">
+          <div class="plan-name">7-day trial</div>
+          <div class="price-tag">$0<span>/7 days</span></div>
+          <div class="plan-note">Posting pauses when your trial ends.</div>
+          <ul>
+            <li>Every available publishing destination</li>
+            <li>Comments and messages where available</li>
+            <li>Up to 300 destination publishes during the trial</li>
+            <li>No card needed</li>
+            <li>Then pick a plan to keep posting</li>
+          </ul>
+          <a href="/dashboard/setup" class="btn-plan btn-plan-fill"
+            >Start your 7-day trial</a
+          >
+        </div>
+        <div class="price-card featured reveal" data-delay="2">
+          <div class="plan-name">Builder</div>
+          <div class="price-tag">$5.99<span>/mo</span></div>
+          <div class="plan-note">Publish from your AI, your app, or the dashboard.</div>
+          <ul>
+            <li>Every available publishing destination</li>
+            <li>3,000 destination publishes/month</li>
+            <li>Scheduled posts &amp; brand labels</li>
+            <li>Dashboard, REST API + MCP for AI agents</li>
+          </ul>
+          <a href="/signup?plan=builder&amp;ref=home" class="btn-plan btn-plan-fill"
+            >Choose Builder</a
+          >
+        </div>
+        <div class="price-card reveal" data-delay="3">
+          <div class="plan-name">Pro</div>
+          <div class="price-tag">$7.99<span>/mo</span></div>
+          <div class="plan-note">Builder plus comments and messages.</div>
+          <ul>
+            <li>Everything in Builder</li>
+            <li>Comments and replies</li>
+            <li>Messages</li>
+            <li>Facebook Pages and Instagram today</li>
+            <li>Automatic first comment (Facebook Pages)</li>
+          </ul>
+          <a href="/signup?plan=pro&amp;ref=home" class="btn-plan btn-plan-outline"
+            >Choose Pro</a
+          >
+        </div>
+      </div>
+      <details class="price-comparison" id="price-comparison"><summary>Considering Postiz? Compare the monthly plans.</summary>
+        <div class="comparison-body">
+          <h3>Social publishing from $5.99/month</h3>
+          <p>Use the AI tools you already work with. Builder includes dashboard publishing, scheduling, REST API and MCP. Pro adds supported Facebook Pages and Instagram Professional comments and messages.</p>
+          <dl class="comparison-plans">
+            <div><dt>Social Fanout Builder</dt><dd><strong>$5.99/month</strong><span>3,000 destination publishes/month</span></dd></div>
+            <div><dt>Social Fanout Pro</dt><dd><strong>$7.99/month</strong><span>Same publishing allowance, plus supported Facebook and Instagram comments and messages</span></dd></div>
+            <div><dt>Postiz Standard</dt><dd><strong>$29/month</strong><span>5 connected channels · no monthly post-count cap advertised</span></dd></div>
+          </dl>
+          <p>Different tools, different limits: Postiz also includes a visual calendar, analytics and media editing. Check <a href="#open">Social Fanout’s destination availability</a> and the features you need before switching.</p>
+          <p class="fine">X includes 100 text-only posts per key per UTC month. Linked X posts use separate $10 Link Packs for 40 credits; normal plan limits still apply. AI-tool subscriptions are separate. Monthly base prices checked November 1, 2026 against <a href="https://postiz.com/pricing" rel="noopener">Postiz’s official pricing</a>.</p>
+          <a class="text-link" href="/dashboard/setup">Try your workflow free for 7 days</a><p class="fine">No card · 300 destination publishes during your trial · Connect only accounts you choose.</p>
+        </div>
+      </details>
+      <details class="price-fine reveal"><summary>The exact terms</summary><div class="price-fine-body">
+        The 7-day trial gives full access with no card: every available
+        publishing destination, plus comments and messages where they are
+        available (Facebook Pages and Instagram today), up to 300 destination publishes in
+        total. When the trial ends, posting pauses until you pick a plan. Your
+        keys and connected accounts are kept; nothing is deleted. Builder is
+        $5.99/month for 3,000 destination publishes a month. Pro is $7.99/month and adds
+        comments, replies and messages. Pro can also add one automatic first
+        comment, up to 2,000 characters, to a post sent only to one Facebook
+        Page: a text post published right away, or an uploaded JPEG or PNG
+        image published right away or scheduled to go live within 3 days of
+        upload. Connect Facebook Comments for that Page first; it is separate
+        from publishing. The comment is sent once, only after Facebook
+        confirms your post is live; for a scheduled image, that happens after
+        it goes live at its scheduled time. If it can&rsquo;t be sent, your
+        post stays up; if we can&rsquo;t tell whether it went through, it
+        shows as unknown and is never resent. Scheduled text posts, video
+        posts, posts to several destinations at once, and other networks are
+        not supported yet. Each destination counts separately when
+        its provider accepts the publish request. Dry runs, scheduling alone,
+        and requests rejected before provider acceptance do not use your allowance.
+        An accepted request still counts if delivery fails later; acceptance
+        does not prove a post is live. Check unclear outcomes before retrying.
+        Plan-wide publish limits still apply. X is additionally limited to 100
+        included text-only posts per API key per UTC month; an X post containing
+        a link uses one prepaid Link Pack credit (40 linked posts for $10). X allowance and Link Pack accounting are separate from plan limits. Check the job receipt and destination before retrying an unclear X result. Platform availability
+        depends on provider approval, account permissions, app review status,
+        and upstream API health.
+      </div></details>
+    </section>
+<section id="open" class="availability"><details class="capability-disclosure"><summary>Supported networks. Capabilities and limits.</summary>
+  <div class="wrap">
+    <div class="rv">
+      <div class="kick">Destination availability</div>
+      <h2>See what you can use today.</h2>
+      <p class="lead">Publishing, comments, and messages have separate access requirements. Check the table for supported accounts and any current limits.</p>
+    </div>
+    <div class="tbl rv legacy-table">
+<table class="capability-table" role="table" aria-label="Destination capabilities">
+            <thead>
+              <tr>
+                <th scope="col">Platform</th>
+                <th scope="col">Publishing</th>
+                <th scope="col">Comments &amp; replies</th>
+                <th scope="col">Messages</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="platform-cell">X / Twitter</span></td>
+                <td><span class="capability-state state-live">Available</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">LinkedIn members</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Eligible member profiles.</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">LinkedIn Pages</span></td>
+                <td><span class="capability-state state-limited">Administered Pages</span><span class="capability-detail">Publish to Pages you administer. Broader customer Page access is not yet generally available; LinkedIn Standard Tier approval is required.</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">TikTok</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Content Posting approved.</span></td>
+                <td><span class="capability-state state-limited">Waiting on TikTok</span><span class="capability-detail">TikTok must approve comments access before SocialFanout can verify eligible-account comments and replies.</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">Facebook Pages</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Page publishing approved.</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Eligible authorized Pages; receive comments and send explicit public replies. No automatic replies; dashboard replies require a human click.</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Eligible authorized Pages; customer-initiated conversations and explicit text-only replies within 24 hours.</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">Instagram</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Image and Reel publishing approved.</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Eligible Professional accounts; separate authorization. Explicit replies, hide/unhide, and delete app-created replies.</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Eligible Professional accounts; separate authorization. Customer-initiated, text-only replies within 24 hours.</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">Threads</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Text and image publishing approved.</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">Pinterest</span></td>
+                <td><span class="capability-state state-live">Available</span><span class="capability-detail">Image Pins to public Boards you choose, with an optional title and destination link. Pins publish immediately; scheduling is not available.</span></td>
+                <td><span class="capability-state state-v2">No public API</span></td>
+                <td><span class="capability-state state-v2">No public API</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">YouTube</span></td>
+                <td><span class="capability-state state-limited">Limited · SocialFanout + Google</span><span class="capability-detail">Google/YouTube review and SocialFanout live upload verification must finish before uploads open broadly.</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+                <td><span class="capability-state state-v2">No public API</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">Bluesky</span></td>
+                <td><span class="capability-state state-live">Available</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">Reddit</span></td>
+                <td><span class="capability-state state-live">Available</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">Discord</span></td>
+                <td><span class="capability-state state-live">Available</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+              </tr>
+              <tr>
+                <td><span class="platform-cell">Email</span></td>
+                <td><span class="capability-state state-v2">Unavailable</span></td>
+                <td><span class="capability-state state-v2">Not applicable</span></td>
+                <td><span class="capability-state state-v2">Not integrated</span></td>
+              </tr>
+            </tbody>
+          </table>
+</div>
+<div class="legacy-note rv"><p><strong>Connect to use:</strong> authorize each destination through its supported setup. Most use OAuth; Bluesky uses an app password. Comments and messages may need separate authorization.</p><p><strong>Connection maintenance:</strong> provider credentials stay server-side and refresh only where supported. LinkedIn member connections normally need reconnecting about every 60 days when LinkedIn does not issue refresh access.</p><p class="availability-copy">
+            <strong>Available</strong> means the publishing connector is open
+            for an eligible connected account. Comments and messages have
+            separate availability and account requirements.
+          </p></div>
+    <p class="legend rv"><b>Available</b> — working for eligible connected accounts.&nbsp; <b>Limited</b> — the restrictions beside the platform apply.&nbsp; <b>Waiting on TikTok</b> — awaiting provider approval.&nbsp; <b>Not integrated</b> — we have not implemented this feature.&nbsp; <b>No public API</b> — the network's current public API does not provide this feature.&nbsp; <b>Not applicable</b> — this destination has no post-comment surface.</p>
+  </div>
+</details></section>
+
+<section class="section section-narrow" id="faq">
+      <div class="center">
+        <div class="section-label reveal">FAQ</div>
+        <div class="section-title reveal" role="heading" aria-level="2" data-delay="1" style="margin: 0 auto">
+          The questions developers actually ask.
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq reveal">
+          <summary>Do I have to hand over platform passwords or tokens?</summary>
+          <p>
+            Most destinations use an OAuth redirect. Bluesky requires an app
+            password, entered in Social Fanout’s connection setup. Provider
+            credentials stay server-side; your publishing app or agent uses
+            only the Social Fanout API key. Treat that key as a publishing credential.
+          </p>
+        </details>
+        <details class="faq reveal">
+          <summary>Can I see and control exactly what gets posted?</summary>
+          <p>
+            Review the content, accounts, and timing before submitting a
+            publish or schedule request. Created jobs retain their status and
+            provider receipts when available. An accepted or unclear result
+            is not proof that a post is live; inspect the receipt and destination.
+          </p>
+        </details>
+        <details class="faq reveal">
+          <summary>Which destinations are actually available right now?</summary>
+          <p>
+            Publishing is currently available for eligible connected accounts
+            on <strong>Instagram, Threads, Facebook Pages, LinkedIn member profiles, TikTok, X,
+            Pinterest, Reddit, Bluesky, and Discord</strong>. Email publishing is unavailable on Social Fanout. Instagram uses standalone Business Login for eligible
+            Professional accounts; Threads text and image publishing is live
+            for eligible connected accounts. Meta has approved and Published the
+            dedicated <strong>Facebook Comments and Facebook Messenger</strong>
+            apps. Both are available to eligible Page admins after separate
+            per-Page authorization. Comments replies are sent only on an
+            explicit request; Social Fanout never replies on its own, and the
+            dashboard requires a human click. Messenger supports only
+            explicit text replies in customer-initiated conversations inside the
+            standard 24-hour window, with no cold outreach, automation, media
+            replies, or Human Agent.
+            <strong>Instagram Comments and Instagram Messages</strong> are
+            available for eligible Professional accounts after separate
+            authorization for each. Comments supports explicit replies,
+            hide/unhide, and deletion of app-created replies. Messages supports
+            customer-initiated, text-only replies inside 24 hours; automatic
+            replies and media replies are not offered. <strong>Comments and replies on TikTok</strong> are waiting on TikTok approval.
+            SocialFanout must then verify eligible-account comments and replies before this lane opens.
+            <strong>Pinterest</strong> publishing is available: each Pin needs one
+            image and a public Board you choose, and can carry a title and a
+            destination link. Pins publish immediately; scheduling is not available.
+            <strong>YouTube</strong> remains Limited until Google/YouTube review and
+            SocialFanout live upload verification finish. The dashboard shows
+            conservative provider-level readiness; each account's scopes still
+            need a live connection check.
+            LinkedIn member publishing is available for eligible connected profiles,
+            with periodic reconnect when LinkedIn does not issue refresh access.
+            LinkedIn Page publishing works for Pages administered by the connected
+            member under Development Tier, and refreshable Page connections renew
+            on publish; Standard Tier review is pending for unrestricted customer
+            Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it.
+          </p>
+        </details>
+        <details class="faq reveal">
+          <summary>REST or MCP — and can I run it myself?</summary>
+          <p>
+            Both, on the same key and the same logs. Call <code>/v1/publish</code>
+            from your app, or wire the local MCP server into agent clients.
+            The managed production service publishes fresh checks at
+            <a href="/status">/status</a>. The source is
+            <a href="https://github.com/Muse-Nexus/social-fanout">public under AGPL-3.0</a>,
+            so you can also run it on your own infrastructure with your own
+            platform apps. White-label or resale of the hosted service
+            requires a separate written agreement.
+          </p>
+        </details>
+        <details class="faq reveal">
+          <summary>What counts as a "publish"?</summary>
+          <p>
+            Each destination counts separately when its provider accepts the
+            publish request. Dry runs, scheduling alone, and requests rejected
+            before provider acceptance do not use your allowance. An accepted
+            request still counts if delivery fails later; acceptance does not
+            prove a post is live. Check unclear outcomes before retrying.
+            Plans cap monthly destination publishes; the 7-day trial allows up
+            to 300 in total. If Facebook and Instagram each accept the same
+            update, that counts as two publishes.
+          </p>
+        </details>
+      </div>
+    </section>
+<section class="updates" aria-labelledby="updates-title">
+      <div>
+        <div class="section-label">Launch updates</div>
+        <h2 id="updates-title">Get publishing updates</h2>
+        <p>
+          Get an email when a new network opens for publishing, plus examples
+          you can try with your own AI tools.
+        </p>
+      </div>
+      <form id="updates-form">
+        <label for="updates-email">Email address</label>
+        <input
+          id="updates-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        />
+        <label class="honeypot-field" for="updates-website" aria-hidden="true">Website</label>
+        <input
+          class="honeypot-field"
+          id="updates-website"
+          name="website"
+          type="text"
+          aria-hidden="true"
+          tabindex="-1"
+          autocomplete="off"
+        />
+        <label class="consent-control" for="updates-consent">
+          <input
+            id="updates-consent"
+            name="consent"
+            type="checkbox"
+            value="yes"
+            required
+          />
+          <span>
+            Yes, email me Social Fanout product and provider updates. This is
+            separate from creating an account or API key. See the
+            <a href="/privacy">privacy policy</a>.
+          </span>
+        </label>
+        <button type="submit">Notify me</button>
+        <div class="status" id="updates-status" aria-live="polite"></div>
+        <p class="fine-print">
+          Product updates only. Unsubscribe any time using the link in an email
+          or by contacting hello@socialfanout.com.
+        </p>
+      </form>
+    </section><section class="comparison-discovery section" id="comparisons" aria-labelledby="comparison-heading"><div><p class="eyebrow">Find your fit</p><h2 id="comparison-heading">Compare your<br><em>publishing options.</em></h2></div><div class="section-copy"><p>Explore how Social Fanout compares with other publishing tools, from scheduling apps to developer APIs.</p><a class="text-link" href="/compare">Browse all comparisons →</a><ul class="comparison-shortcuts"><li><a href="/social-fanout-vs-postiz">Postiz</a></li><li><a href="/social-fanout-vs-ayrshare">Ayrshare</a></li><li><a href="/social-fanout-vs-buffer">Buffer</a></li><li><a href="/social-fanout-vs-hootsuite">Hootsuite</a></li><li><a href="/social-fanout-vs-blotato">Blotato</a></li></ul></div></section><section class="real-proof section" id="networks" aria-labelledby="proof-title"><div><p class="eyebrow">From our own account</p><h2 id="proof-title">Published with<br><em>Social Fanout.</em></h2><p class="proof-copy">We use Social Fanout for Muse Nexus, too. Open this post to see how it appeared on LinkedIn.</p><a class="text-link" href="https://www.linkedin.com/feed/update/urn:li:share:7515704509579333632/" target="_blank" rel="noopener noreferrer">View the published post <svg class="arrow-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><figure><a href="https://www.linkedin.com/feed/update/urn:li:share:7515704509579333632/" target="_blank" rel="noopener noreferrer"><img src="/assets/muse-nexus-linkedin-20261013.jpg" width="610" height="285" loading="lazy" alt="Actual Muse Nexus LinkedIn post published with Social Fanout"></a><figcaption>Actual LinkedIn post · Muse Nexus</figcaption></figure></section><section class="final section"><p class="eyebrow">Ready when you are</p><h2>Your next post.<br><em>Ready to go.</em></h2><a class="button" href="/dashboard/setup">Start your 7-day trial <svg class="arrow-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></section><aside class="origin-note"><p>Built and operated by <a href="https://musenexus.studio/">Muse Nexus</a>. Made in Hawai‘i.</p><p>Publishing infrastructure for real products and brands.</p></aside></main><footer><a class="wordmark sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div><a href="#faq">FAQ</a><a href="/quickstart">Docs</a><a href="/social-publishing-api">For developers</a><a href="/status">Status</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="/compare">Comparisons</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@socialfanout.com">Contact</a></div><p>© 2026 Muse Nexus · <a href="https://www.saashub.com/social-fanout" rel="noopener">Listed on SaaSHub</a></p></footer><script src="/inked-motion.js?v=20261104-discovery-1" defer></script><script src="/publishing-turnstile.js?v=20261101-gentle-1" defer></script><script src="/ai-workflow.js?v=20261101-guest-1" defer></script><dialog id="newsletter-popup" aria-labelledby="newsletter-popup-title" aria-describedby="newsletter-popup-copy">
+  <button class="newsletter-close" type="button" aria-label="Close newsletter signup">×</button>
+  <p class="eyebrow">Social Fanout updates</p>
+  <h2 id="newsletter-popup-title">Get publishing<br><em>updates.</em></h2>
+  <p id="newsletter-popup-copy">Hear when a new network opens for publishing and get examples to try with your own AI tools.</p>
+  <form id="popup-updates-form">
+    <label for="popup-updates-email">Email address</label>
+    <input id="popup-updates-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
+    <label class="honeypot-field" for="popup-updates-website" aria-hidden="true">Website</label>
+    <input class="honeypot-field" id="popup-updates-website" name="website" type="text" aria-hidden="true" tabindex="-1" autocomplete="off" />
+    <label class="consent-control" for="popup-updates-consent">
+      <input id="popup-updates-consent" name="consent" type="checkbox" value="yes" required />
+      <span>Yes, email me Social Fanout product and provider updates. This is separate from creating an account or API key. See the <a href="/privacy">privacy policy</a>.</span>
+    </label>
+    <button type="submit">Keep me posted</button>
+    <p id="popup-updates-status" class="status" role="status" aria-live="polite"></p>
+    <p class="fine-print">Product updates only. Unsubscribe any time using the link in an email or contact hello@socialfanout.com.</p>
+  </form>
+  <button class="newsletter-later" type="button">Not now</button>
+</dialog>
+<script src="/newsletter.js?v=20261112" defer></script>
+<script src="/attribution.js?v=20260908" defer></script>
+<script src="/consented-ga4.js" defer></script>
+<script>
+  (function () {
+    function ready(fn) {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", fn);
+      } else {
+        fn();
+      }
+    }
+    ready(function () {
+      if (!window.SFTelemetry) return;
+      var variant = "inked-v1";
+      window.SFTelemetry.beacon("lp_view", { variant: variant });
+      var ctas = document.querySelectorAll(
+        'a[href^="/signup"], a[href*="socialfanout.com/signup"], a[href^="/start"], a[href="/dashboard/setup"]',
+      );
+      Array.prototype.forEach.call(ctas, function (link, index) {
+        link.addEventListener("click", function () {
+          var where = "cta_" + index;
+          try {
+            if (link.closest("header") || link.closest("nav")) {
+              where = "nav";
+            } else if (link.closest("footer")) {
+              where = "footer";
+            }
+          } catch (error) {
+            // keep positional fallback
+          }
+          window.SFTelemetry.beacon("lp_cta_click", {
+            variant: variant,
+            where: where,
+          });
+        });
+      });
+    });
+  })();
+</script>
+<script src="/workflow-demo.js?v=20261101-1" defer></script>
+</body>
+</html>

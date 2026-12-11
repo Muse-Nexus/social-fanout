@@ -1,0 +1,12 @@
+import {describe,expect,it,vi} from 'vitest';
+import {createSupabaseMediaAssetStore} from '../src/lib/supabase-media-asset-store.js';
+import {MAX_UPLOAD_BYTES} from '../src/lib/media-upload-policy.js';
+const id='00000000-0000-4000-8000-000000000001',claim='00000000-0000-4000-8000-000000000002';
+const a={id,ownerKeyId:'key-a',objectPath:`assets/${id}.jpg`,mime:'image/jpeg' as const,bytes:100,status:'reserved' as const,authorizationExpiresAt:Date.now()+60000,reservedBytes:MAX_UPLOAD_BYTES};
+function build(value:unknown=a,status=200){const fetchImpl=vi.fn(async()=>new Response(JSON.stringify(value),{status}));return {store:createSupabaseMediaAssetStore({url:'https://example.supabase.co',serviceRoleKey:'synthetic-service-key',fetchImpl}),fetchImpl};}
+describe('unwired durable media RPC adapter',()=>{
+ it('uses owner-scoped RPCs, a request timeout and authoritative DB clock',async()=>{const{store,fetchImpl}=build();await store.claimVerification('key-a',id,claim,NaN);const args=fetchImpl.mock.calls[0] as unknown as [string,RequestInit];expect(args[0]).toContain('/claim_media_verification');expect(JSON.parse(String(args[1].body))).toEqual({p_owner:'key-a',p_id:id,p_claim:claim});expect(args[1].signal).toBeDefined();expect(args[1].redirect).toBe("error");});
+ it('rejects cross-owner/path responses and never echoes upstream failures',async()=>{await expect(build({...a,ownerKeyId:'other'}).store.getOwned('key-a',id)).rejects.toThrow('Invalid media asset response');await expect(build({...a,objectPath:'assets/other.jpg'}).store.getOwned('key-a',id)).rejects.toThrow('Invalid media asset response');await expect(build({secret:'private-upstream'},503).store.getOwned('key-a',id)).rejects.toThrow('Media asset storage unavailable');});
+ it('requires exact boolean outcomes, preserving uncertain reservations',async()=>{await expect(build({ok:true}).store.reserve(a,{ownerBytes:MAX_UPLOAD_BYTES,globalBytes:MAX_UPLOAD_BYTES,pendingPerOwner:1})).rejects.toThrow('Invalid media asset response');expect(await build(false).store.finishCleanup('key-a',id,claim,false)).toBe(false);});
+ it('rejects malformed owner/claim and uses no implicit configuration',async()=>{const{store,fetchImpl}=build();await expect(store.getOwned('../owner',id)).rejects.toThrow('Invalid media asset binding');expect(fetchImpl).not.toHaveBeenCalled();expect(()=>createSupabaseMediaAssetStore({url:'http://localhost',serviceRoleKey:'synthetic'})).toThrow('Invalid media store configuration');});
+});

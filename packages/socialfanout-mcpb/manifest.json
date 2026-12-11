@@ -1,0 +1,172 @@
+{
+  "manifest_version": "0.3",
+  "name": "socialfanout",
+  "display_name": "Social Fanout",
+  "version": "0.1.7",
+  "description": "Publish or schedule posts to your connected social accounts from Claude. Dry-run first, then read each account's result.",
+  "long_description": "Write a post with Claude, then send it to the social accounts you have connected to Social Fanout without copying it into each app.\n\n**What it does**\n- Lists the accounts connected to your Social Fanout API key and what each one can post.\n- Dry-runs a post: `dryRun: true` checks routing and plan limits without contacting the social platform or using publish quota.\n- Publishes now or schedules for later, one connected account per call, and returns that account's result. \"Accepted\" is never shown as proof that a post is live.\n- Reads job receipts, and cancels a scheduled post before it goes out.\n- Reads plan-limit errors so you can check your plan before trying again.\n\n**Where it can post**\nEligible connected accounts on Instagram (one JPEG image or one Reel per post, Professional accounts), Threads, Facebook Pages, LinkedIn member profiles and Pages you administer, TikTok (video), X, Reddit, Bluesky, Discord and Email. Availability depends on provider approval, account permissions and upstream availability.\n\nEligible keys include 100 text-only X posts a month. X Link Packs provide 40 linked-post credits for $10. X has separate accounting: check the job status after an uncertain response rather than sending again.\n\n**Before you install**\n- You need a Social Fanout API key. [Start a 7-day trial for $0](https://socialfanout.com/signup?ref=g1-mcpb), with up to 300 destination publishes across available destinations. No card or automatic charge. When the trial ends, choose a paid plan to keep publishing; your key and connections are retained.\n- [Builder](https://socialfanout.com/signup?plan=builder&ref=g1-mcpb) is $5.99/month. [Pro](https://socialfanout.com/signup?plan=pro&ref=g1-mcpb) is $7.99/month and adds supported comments and messages in Social Fanout; this extension has eleven publishing and status tools, plus a Facebook Page first-comment publish tool that appears only when your key has that feature. Both paid plans include 3,000 destination publishes a month. A publish counts when its provider accepts it, even if the provider later reports failure. Scheduling alone, dry runs and rejection before acceptance do not count. Each destination counts separately.\n- Connect your social accounts in the Social Fanout dashboard first. Most use OAuth; Bluesky uses an app password.\n- This extension runs locally in Claude Desktop for macOS and Windows. It does not add a connector to claude.ai on the web or on mobile.\n\n**Privacy**\nThe extension talks to one service, the Social Fanout API at https://socialfanout.com, over HTTPS. The address is fixed in the extension and cannot be changed in its settings. It sends your API key with each request to that address, plus the post text, media URLs, account IDs, schedule and any first comment when Claude dry-runs, publishes or schedules a post. It has no analytics of its own and writes no files. Social platform tokens stay on Social Fanout's servers. Full policy: https://socialfanout.com/privacy\n\nBuilt by Muse Nexus.",
+  "author": {
+    "name": "Muse Nexus",
+    "email": "hello@socialfanout.com",
+    "url": "https://socialfanout.com/?ref=g1-mcpb"
+  },
+  "homepage": "https://socialfanout.com/agents?ref=g1-mcpb",
+  "documentation": "https://socialfanout.com/quickstart?ref=g1-mcpb#claude",
+  "support": "https://socialfanout.com/faq?ref=g1-mcpb",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/socialfanout-mcp.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/socialfanout-mcp.mjs"],
+      "env": {
+        "FANOUT_API_KEY": "${user_config.fanout_api_key}",
+        "FANOUT_API_BASE_URL": "https://socialfanout.com"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "fanout_first_comment_capability",
+      "description": "Show whether automatic Facebook Page first comments are available to your key, and which Page and Comments connections can be paired. Read-only; it does not turn the feature on or publish."
+    },
+    {
+      "name": "fanout_first_comment_status",
+      "description": "Read the post, comment and accounting status of a first-comment command by its job ID or original request key. It never reposts."
+    },
+    {
+      "name": "fanout_health",
+      "description": "Check that the Social Fanout API is reachable."
+    },
+    {
+      "name": "fanout_list_providers",
+      "description": "List the destination types Social Fanout supports and what each one can post."
+    },
+    {
+      "name": "fanout_list_connections",
+      "description": "List the social accounts connected to your API key."
+    },
+    {
+      "name": "fanout_publishing_capabilities",
+      "description": "Show formats, media limits and required fields for each connected account. Makes no requests to the social platforms."
+    },
+    {
+      "name": "fanout_list_posts",
+      "description": "Review recent posts: published, scheduled, queued, failed, action required and canceled."
+    },
+    {
+      "name": "fanout_get_job",
+      "description": "Read one post's current status and its receipt."
+    },
+    {
+      "name": "fanout_cancel_job",
+      "description": "Cancel a scheduled post before the worker picks it up, so it does not go out. The canceled receipt is kept."
+    },
+    {
+      "name": "fanout_start_oauth",
+      "description": "Create a link for connecting a new social account. You sign in to Social Fanout and confirm before the platform asks for access."
+    },
+    {
+      "name": "fanout_publish_post",
+      "description": "Dry-run, publish now or schedule one post to one connected account. A dry run checks routing and plan limits without contacting the social platform or using publish quota."
+    }
+  ],
+  "tools_generated": false,
+  "prompts_generated": false,
+  "keywords": [
+    "social media",
+    "publishing",
+    "scheduling",
+    "instagram",
+    "threads",
+    "linkedin",
+    "bluesky",
+    "tiktok",
+    "x"
+  ],
+  "license": "MIT",
+  "privacy_policies": ["https://socialfanout.com/privacy"],
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": {
+      "node": ">=18.16.0"
+    }
+  },
+  "user_config": {
+    "fanout_api_key": {
+      "type": "string",
+      "title": "Social Fanout API key",
+      "description": "Starts with spk_. Use the key your social accounts are connected to.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "_meta": {
+    "com.socialfanout": {
+      "tool_annotations": {
+        "fanout_first_comment_capability": {
+          "title": "Read automatic first-comment availability",
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "fanout_first_comment_status": {
+          "title": "Read original first-comment command status",
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "fanout_health": {
+          "title": "Check API health",
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "fanout_list_providers": {
+          "title": "List providers",
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "fanout_list_connections": {
+          "title": "List connected accounts",
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "fanout_publishing_capabilities": {
+          "title": "Read publishing capabilities",
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "fanout_list_posts": {
+          "title": "List recent posts",
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "fanout_get_job": {
+          "title": "Get job status",
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "fanout_cancel_job": {
+          "title": "Cancel scheduled post",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "fanout_start_oauth": {
+          "title": "Start account connection",
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "fanout_publish_post": {
+          "title": "Publish or schedule post",
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      }
+    }
+  }
+}

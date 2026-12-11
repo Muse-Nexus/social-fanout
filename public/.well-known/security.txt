@@ -1,0 +1,5 @@
+Contact: mailto:hello@socialfanout.com?subject=Security%20report%20for%20Social%20Fanout
+Expires: 2027-08-28T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://socialfanout.com/.well-known/security.txt
+Policy: https://socialfanout.com/security

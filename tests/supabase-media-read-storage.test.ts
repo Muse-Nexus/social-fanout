@@ -1,0 +1,10 @@
+import {it,expect,vi} from 'vitest';
+import {createSupabaseMediaReadStorage} from '../src/lib/supabase-media-read-storage.js';
+import type {MediaAsset} from '../src/lib/media-asset-store.js';
+const id='00000000-0000-4000-8000-000000000001';const asset:MediaAsset={id,ownerKeyId:'owner',objectPath:`assets/${id}.jpg`,mime:'image/jpeg',bytes:100,status:'verified',authorizationExpiresAt:1,reservedBytes:52428800};
+const issued=(exp=3600,path=`/object/sign/private-media/${asset.objectPath}`)=>Response.json({signedURL:`${path}?token=e30.${Buffer.from(JSON.stringify({exp})).toString('base64url')}.synthetic`});
+const create=(fetchImpl:typeof fetch,enabled=true,now=()=>1000)=>createSupabaseMediaReadStorage({url:'https://fixture.supabase.co',bucket:'private-media',serviceRoleKey:'synthetic-secret',readLifetimeSeconds:3600,fetchImpl,enabled,now});
+it('is disabled by default/config and never signs unverified media',async()=>{const f=vi.fn();await expect(create(f,false).sign(asset)).rejects.toThrow();await expect(create(f).sign({...asset,status:'canceled'})).rejects.toThrow();expect(f).not.toHaveBeenCalled();});
+it('binds signed reads to immutable fixed origin/path without redirect or retry',async()=>{const f=vi.fn().mockResolvedValue(issued());const signer=create(f);const result=await signer.sign(asset);expect(signer.validate(asset,result)).toBe(true);expect(f).toHaveBeenCalledOnce();expect(f.mock.calls[0][1].redirect).toBe('error');expect(JSON.parse(f.mock.calls[0][1].body)).toEqual({expiresIn:3600});});
+it('rejects foreign paths, extreme lifetime and expiry',async()=>{for(const r of [issued(3600,'/object/sign/other/assets/foreign.jpg'),issued(999999999),issued(1)])await expect(create(vi.fn().mockResolvedValue(r)).sign(asset)).rejects.toThrow();});
+it('fails closed after asynchronous clock loss without leaking credentials or claims',async()=>{let time=1000;const f=vi.fn().mockImplementation(async()=>{time=NaN;return issued();});await expect(create(f,true,()=>time).sign(asset)).rejects.toThrow('Owned media read capability unavailable');});

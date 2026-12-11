@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Muse-Nexus/socialfanout-mcp",
+  "title": "Social Fanout",
+  "description": "Focused tools for AI agents to publish, schedule, and review posts through the Social Fanout API.",
+  "websiteUrl": "https://socialfanout.com/quickstart?ref=g1-registry",
+  "version": "0.1.7",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "socialfanout-mcp",
+      "version": "0.1.7",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FANOUT_API_KEY",
+          "description": "Your Social Fanout API key (spk_...). Get one free at https://socialfanout.com/signup?ref=g1-registry",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FANOUT_API_BASE_URL",
+          "description": "Optional API instance override; the packaged command defaults to https://socialfanout.com",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

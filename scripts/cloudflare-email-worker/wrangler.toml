@@ -1,0 +1,40 @@
+name = "socialfanout-inbox"
+main = "src/worker.mjs"
+compatibility_date = "2026-08-30"
+
+# Public URL of the Social Fanout inbound-email endpoint.
+[vars]
+INBOUND_ENDPOINT = "https://socialfanout.com/v1/inbound/email"
+INBOUND_API_ENABLED = "false"
+# Opt-in only after isolated capacity/recovery checks. New mail becomes
+# queue-only intake with no automatic reply; the consumer accepts v1 and v2.
+INBOUND_DEFERRED_PARSE = "false"
+# Set the shared secret out-of-band (never commit it):
+#   wrangler secret put INBOUND_SECRET
+# It MUST equal INBOUND_EMAIL_SHARED_SECRET configured on the API server.
+#
+# Set a verified Cloudflare Email Routing destination out-of-band too:
+#   wrangler secret put HUMAN_FALLBACK_ADDRESS
+# Forwarding is attempted for every inbound message. Verify actual delivery
+# and staffed review separately; the API stores handoff outcome, not an SLA.
+
+# Provision BOTH queues with an explicit 86400-second retention policy and
+# verify it before deployment. These bindings do not configure queue retention.
+[[queues.producers]]
+binding = "SUPPORT_INTAKE_QUEUE"
+queue = "socialfanout-support-intake"
+
+[[queues.consumers]]
+queue = "socialfanout-support-intake"
+max_batch_size = 5
+max_batch_timeout = 5
+max_retries = 20
+retry_delay = 60
+max_concurrency = 1
+dead_letter_queue = "socialfanout-support-intake-dead-letter"
+
+# Private only: no public bucket/custom domain. Provision and verify a
+# three-day lifecycle for inbound/ before deployment (deletion is asynchronous).
+[[r2_buckets]]
+binding = "SUPPORT_RAW"
+bucket_name = "socialfanout-support-intake-raw"

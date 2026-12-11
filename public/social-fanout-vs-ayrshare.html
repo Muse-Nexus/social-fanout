@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'" />
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta property="og:title" content="Social Fanout vs Ayrshare — two social publishing APIs compared" />
+    <meta property="og:description" content="Ayrshare and Social Fanout are both developer-first social APIs with action MCP. The real difference: open-source self-hosting, white-label by agreement, and flat pricing vs maturity and network breadth." />
+    <meta property="fb:app_id" content="1336771441751912" />
+    <meta name="twitter:title" content="Social Fanout vs Ayrshare — two social publishing APIs compared" />
+    <meta name="twitter:description" content="Ayrshare and Social Fanout are both developer-first social APIs with action MCP. The real difference: open-source self-hosting, white-label by agreement, and flat pricing vs maturity and network breadth." />
+    <link rel="icon" href="/favicon-32.png?v=relay-20261102" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png?v=relay-20261102" type="image/png" sizes="192x192" />
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://socialfanout.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare",
+          "item": "https://socialfanout.com/compare"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Social Fanout vs Ayrshare",
+          "item": "https://socialfanout.com/social-fanout-vs-ayrshare"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Social Fanout vs Ayrshare — two social publishing APIs compared",
+      "description": "Ayrshare and Social Fanout are both developer-first social APIs with action MCP. The real difference: open-source self-hosting, white-label by agreement, and flat pricing vs maturity and network breadth.",
+      "inLanguage": "en",
+      "datePublished": "2026-06-13",
+      "dateModified": "2026-09-08",
+      "author": {
+        "@type": "Organization",
+        "name": "Muse Nexus",
+        "url": "https://socialfanout.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Social Fanout",
+        "url": "https://socialfanout.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://socialfanout.com/favicon-512.png?v=relay-20261102"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://socialfanout.com/social-fanout-vs-ayrshare"
+      },
+      "image": "https://socialfanout.com/og/compare-ayrshare.png?v=relay-20261102"
+    }
+    </script>
+    <link rel="canonical" href="https://socialfanout.com/social-fanout-vs-ayrshare" />
+    <meta property="og:url" content="https://socialfanout.com/social-fanout-vs-ayrshare" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://socialfanout.com/og/compare-ayrshare.png?v=relay-20261102" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://socialfanout.com/og/compare-ayrshare.png?v=relay-20261102" />
+    <title>Social Fanout vs Ayrshare — two social publishing APIs compared</title>
+    <meta name="description" content="Ayrshare and Social Fanout are both developer-first social APIs with action MCP. The real difference: open-source self-hosting, white-label by agreement, and flat pricing vs maturity and network breadth." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --ink: #18201f;
+        --ink-2: #07080b;
+        --panel: #202827;
+        --lift: #273331;
+        --paper: #f7f2ec;
+        --muted: #b4afa4;
+        --dim: #9aa5a2;
+        --faint: #565249;
+        --line: rgba(245, 243, 238, 0.1);
+        --line-2: rgba(245, 243, 238, 0.16);
+        --ac: #ff6f61;
+        --ac-2: #ff9188;
+        --ac-rgb: 255, 111, 97;
+        --green: #2fb7a8;
+        --rival: #6e8bff;
+        --serif: "Newsreader", Georgia, serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--ink);
+        color: var(--paper);
+        -webkit-font-smoothing: antialiased;
+      }
+      .ic {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        vertical-align: -0.14em;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* nav */
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 18px 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .brand .mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px rgba(var(--ac-rgb), 0.3);
+      }
+      .brand .mark svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        border-radius: 50%;
+      }
+      .brand .wm {
+        font-size: 1.18rem;
+        font-weight: 600;
+        letter-spacing: -0.4px;
+      }
+      .brand .wm i {
+        color: var(--ac);
+        font-style: normal;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .nav-links a:hover {
+        color: var(--paper);
+      }
+      .nav-cta {
+        background: var(--ac);
+        color: var(--ink);
+        font-weight: 600;
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-size: 0.86rem;
+      }
+
+      /* ── editorial header ── */
+      header.lead {
+        padding: 56px 0 0;
+      }
+      .crumbs {
+        font-family: "Geist Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--dim);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+      .crumbs .sep {
+        color: var(--faint);
+      }
+      .crumbs a:hover {
+        color: var(--ac);
+      }
+      .matchup {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 8px 14px;
+        border-radius: 100px;
+      }
+      .chip.us {
+        border-color: rgba(var(--ac-rgb), 0.42);
+      }
+      .chip .dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 5px;
+      }
+      .matchup .x {
+        color: var(--faint);
+        font-style: italic;
+        font-family: var(--serif);
+        font-size: 1.05rem;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 4.6vw, 3.2rem);
+        font-weight: 700;
+        letter-spacing: -1.6px;
+        line-height: 1.04;
+        margin-bottom: 22px;
+      }
+      h1 i {
+        font-style: normal;
+        color: var(--ac);
+      }
+      .standfirst {
+        font-family: var(--serif);
+        font-size: 1.32rem;
+        line-height: 1.6;
+        color: var(--muted);
+        margin-bottom: 30px;
+      }
+      .byline {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 0 0;
+        border-top: 1px solid var(--line);
+        color: var(--dim);
+        font-size: 0.86rem;
+      }
+      .byline .av {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--ac), #9e4630);
+        display: grid;
+        place-items: center;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .byline b {
+        color: var(--paper);
+        font-weight: 600;
+      }
+      .byline .meta {
+        color: var(--dim);
+        line-height: 1.45;
+      }
+      .byline .sep {
+        color: var(--faint);
+      }
+
+      /* ── verdict ── */
+      .verdict {
+        margin: 44px auto 0;
+        max-width: 720px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--panel);
+      }
+      .verdict .vh {
+        font-family: "Geist Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--dim);
+        padding: 14px 22px;
+        border-bottom: 1px solid var(--line);
+        background: var(--ink-2);
+      }
+      .verdict .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .verdict .col {
+        padding: 22px;
+      }
+      .verdict .col + .col {
+        border-left: 1px solid var(--line);
+      }
+      .verdict .col.us {
+        background: rgba(var(--ac-rgb), 0.05);
+      }
+      .verdict .pick {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 600;
+        font-size: 0.96rem;
+        margin-bottom: 12px;
+      }
+      .verdict .pick .d {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+      }
+      .verdict ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .verdict li {
+        font-family: var(--serif);
+        font-size: 1.02rem;
+        line-height: 1.45;
+        color: var(--muted);
+        padding-left: 22px;
+        position: relative;
+      }
+      .verdict li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--faint);
+      }
+      .verdict .col.us li::before {
+        color: var(--ac);
+      }
+
+      /* ── prose ── */
+      article {
+        padding: 8px 0 0;
+      }
+      .sec-num {
+        font-family: "Geist Mono", monospace;
+        font-size: 0.74rem;
+        letter-spacing: 1px;
+        color: var(--ac);
+        font-weight: 600;
+        margin: 56px 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .sec-num::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+      h2 {
+        font-size: 1.7rem;
+        font-weight: 700;
+        letter-spacing: -0.7px;
+        line-height: 1.12;
+        margin-bottom: 18px;
+      }
+      .prose p {
+        font-family: var(--serif);
+        font-size: 1.19rem;
+        line-height: 1.75;
+        color: #d8d3c8;
+        margin-bottom: 20px;
+      }
+      .prose p b {
+        color: var(--paper);
+        font-weight: 600;
+      }
+      .prose p a {
+        color: var(--ac-2);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: rgba(var(--ac-rgb), 0.4);
+      }
+      .prose .lead-p::first-letter {
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: 3.4rem;
+        line-height: 0.78;
+        float: left;
+        padding: 6px 12px 0 0;
+        color: var(--ac);
+      }
+      .pull {
+        font-family: var(--serif);
+        font-size: 1.6rem;
+        line-height: 1.4;
+        font-weight: 500;
+        color: var(--paper);
+        border-left: 3px solid var(--ac);
+        padding: 4px 0 4px 24px;
+        margin: 30px 0;
+        letter-spacing: -0.3px;
+      }
+      .pull i {
+        color: var(--ac-2);
+      }
+      sup a {
+        color: var(--ac);
+        font-size: 0.7em;
+        font-weight: 700;
+        padding-left: 1px;
+      }
+
+      /* ── matrix ── */
+      .ctable {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--panel);
+        margin: 6px 0 8px;
+      }
+      .ctable table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .ctable th,
+      .ctable td {
+        padding: 13px 18px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+      .ctable tr:last-child td {
+        border-bottom: 0;
+      }
+      .ctable thead th {
+        font-size: 0.8rem;
+        color: var(--dim);
+        font-weight: 600;
+        background: var(--ink-2);
+      }
+      .ctable thead th.us,
+      .ctable td.us {
+        background: rgba(var(--ac-rgb), 0.07);
+        border-left: 1px solid rgba(var(--ac-rgb), 0.18);
+        border-right: 1px solid rgba(var(--ac-rgb), 0.18);
+      }
+      .ctable th.col,
+      .ctable td.col {
+        width: 24%;
+        text-align: center;
+      }
+      .ctable .feat {
+        color: var(--paper);
+        font-weight: 500;
+      }
+      .ctable td.col {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .brandcell {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: center;
+        font-weight: 600;
+      }
+      .brandcell .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+      }
+      .yes,
+      .no {
+        display: inline-grid;
+        place-items: center;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+      }
+      .yes {
+        color: var(--green);
+        background: rgba(52, 210, 123, 0.13);
+      }
+      .no {
+        color: var(--faint);
+        background: rgba(245, 243, 238, 0.05);
+      }
+      .yes .ic,
+      .no .ic {
+        width: 12px;
+        height: 12px;
+      }
+      .us-val {
+        color: var(--ac);
+        font-weight: 600;
+      }
+      .caption {
+        font-size: 0.8rem;
+        color: var(--faint);
+        font-style: italic;
+        font-family: var(--serif);
+        margin: 0 0 8px;
+      }
+
+      /* code compare */
+      .codecompare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 8px 0 12px;
+      }
+      .ccol h3 {
+        font-family: "Geist Mono", monospace;
+        font-size: 0.74rem;
+        letter-spacing: 0.5px;
+        color: var(--dim);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ccol h3 .d {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+      }
+      .steps {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        height: 100%;
+      }
+      .steps ol {
+        margin-left: 18px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .steps li {
+        margin-bottom: 9px;
+      }
+      .codeb {
+        background: var(--ink-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        font-family: "Geist Mono", monospace;
+        font-size: 0.8rem;
+        line-height: 1.7;
+        color: rgba(245, 243, 238, 0.86);
+        height: 100%;
+        overflow-x: auto;
+      }
+      .tok-cmd {
+        color: var(--ac-2);
+      }
+      .tok-str {
+        color: #e8b48c;
+      }
+      .tok-key {
+        color: #8fb6ff;
+      }
+
+      /* honest callout */
+      .honest {
+        border: 1px solid rgba(110, 139, 255, 0.3);
+        background: rgba(110, 139, 255, 0.06);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 8px 0;
+      }
+      .honest .h4 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 600;
+        font-size: 1.02rem;
+        margin-bottom: 10px;
+      }
+      .honest .h4 .d {
+        width: 13px;
+        height: 13px;
+        border-radius: 4px;
+        background: var(--rival);
+      }
+      .honest p {
+        font-family: var(--serif);
+        font-size: 1.08rem;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0;
+      }
+      .honest p b {
+        color: var(--paper);
+      }
+
+      /* final */
+      .final {
+        text-align: center;
+        margin: 56px auto 0;
+        padding: 46px 28px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: radial-gradient(
+            80% 120% at 50% 0%,
+            rgba(var(--ac-rgb), 0.12),
+            transparent 60%
+          ),
+          var(--panel);
+      }
+      .final h2 {
+        font-size: 1.7rem;
+        margin-bottom: 18px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--ac);
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.98rem;
+        padding: 13px 26px;
+        border-radius: 9px;
+        box-shadow: 0 12px 28px rgba(var(--ac-rgb), 0.34);
+        transition: transform 0.16s, box-shadow 0.16s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 38px rgba(var(--ac-rgb), 0.46);
+      }
+      .btn-ghost {
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 0.96rem;
+        padding: 13px 14px;
+      }
+      .btn-ghost:hover {
+        color: var(--paper);
+      }
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* footnotes */
+      .notes {
+        margin: 48px auto 0;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+      .notes h3 {
+        font-family: "Geist Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin-bottom: 12px;
+      }
+      .notes ol {
+        margin-left: 18px;
+        color: var(--dim);
+        font-size: 0.84rem;
+        line-height: 1.6;
+      }
+      .notes li {
+        margin-bottom: 7px;
+      }
+      .notes li:target {
+        color: var(--paper);
+      }
+      footer {
+        text-align: center;
+        color: var(--faint);
+        font-size: 0.8rem;
+        padding: 40px 28px 56px;
+      }
+      footer a {
+        color: var(--dim);
+      }
+
+      @media (max-width: 720px) {
+        .nav-links a:not(.nav-cta) {
+          display: none;
+        }
+        .verdict .cols,
+        .codecompare {
+          grid-template-columns: 1fr;
+        }
+        .verdict .col + .col {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+      }
+
+      /* logo treatment */
+      .ltile{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;color:#fff;font-weight:700;font-size:.8rem;font-family:"Geist",sans-serif;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(245,243,238,.18)}
+      .fanmark{width:22px;height:22px;border-radius:50%;display:block;flex-shrink:0;box-shadow:0 0 0 1px rgba(var(--ac-rgb),.3)}
+      .fanmark svg{width:100%;height:100%;display:block;border-radius:50%}
+      .chip .ltile{width:20px;height:20px;font-size:.74rem}
+      .verdict .pick .ltile,.verdict .pick .fanmark{width:20px;height:20px}
+      .verdict .pick .ltile{border-radius:5px;font-size:.72rem}
+      .brandcell .ltile,.brandcell .fanmark{width:18px;height:18px}
+      .brandcell .ltile{border-radius:5px;font-size:.66rem}
+      .honest .h4 .ltile{width:20px;height:20px;border-radius:5px;font-size:.72rem}
+      .ccol h3 .ltile,.ccol h3 .fanmark{width:17px;height:17px}
+      .ccol h3 .ltile{border-radius:4px;font-size:.6rem}
+    </style>
+
+    <link rel="stylesheet" href="/brand-identity.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/inked-pages.css?v=20261104" />
+  </head>
+  <body class="inked sf-editorial sf-compare">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-check2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol></svg>
+    <a class="editorial-skip" href="#main-content">Skip to content</a>
+    <nav class="editorial-nav" aria-label="Primary navigation"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="nav-links"><a href="/quickstart">Quickstart</a><a href="/agents">For agents</a><a href="/compare">Compare</a><a href="/changelog">Changelog</a><a href="/login">Sign in</a><a href="/start" class="nav-cta">Start free trial</a></div></nav>
+
+    <main id="main-content">
+    <header class="lead"><div class="wrap"><div class="crumbs"><a href="/compare">Comparisons</a><span class="sep">/</span><span>Ayrshare</span></div><div class="matchup"><span class="chip us"><span class="fanmark sf-brand-mark"><svg class="sf-brand-symbol" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#relay"/></svg></span> Social Fanout</span><span class="x">versus</span><span class="chip"><span class="ltile" style="background:#2fa8d6">A</span> Ayrshare</span></div><h1>Two developer APIs.<br />The difference is <i>deployment terms</i>, not the look.</h1><p class="standfirst">Ayrshare and Social Fanout both offer REST publishing and MCP tools. Ayrshare combines publishing, analytics and engagement in a hosted service. Social Fanout offers a focused publishing API, a 7-day trial, and open-source self-hosting, or hosted white-label through a written agreement.</p><div class="byline"><span class="av">SF</span><span><b>The Social Fanout team</b><br /><span class="meta">Pricing checked September 8, 2026 <span class="sep">·</span> Features checked September 8, 2026 <span class="sep">·</span> 5 min read</span></span></div></div></header>
+
+    <div class="verdict"><div class="vh">The short version</div><div class="cols"><div class="col"><div class="pick"><span class="ltile" style="background:#2fa8d6">A</span> Choose Ayrshare if…</div><ul><li>You want a publishing API with official SDKs</li><li>You need 14+ supported networks</li><li>You want built-in scheduling, analytics &amp; AI</li><li>Hosted deployment fits and the tiers fit your budget</li></ul></div><div class="col us"><div class="pick"><span class="fanmark sf-brand-mark"><svg class="sf-brand-symbol" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#relay"/></svg></span> Choose Social Fanout if…</div><ul><li>You want to <b>self-host the publishing layer from open source</b></li><li>You want hosted white-label through a <b>written reseller agreement</b></li><li>You want a 7-day trial, Builder at $5.99, and Pro at $7.99</li><li>You want a single fan-out call with structured receipts</li></ul></div></div></div>
+
+    <article class="wrap"><div class="prose"><div class="sec-num">01 — Same category, different economics</div><h2>Both expose a publish endpoint. Both ship an action MCP.</h2><p class="lead-p">Ayrshare provides REST publishing, SDKs, and a hosted MCP server that can publish and retrieve analytics. Its publish endpoint accepts multiple networks and returns per-network results.</p><p>Social Fanout covers the same core — one <b>POST /v1/publish</b>, up to 20 targets, per-target receipts, a local action MCP.<sup><a href="#fn1">1</a></sup> Where we diverge isn’t the feature list; it’s the deployment model and the economics around it.</p><div class="pull">Ayrshare you <i>rent</i>, in their cloud. Social Fanout you can <i>run</i> yourself, from open source.</div><p>Three concrete forks: Social Fanout can be <b>self-hosted from its AGPL-3.0 source</b> (Ayrshare advertises hosted plans); hosted white-label is available through a <b>written reseller agreement</b> rather than being bundled into an enterprise price tier; and we start with a 7-day trial, Builder at $5.99, and Pro at $7.99.</p><div class="sec-num">02 — The feature matrix</div><h2>Capabilities and pricing</h2><p class="caption">Pricing checked September 8, 2026; feature notes last checked September 8, 2026.<sup><a href="#fn1">1</a></sup></p><div class="ctable" tabindex="0" role="region" aria-label="Capabilities and pricing comparison table"><table><thead><tr><th>Capability</th><th class="col us"><span class="brandcell"><span class="fanmark sf-brand-mark"><svg class="sf-brand-symbol" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#relay"/></svg></span> Fanout</span></th><th class="col"><span class="brandcell"><span class="ltile" style="background:#2fa8d6">A</span> Ayrshare</span></th></tr></thead><tbody>
+              <tr><td class="feat">API model</td><td class="col us">REST · one endpoint</td><td class="col">REST · official SDKs</td></tr>
+              <tr><td class="feat">One call to many targets, with receipts</td><td class="col us">YES · ≤20, per-target</td><td class="col">YES · per-network status</td></tr>
+              <tr><td class="feat">Action MCP for agents</td><td class="col us">YES · local</td><td class="col">YES · remote + action</td></tr>
+              <tr><td class="feat">Self-hostable</td><td class="col us">YES · AGPL-3.0</td><td class="col">Hosted plans</td></tr>
+              <tr><td class="feat">Hosted white-label / embed</td><td class="col us">YES · written agreement</td><td class="col">Custom branding depends on plan</td></tr>
+              <tr><td class="feat">Networks</td><td class="col us">12 exposed types; live status varies</td><td class="col">14+ incl. Snapchat, Telegram, GBP</td></tr>
+              <tr><td class="feat">Built-in scheduling, analytics &amp; AI</td><td class="col us">lightweight agenda + metrics; no AI suite</td><td class="col">YES · plan-specific</td></tr>
+              <tr><td class="feat">Pricing</td><td class="col us">7-day trial · Builder $5.99 · Pro $7.99 · Scale custom</td><td class="col">$149 Premium / $299 Launch / Business from $599 · Enterprise custom</td></tr>
+      </tbody></table></div><p>Both services support multi-target publishing and MCP. Ayrshare also provides history, analytics and engagement APIs. Social Fanout offers a focused publishing surface, a 7-day trial, and open-source self-hosting, or hosted white-label by written agreement.</p><div class="sec-num">03 — What it looks like to use</div><h2>The same publish call — yours to host, or theirs</h2><div class="codecompare"><div class="ccol"><h3><span class="ltile" style="background:#2fa8d6">A</span> AYRSHARE</h3><div class="codeb"><span class="tok-cmd">POST</span> https://api.ayrshare.com/api/post
+<span class="tok-key">Authorization</span>: Bearer $KEY
+{
+  <span class="tok-key">"post"</span>: <span class="tok-str">"Shipping day 🚀"</span>,
+  <span class="tok-key">"platforms"</span>: [<span class="tok-str">"twitter"</span>,<span class="tok-str">"linkedin"</span>]
+}
+
+<span style="color:var(--faint)"># hosted API · plan-specific branding</span></div></div><div class="ccol"><h3><span class="fanmark sf-brand-mark"><svg class="sf-brand-symbol" viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#relay"/></svg></span> SOCIAL FANOUT</h3><div class="codeb"><span class="tok-cmd">curl</span> https://socialfanout.com/v1/publish \
+  <span class="tok-key">-H</span> <span class="tok-str">"Authorization: Bearer $KEY"</span> \
+  <span class="tok-key">-H</span> <span class="tok-str">"Content-Type: application/json"</span> \
+  <span class="tok-key">-d</span> <span class="tok-str">'{
+    "text": "Shipping day",
+    "targets": [
+      {"platform":"bluesky","accountId":"conn_bluesky"},
+      {"platform":"threads","accountId":"conn_threads"}
+    ],
+    "dryRun": true
+  }'</span>
+
+<span style="color:var(--faint)"># private validation · no native post</span></div></div></div><p class="caption">Replace the example account IDs with your owned connections and keep the key private. This dry run checks routing and plan access without posting. It does not prove provider acceptance. Approve the exact content and accounts before a live request.</p><p>Compare the required fields and response contract for your workflow. The Social Fanout example validates without sending; its live request requires approval of the exact content and connected accounts.</p><div class="sec-num">04 — When Ayrshare is the right call</div><h2>When Ayrshare fits</h2><div class="honest"><div class="h4"><span class="ltile" style="background:#2fa8d6">A</span> Choose Ayrshare for this workflow</div><p>You need SDKs, scheduling, analytics and engagement APIs across Ayrshare’s supported networks, including Snapchat, Telegram and Google Business Profile. Check its profile-based plan limits against your intended customer count.</p></div><p>If you’re starting fresh and either open-source self-hosting or a hosted white-label agreement matters — or you just want to try it for 7 days without a card — that’s the ground Social Fanout was built on.</p></div><div class="notes"><h3>Notes &amp; sources</h3><ol><li id="fn1">Pricing and feature notes checked September 8, 2026 against Ayrshare’s <a href="https://www.ayrshare.com/pricing/">pricing</a>, <a href="https://www.ayrshare.com/ai-agent/">agent and MCP guide</a>, and <a href="https://www.ayrshare.com/docs/apis/post/post">publish API</a>. Business pricing starts at the stated base and scales by customer profiles. Vendor capabilities and terms can change.</li></ol></div></article>
+
+    <div class="final"><h2>Same job. Yours to host; available to white-label by agreement.</h2><div class="cta-row"><a href="/start" class="btn-primary">Start your 7-day trial →</a><a href="/quickstart" class="btn-ghost">Read the docs</a></div></div>
+    <div style="max-width:720px;margin:44px auto 0;padding:0 28px;text-align:center"><div style="font-family:'Geist Mono',monospace;font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px">More comparisons</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="/social-fanout-vs-buffer" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 15px;border-radius:100px;color:var(--muted);font-size:.88rem;font-weight:500;white-space:nowrap"><span class="ltile" style="background:#2c4bff">B</span>vs Buffer</a><a href="/social-fanout-vs-hootsuite" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 15px;border-radius:100px;color:var(--muted);font-size:.88rem;font-weight:500;white-space:nowrap"><span class="ltile" style="background:#000000">H</span>vs Hootsuite</a><a href="/social-fanout-vs-blotato" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 15px;border-radius:100px;color:var(--muted);font-size:.88rem;font-weight:500;white-space:nowrap"><span class="ltile" style="background:#8b5cf6">B</span>vs Blotato</a><a href="/social-fanout-vs-postiz" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 15px;border-radius:100px;color:var(--muted);font-size:.88rem;font-weight:500;white-space:nowrap"><span class="ltile" style="background:#6a35d9">P</span>vs Postiz</a><a href="/compare" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 15px;border-radius:100px;color:var(--ac);font-size:.88rem;font-weight:600">All comparisons →</a></div></div>
+    </main>
+    <footer class="editorial-footer"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="editorial-footer-links"><a href="/quickstart">Docs</a><a href="/compare">Comparisons</a><a href="/status">Status</a><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@socialfanout.com">Contact</a></div><p>© 2026 Muse Nexus · Made in Hawai‘i.</p><p>Ayrshare is a trademark of its respective owner; this is an independent comparison.</p></footer>
+    <script src="/consented-ga4.js" defer></script>
+    <script src="/attribution.js?v=20260908" defer></script>
+    <script src="/lander-telemetry.js" data-variant="vs-ayrshare-v1" defer></script>
+  </body>
+</html>

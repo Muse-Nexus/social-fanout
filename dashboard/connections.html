@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Connections — Social Publisher</title>
+    <link rel="stylesheet" href="/dashboard/style.css" />
+    <style>
+      .platforms-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+      .platform-card {
+        background: var(--cream-light);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: border-color 0.15s;
+      }
+      .platform-card:hover {
+        border-color: rgba(255, 111, 97, 0.28);
+      }
+      .platform-card.connected {
+        border-color: rgba(37, 131, 68, 0.3);
+      }
+      .platform-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .platform-logo svg {
+        width: 26px;
+        height: 26px;
+      }
+      .platform-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .platform-name {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .platform-account {
+        font-size: 12px;
+        color: var(--tan);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .platform-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-end;
+      }
+      .btn-connect {
+        padding: 6px 14px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--warm-brown);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.15s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-connect:hover {
+        background: var(--terracotta);
+        border-color: var(--terracotta);
+        color: #fff;
+      }
+      .btn-connected {
+        padding: 6px 14px;
+        border-radius: 6px;
+        border: none;
+        background: rgba(37, 131, 68, 0.12);
+        color: #258344;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: default;
+        white-space: nowrap;
+      }
+      .btn-disconnect {
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(180, 35, 24, 0.24);
+        background: transparent;
+        color: var(--tan);
+        font-size: 11px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .btn-disconnect:hover {
+        background: rgba(180, 35, 24, 0.1);
+        color: #b42318;
+        border-color: #b42318;
+      }
+      .section-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--tan);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin: 0 0 14px;
+      }
+
+      /* Brand colors */
+      .bg-facebook {
+        background: #1877f2;
+      }
+      .bg-instagram {
+        background: radial-gradient(
+          circle at 30% 107%,
+          #fdf497 0%,
+          #fdf497 5%,
+          #fd5949 45%,
+          #d6249f 60%,
+          #285aeb 90%
+        );
+      }
+      .bg-twitter {
+        background: #000000;
+      }
+      .bg-threads {
+        background: #000000;
+      }
+      .bg-linkedin {
+        background: #0a66c2;
+      }
+      .bg-tiktok {
+        background: #000000;
+      }
+      .bg-youtube {
+        background: #ff0000;
+      }
+      .bg-pinterest {
+        background: #e60023;
+      }
+      .bg-discord {
+        background: #5865f2;
+      }
+      .bg-bluesky {
+        background: #0085ff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="sidebar">
+      <div class="logo">📡 Social Publisher</div>
+      <a href="/dashboard/">Overview</a>
+      <a href="/dashboard/api-keys">API Keys</a>
+      <a href="/dashboard/connections" class="active">Connections</a>
+      <a href="/dashboard/channels">Channels</a>
+      <a href="/dashboard/posts">Posts</a>
+      <a href="/dashboard/jobs">Jobs</a>
+      <a href="/dashboard/webhooks">Webhooks</a>
+      <a href="/dashboard/logs">Logs</a>
+      <a href="/docs/quickstart.md">Docs</a>
+    </nav>
+
+    <main class="content">
+      <h1>Connections</h1>
+      <p style="color: #666; font-size: 14px; margin-bottom: 32px">
+        Connect your social accounts to enable publishing. OAuth only —
+        credentials are never stored in plain text.
+      </p>
+
+      <div class="section-label">Social Platforms</div>
+      <div class="platforms-grid" id="platforms-grid">
+        <p style="color: #555; font-size: 14px">Loading...</p>
+      </div>
+    </main>
+
+    <script>
+      const LOGOS = {
+        meta: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>`,
+        instagram: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>`,
+        twitter: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.258 5.63 5.906-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+        threads: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.473 12.01v-.017c.027-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.594 12c.022 3.089.713 5.5 2.05 7.166 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 012.159.144c-.234-1.388-.923-2.144-2.013-2.22-.78-.055-1.544.13-2.155.45l-.73-1.77c.868-.416 1.924-.66 3.05-.583 2.574.18 4.085 1.81 4.21 4.57.16.13.313.262.459.398 1.157 1.059 1.896 2.461 2.1 3.957.301 2.178-.283 5.083-2.935 7.63-1.837 1.764-4.047 2.604-7.093 2.624zM13.029 13.3c-.627 0-1.299.076-1.78.346-.64.36-1.018.93-.978 1.577.038.612.387 1.084 1.001 1.479.572.369 1.297.52 2.047.48.966-.052 1.703-.424 2.19-1.106.444-.619.707-1.559.803-2.869-.479-.125-.974-.194-1.487-.204-.276-.005-.544-.002-.796-.003-.333 0-.658.002-1 .3z"/></svg>`,
+        linkedin: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`,
+        tiktok: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>`,
+        youtube: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+        pinterest: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>`,
+        discord: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>`,
+        bluesky: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 01-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.204-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg>`,
+      };
+
+      const PLATFORMS = [
+        { id: "meta", name: "Meta (FB + IG)", bg: "bg-facebook" },
+        { id: "twitter", name: "X (Twitter)", bg: "bg-twitter" },
+        { id: "threads", name: "Threads", bg: "bg-threads" },
+        { id: "linkedin", name: "LinkedIn", bg: "bg-linkedin" },
+        { id: "tiktok", name: "TikTok", bg: "bg-tiktok" },
+        { id: "youtube", name: "YouTube", bg: "bg-youtube" },
+        { id: "pinterest", name: "Pinterest", bg: "bg-pinterest" },
+        { id: "discord", name: "Discord", bg: "bg-discord" },
+        { id: "bluesky", name: "Bluesky", bg: "bg-bluesky" },
+      ];
+
+      async function loadConnections() {
+        const key = localStorage.getItem("sp_api_key") || "";
+        let connected = {};
+        try {
+          const res = await fetch("/v1/accounts", {
+            headers: { Authorization: `Bearer ${key}` },
+          });
+          const data = await res.json();
+          (data.accounts || []).forEach((a) => {
+            connected[a.platform] = a;
+          });
+        } catch (_) {}
+
+        const FORM_PROVIDERS = { bluesky: true, discord: true };
+
+        const grid = document.getElementById("platforms-grid");
+        grid.innerHTML = PLATFORMS.map((p) => {
+          const conn = connected[p.id];
+          const actions = conn
+            ? `<span class="btn-connected">✓ Connected</span>
+             <button class="btn-disconnect" onclick="disconnect('${p.id}')">Disconnect</button>`
+            : FORM_PROVIDERS[p.id]
+              ? `<button class="btn-connect" onclick="openFormModal('${p.id}')">Connect</button>`
+              : `<a class="btn-connect" href="/v1/connections/${p.id}/start?redirect=/dashboard/connections">Connect</a>`;
+          const sub = conn
+            ? `<div class="platform-account">${conn.name || conn.id}</div>`
+            : `<div class="platform-account" style="color:#383838">Not connected</div>`;
+
+          return `
+          <div class="platform-card${conn ? " connected" : ""}">
+            <div class="platform-logo ${p.bg}">${LOGOS[p.id]}</div>
+            <div class="platform-info">
+              <div class="platform-name">${p.name}</div>
+              ${sub}
+            </div>
+            <div class="platform-actions">${actions}</div>
+          </div>`;
+        }).join("");
+      }
+
+      async function disconnect(platform) {
+        if (!confirm(`Disconnect ${platform}?`)) return;
+        const key = localStorage.getItem("sp_api_key") || "";
+        try {
+          await fetch(`/v1/connections/${platform}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${key}` },
+          });
+          loadConnections();
+        } catch (e) {
+          alert("Error: " + e.message);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", loadConnections);
+    </script>
+
+    <!-- Bluesky / Discord form modals -->
+    <div
+      id="form-modal"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 999;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        style="
+          background: #1a1a1a;
+          border: 1px solid #333;
+          border-radius: 12px;
+          padding: 32px;
+          width: 400px;
+          max-width: 90vw;
+        "
+      >
+        <h3
+          id="modal-title"
+          style="margin: 0 0 20px; color: #fff; font-size: 1.1rem"
+        ></h3>
+        <div id="modal-fields"></div>
+        <div style="display: flex; gap: 10px; margin-top: 20px">
+          <button
+            onclick="submitFormModal()"
+            style="
+              flex: 1;
+              padding: 10px;
+              background: #fff;
+              color: #000;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+              font-weight: 600;
+            "
+          >
+            Connect
+          </button>
+          <button
+            onclick="closeFormModal()"
+            style="
+              flex: 1;
+              padding: 10px;
+              background: #333;
+              color: #fff;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+            "
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let _modalProvider = null;
+
+      const FORM_CONFIGS = {
+        bluesky: {
+          title: "Connect Bluesky",
+          fields: [
+            {
+              name: "identifier",
+              label: "Handle or email",
+              placeholder: "you.bsky.social",
+            },
+            {
+              name: "appPassword",
+              label: "App Password",
+              placeholder: "xxxx-xxxx-xxxx-xxxx",
+              type: "password",
+            },
+          ],
+        },
+        discord: {
+          title: "Connect Discord",
+          fields: [
+            {
+              name: "webhookUrl",
+              label: "Webhook URL",
+              placeholder: "https://discord.com/api/webhooks/...",
+            },
+          ],
+        },
+      };
+
+      function openFormModal(provider) {
+        _modalProvider = provider;
+        const cfg = FORM_CONFIGS[provider];
+        document.getElementById("modal-title").textContent = cfg.title;
+        document.getElementById("modal-fields").innerHTML = cfg.fields
+          .map(
+            (f) => `
+        <div style="margin-bottom:14px;">
+          <label style="display:block;color:#aaa;font-size:.85rem;margin-bottom:6px;">${f.label}</label>
+          <input id="mf-${f.name}" type="${f.type || "text"}" placeholder="${f.placeholder}"
+            style="width:100%;padding:10px;background:#111;border:1px solid #333;border-radius:8px;color:#fff;font-size:.95rem;box-sizing:border-box;" />
+        </div>`,
+          )
+          .join("");
+        const modal = document.getElementById("form-modal");
+        modal.style.display = "flex";
+        setTimeout(
+          () => document.querySelector("#modal-fields input")?.focus(),
+          50,
+        );
+      }
+
+      function closeFormModal() {
+        document.getElementById("form-modal").style.display = "none";
+        _modalProvider = null;
+      }
+
+      async function submitFormModal() {
+        const cfg = FORM_CONFIGS[_modalProvider];
+        const credentials = {};
+        for (const f of cfg.fields) {
+          credentials[f.name] = document
+            .getElementById("mf-" + f.name)
+            .value.trim();
+          if (!credentials[f.name]) {
+            alert("Please fill in " + f.label);
+            return;
+          }
+        }
+        // derive handle from first field value
+        const firstField = cfg.fields[0];
+        const handle = credentials[firstField.name];
+        const key = localStorage.getItem("sp_api_key") || "";
+        try {
+          const res = await fetch("/v1/connections", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${key}`,
+            },
+            body: JSON.stringify({
+              provider: _modalProvider,
+              handle,
+              credentials,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok)
+            throw new Error(data?.error?.message || "Connection failed");
+          closeFormModal();
+          loadConnections();
+        } catch (e) {
+          alert("Error: " + e.message);
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f0e8"/>
+      <stop offset="1" stop-color="#ede8dc"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d5a3d"/>
+      <stop offset="1" stop-color="#1a3a26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Decorative orange bar -->
+  <rect x="0" y="0" width="1200" height="8" fill="#c8440a"/>
+
+  <!-- Wordmark top-left -->
+  <g transform="translate(64,72)">
+    <text font-family="Inter, -apple-system, system-ui, sans-serif" font-weight="800" font-size="32" fill="#1a1612">Post<tspan fill="#c8440a">Fizz</tspan>.io</text>
+  </g>
+
+  <!-- Eyebrow chip -->
+  <g transform="translate(64,160)">
+    <rect rx="6" ry="6" width="285" height="36" fill="#c8440a"/>
+    <text x="16" y="24" font-family="Inter, -apple-system, system-ui, sans-serif" font-weight="700" font-size="15" fill="#fff">DON'T LET SOCIAL KILL YOUR VIBE</text>
+  </g>
+
+  <!-- Headline -->
+  <g transform="translate(64,275)" fill="#1a1612" font-family="Inter, -apple-system, system-ui, sans-serif" font-weight="800">
+    <text font-size="72" y="0">Social publishing</text>
+    <text font-size="72" y="82">for humans</text>
+    <text font-size="72" y="164">and agents.</text>
+  </g>
+
+  <!-- Subhead -->
+  <g transform="translate(64,490)" fill="#5c5244" font-family="Inter, -apple-system, system-ui, sans-serif">
+    <text font-size="22" font-weight="500">One REST API + MCP gateway. Bring your own approved accounts.</text>
+    <text font-size="22" font-weight="500" y="32">Built for creators, apps, and AI agents that need real posting paths.</text>
+  </g>
+
+  <!-- Platform pills (right side) -->
+  <g transform="translate(760,170)" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="18" font-weight="600">
+    <g>
+      <!-- column 1 -->
+      <g transform="translate(0,0)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">Instagram</text>
+      </g>
+      <g transform="translate(0,52)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">LinkedIn</text>
+      </g>
+      <g transform="translate(0,104)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">YouTube</text>
+      </g>
+      <g transform="translate(0,156)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">Pinterest</text>
+      </g>
+      <g transform="translate(0,208)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">Threads</text>
+      </g>
+      <g transform="translate(0,260)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">Discord</text>
+      </g>
+      <!-- column 2 -->
+      <g transform="translate(190,0)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">X / Twitter</text>
+      </g>
+      <g transform="translate(190,52)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">Facebook</text>
+      </g>
+      <g transform="translate(190,104)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">TikTok</text>
+      </g>
+      <g transform="translate(190,156)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">Bluesky</text>
+      </g>
+      <g transform="translate(190,208)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">Reddit</text>
+      </g>
+      <g transform="translate(190,260)">
+        <rect rx="20" ry="20" width="170" height="38" fill="#fff" stroke="#d8d2c2"/>
+        <text x="85" y="25" text-anchor="middle" fill="#1a1612">Merchant</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- URL bottom-right -->
+  <text x="1136" y="586" text-anchor="end" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="22" font-weight="700" fill="#c8440a">socialfanout.com</text>
+</svg>

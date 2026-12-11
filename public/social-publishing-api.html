@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Social Publishing API for Apps &amp; AI Agents | Social Fanout</title>
+    <meta
+      name="description"
+      content="Add social publishing to your app or agent with one REST API, a hosted OAuth MCP connector, and a local MCP option. Handle connection setup, media, and per-destination results through one service."
+    />
+    <meta
+      name="keywords"
+      content="social publishing API, social media posting API, social media API for developers, MCP social media, AI agent social publishing, multi-platform publishing API"
+    />
+    <meta name="author" content="Muse Nexus" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://socialfanout.com/social-publishing-api" />
+    <link rel="alternate" type="text/markdown" href="/social-publishing-api.md" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Social Fanout" />
+    <meta
+      property="og:title"
+      content="Looking to wire up social? Start with one publishing API."
+    />
+    <meta
+      property="og:description"
+      content="One REST API plus hosted OAuth and local MCP options for publishing across connected, approved destinations—with a receipt for every result."
+    />
+    <meta
+      property="og:url"
+      content="https://socialfanout.com/social-publishing-api"
+    />
+    <meta
+      property="og:image"
+      content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Social Fanout turns one publishing request into per-destination social receipts." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="One publishing API for provider-specific work."
+    />
+    <meta
+      name="twitter:description"
+      content="One publishing contract for apps and AI agents. REST, hosted OAuth MCP, local MCP, connected destinations, and publishing receipts."
+    />
+    <meta
+      name="twitter:image"
+      content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102"
+    />
+    <meta name="twitter:image:alt" content="Social Fanout turns one publishing request into per-destination social receipts." />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/island-dusk.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Social Fanout",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "url": "https://socialfanout.com/social-publishing-api",
+        "description": "A REST API plus hosted OAuth and local MCP options for publishing through connected and approved social destinations.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Muse Nexus",
+          "url": "https://musenexus.studio/"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Builder",
+            "price": "5.99",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "5.99",
+              "priceCurrency": "USD",
+              "unitText": "MONTH"
+            },
+            "description": "Monthly plan after a 7-day trial with no card: every available publishing destination, 3,000 destination publishes a month, counted on provider acceptance, dashboard, REST API and MCP for AI agents."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7.99",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "7.99",
+              "priceCurrency": "USD",
+              "unitText": "MONTH"
+            },
+            "description": "Monthly plan after a 7-day trial with no card: everything in Builder, plus comments, replies and messages (Facebook Pages and Instagram today)."
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can one API request publish to multiple social destinations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. POST /v1/publish accepts up to 20 targets and returns a result for every target plus requested, succeeded, and failed counts. Each target must be connected and available for publishing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a hosted connector available?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The hosted Streamable HTTP endpoint is https://socialfanout.com/mcp and uses per-user OAuth. The local stdio MCP package remains a separate API-key option launched by the agent client. Directory availability remains subject to OpenAI and Anthropic review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which destinations are available?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Publishing availability is shown separately from comments and messages. X, LinkedIn member profiles, TikTok, Facebook Pages, Instagram, Threads, Pinterest, Bluesky, Reddit, and Discord are available publishing destinations with the limits named below. Email publishing is unavailable on Social Fanout. Instagram Publishing is approved for eligible Professional accounts through Business Login. Threads text and image publishing is approved for eligible connected accounts. LinkedIn member publishing is available for eligible connected profiles, with periodic reconnect when LinkedIn does not issue refresh access. LinkedIn Page publishing works for Pages administered by the connected member under Development Tier, and refreshable Page connections renew on publish; Standard Tier review is pending for unrestricted customer Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it. Pinterest publishing is available for image Pins to a public Board you choose, with an optional title and destination link; Pins publish immediately and scheduling is not available. YouTube is limited pending required Google/YouTube reviews and publishing verification."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after the 7-day trial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 7-day trial gives full access with no card: every available publishing destination, plus comments and messages where they are available (Facebook Pages and Instagram today), and up to 300 destination publishes. When it ends, posting pauses until you pick Builder ($5.99/month) or Pro ($7.99/month). Your keys and connected accounts are kept; nothing is deleted. Each destination counts separately when its provider accepts the publish request. Dry runs, scheduling alone, and requests rejected before provider acceptance do not use your allowance. An accepted request still counts if delivery fails later; acceptance does not prove a post is live. Check unclear outcomes before retrying."
+            }
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        --page: #1b2725;
+        --page-deep: #131d1c;
+        --panel: #233330;
+        --panel-soft: #2b3c38;
+        --paper: #f7f2ec;
+        --muted: #b8c4c0;
+        --line: rgba(247, 242, 236, 0.13);
+        --coral: #ff6f61;
+        --coral-bright: #ff8b81;
+        --teal: #42c7b8;
+        --gold: #d8b35c;
+        --shadow: 0 24px 72px rgba(5, 13, 12, 0.32);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 96px;
+        background: var(--page-deep);
+      }
+
+      body {
+        margin: 0;
+        color: var(--paper);
+        background:
+          radial-gradient(circle at 80% 0%, rgba(66, 199, 184, 0.12), transparent 31rem),
+          radial-gradient(circle at 8% 14%, rgba(255, 111, 97, 0.12), transparent 28rem),
+          var(--page);
+        font-family:
+          Geist,
+          Inter,
+          ui-sans-serif,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.55;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 100;
+        top: 10px;
+        left: 10px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: var(--page-deep);
+        background: var(--paper);
+        transform: translateY(-160%);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .shell {
+        width: min(1160px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      nav {
+        position: sticky;
+        z-index: 50;
+        top: 0;
+        border-bottom: 1px solid var(--line);
+        background: rgba(27, 39, 37, 0.86);
+        backdrop-filter: blur(20px);
+      }
+
+      .nav-inner {
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        font-size: 1.26rem;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand em {
+        color: var(--coral);
+        font-style: normal;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 0.92rem;
+        font-weight: 650;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--paper);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 20px;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease,
+          background 160ms ease;
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        color: #172321;
+        background: var(--coral);
+        box-shadow: 0 14px 34px rgba(255, 111, 97, 0.24);
+      }
+
+      .button-primary:hover,
+      .button-primary:focus-visible {
+        background: var(--coral-bright);
+      }
+
+      .button-secondary {
+        color: var(--paper);
+        border-color: rgba(247, 242, 236, 0.22);
+        background: rgba(247, 242, 236, 0.045);
+      }
+
+      .nav-cta {
+        padding: 10px 15px;
+        border: 1px solid rgba(255, 111, 97, 0.5);
+        border-radius: 10px;
+        color: var(--paper) !important;
+      }
+
+      .hero {
+        min-height: 720px;
+        padding: 100px 0 78px;
+        display: grid;
+        grid-template-columns: 1.02fr 0.98fr;
+        align-items: center;
+        gap: 66px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 21px;
+        color: var(--teal);
+        font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 0 5px rgba(66, 199, 184, 0.12);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin-top: 0;
+        line-height: 1.02;
+        letter-spacing: -0.055em;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin-bottom: 24px;
+        font-size: clamp(3.25rem, 6.7vw, 6.7rem);
+        text-wrap: balance;
+      }
+
+      h1 span {
+        color: var(--coral);
+      }
+
+      .hero-copy {
+        max-width: 650px;
+        margin: 0 0 30px;
+        color: #d0d9d6;
+        font-size: clamp(1.05rem, 1.8vw, 1.24rem);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .microcopy {
+        margin: 15px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .proof-console {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid rgba(66, 199, 184, 0.26);
+        border-radius: 24px;
+        background:
+          linear-gradient(145deg, rgba(255, 111, 97, 0.08), transparent 44%),
+          #172321;
+        box-shadow: var(--shadow);
+      }
+
+      .console-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 15px 18px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.75rem;
+      }
+
+      .console-dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .console-dots i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--coral);
+      }
+
+      .console-dots i:nth-child(2) {
+        background: var(--gold);
+      }
+
+      .console-dots i:nth-child(3) {
+        background: var(--teal);
+      }
+
+      .request {
+        padding: 25px 24px 20px;
+        border-bottom: 1px solid var(--line);
+        color: #d5dedb;
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.83rem;
+        line-height: 1.75;
+      }
+
+      .request strong {
+        color: var(--coral-bright);
+      }
+
+      .request .key {
+        color: var(--teal);
+      }
+
+      .receipt-list {
+        padding: 18px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .receipt {
+        display: grid;
+        grid-template-columns: 34px 1fr auto;
+        align-items: center;
+        gap: 11px;
+        padding: 12px;
+        border: 1px solid rgba(247, 242, 236, 0.1);
+        border-radius: 13px;
+        background: rgba(247, 242, 236, 0.035);
+      }
+
+      .receipt .network {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 9px;
+        color: var(--paper);
+        background: var(--panel-soft);
+        font-weight: 850;
+        font-size: 0.72rem;
+      }
+
+      .receipt b {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 0.87rem;
+      }
+
+      .receipt small {
+        display: block;
+        color: var(--muted);
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.66rem;
+      }
+
+      .receipt .ok {
+        color: var(--teal);
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-weight: 800;
+        font-size: 0.72rem;
+      }
+
+      .summary {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.7rem;
+      }
+
+      .summary b {
+        color: var(--teal);
+      }
+
+      section {
+        padding: 92px 0;
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 42px;
+      }
+
+      .section-head h2 {
+        margin-bottom: 18px;
+        font-size: clamp(2.35rem, 5vw, 4.4rem);
+        text-wrap: balance;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.06rem;
+      }
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .problem-card {
+        min-height: 182px;
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(35, 51, 48, 0.72);
+      }
+
+      .problem-card small {
+        color: var(--gold);
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.72rem;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .problem-card h3 {
+        margin: 13px 0 10px;
+        font-size: 1.35rem;
+        letter-spacing: -0.035em;
+      }
+
+      .problem-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .versus {
+        margin-top: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 111, 97, 0.25);
+        border-radius: 18px;
+        background: rgba(19, 29, 28, 0.5);
+      }
+
+      .versus-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .versus-row:last-child {
+        border-bottom: 0;
+      }
+
+      .versus-row > div {
+        padding: 17px 22px;
+      }
+
+      .versus-row > div:first-child {
+        color: #9eaaa7;
+        border-right: 1px solid var(--line);
+      }
+
+      .versus-row > div:last-child {
+        color: var(--paper);
+      }
+
+      .versus strong {
+        display: block;
+        color: var(--coral-bright);
+      }
+
+      .versus .answer {
+        color: var(--teal);
+      }
+
+      .quickstart-wrap {
+        display: grid;
+        grid-template-columns: 0.72fr 1.28fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .steps {
+        display: grid;
+        gap: 12px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 35px 1fr;
+        gap: 12px;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: var(--muted);
+        background: rgba(35, 51, 48, 0.54);
+      }
+
+      .step b {
+        display: block;
+        color: var(--paper);
+        margin-bottom: 3px;
+      }
+
+      .step-num {
+        display: grid;
+        width: 35px;
+        height: 35px;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--page-deep);
+        background: var(--teal);
+        font-weight: 850;
+      }
+
+      .code-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #101918;
+        box-shadow: var(--shadow);
+      }
+
+      .code-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.74rem;
+      }
+
+      pre {
+        margin: 0;
+        padding: 23px;
+        overflow-x: auto;
+        color: #d8e1de;
+        font: 0.79rem/1.75 "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        white-space: pre;
+      }
+
+      pre .c {
+        color: #81918d;
+      }
+
+      pre .v {
+        color: var(--coral-bright);
+      }
+
+      pre .k {
+        color: var(--teal);
+      }
+
+      .code-note {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .mcp-strip {
+        margin-top: 24px;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: center;
+        border: 1px solid rgba(66, 199, 184, 0.24);
+        border-radius: 18px;
+        background: linear-gradient(120deg, rgba(66, 199, 184, 0.08), rgba(255, 111, 97, 0.04));
+      }
+
+      .mcp-strip h3 {
+        margin-bottom: 8px;
+        letter-spacing: -0.035em;
+      }
+
+      .mcp-strip p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .tool-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .tool-list code {
+        padding: 6px 8px;
+        border: 1px solid rgba(66, 199, 184, 0.22);
+        border-radius: 7px;
+        color: #b7eee8;
+        background: rgba(16, 25, 24, 0.7);
+        font-size: 0.72rem;
+      }
+
+      .availability-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(35, 51, 48, 0.67);
+      }
+
+      table {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      td:first-child {
+        font-weight: 800;
+      }
+
+      td:last-child {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .status::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        content: "";
+      }
+
+      .available {
+        color: var(--teal);
+      }
+
+      .review,
+      .unavailable,
+      .sandbox {
+        color: var(--gold);
+      }
+
+      .limited {
+        color: var(--coral-bright);
+      }
+
+      .truth-note {
+        margin: 15px 0 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .receipt-proof {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .proof-card {
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(35, 51, 48, 0.68);
+      }
+
+      .proof-card .number {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        margin-bottom: 18px;
+        border-radius: 11px;
+        color: var(--page-deep);
+        background: var(--coral);
+        font-weight: 900;
+      }
+
+      .proof-card:nth-child(2) .number {
+        background: var(--teal);
+      }
+
+      .proof-card:nth-child(3) .number {
+        background: var(--gold);
+      }
+
+      .proof-card h3 {
+        margin-bottom: 9px;
+        font-size: 1.23rem;
+        letter-spacing: -0.035em;
+      }
+
+      .proof-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .price-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .price-card {
+        position: relative;
+        padding: 30px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: rgba(35, 51, 48, 0.72);
+      }
+
+      .price-card.featured {
+        border-color: rgba(255, 111, 97, 0.55);
+        background:
+          radial-gradient(circle at 100% 0%, rgba(255, 111, 97, 0.16), transparent 18rem),
+          rgba(35, 51, 48, 0.84);
+      }
+
+      .price-card .tag {
+        color: var(--gold);
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .price-card h3 {
+        margin: 11px 0 2px;
+        font-size: 1.65rem;
+      }
+
+      .price {
+        margin: 11px 0 16px;
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: -0.06em;
+      }
+
+      .price span {
+        color: var(--muted);
+        font-size: 0.92rem;
+        letter-spacing: 0;
+      }
+
+      .price-card ul {
+        min-height: 132px;
+        margin: 0 0 24px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .price-card li {
+        position: relative;
+        padding: 7px 0 7px 24px;
+        color: #d4ddda;
+      }
+
+      .price-card li::before {
+        position: absolute;
+        left: 0;
+        color: var(--teal);
+        content: "✓";
+        font-weight: 900;
+      }
+
+      .price-card .button {
+        width: 100%;
+      }
+
+      .fine {
+        margin: 15px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .faq-list {
+        max-width: 860px;
+        display: grid;
+        gap: 10px;
+      }
+
+      details {
+        padding: 19px 21px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: rgba(35, 51, 48, 0.64);
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      details p {
+        margin: 13px 0 0;
+        color: var(--muted);
+      }
+
+      .final-cta {
+        margin: 45px 0 96px;
+        padding: clamp(32px, 6vw, 68px);
+        overflow: hidden;
+        border: 1px solid rgba(255, 111, 97, 0.38);
+        border-radius: 26px;
+        background:
+          radial-gradient(circle at 92% 0%, rgba(66, 199, 184, 0.2), transparent 24rem),
+          radial-gradient(circle at 5% 100%, rgba(255, 111, 97, 0.17), transparent 24rem),
+          #22312e;
+        box-shadow: var(--shadow);
+      }
+
+      .final-cta h2 {
+        max-width: 830px;
+        margin-bottom: 18px;
+        font-size: clamp(2.4rem, 5.2vw, 4.7rem);
+      }
+
+      .final-cta p {
+        max-width: 670px;
+        margin: 0 0 28px;
+        color: #ced8d5;
+        font-size: 1.05rem;
+      }
+
+      footer {
+        padding: 35px 0 55px;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: start;
+        gap: 32px;
+      }
+
+      .footer-copy {
+        margin: 12px 0 0;
+        max-width: 480px;
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+
+      .footer-links {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: 9px 28px;
+        font-size: 0.86rem;
+      }
+
+      .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .footer-links a:hover,
+      .footer-links a:focus-visible {
+        color: var(--paper);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 920px) {
+        .nav-links > a:not(.nav-cta) {
+          display: none;
+        }
+
+        .hero,
+        .quickstart-wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: 0;
+          padding-top: 76px;
+        }
+
+        .hero h1 {
+          font-size: clamp(3.3rem, 12vw, 6.5rem);
+        }
+
+        .proof-console {
+          max-width: 680px;
+        }
+
+        .receipt-proof {
+          grid-template-columns: 1fr;
+        }
+
+        .price-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .shell {
+          width: min(100% - 28px, 1160px);
+        }
+
+        section {
+          padding: 70px 0;
+        }
+
+        .nav-inner {
+          min-height: 66px;
+        }
+
+        .nav-cta {
+          padding: 8px 10px;
+          font-size: 0.78rem;
+        }
+
+        .problem-grid,
+        .price-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .versus-row {
+          grid-template-columns: 1fr;
+        }
+
+        .versus-row > div:first-child {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .mcp-strip,
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .mcp-strip .button {
+          width: 100%;
+        }
+
+        .receipt {
+          grid-template-columns: 32px 1fr;
+        }
+
+        .receipt .ok {
+          grid-column: 2;
+        }
+
+        .summary {
+          flex-direction: column;
+        }
+
+        .footer-links {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/brand-identity.css" />
+  </head>
+  <body class="sf-dark">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav aria-label="Primary navigation">
+      <div class="shell nav-inner">
+        <a class="brand sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a>
+        <div class="nav-links">
+          <a href="#quickstart">Quickstart</a>
+          <a href="#availability">Availability</a>
+          <a href="/agents">For agents</a>
+          <a href="/docs/api.md">API docs</a>
+          <a href="/login">Sign in</a>
+          <a
+            class="nav-cta"
+            href="/start?ref=developer-api&amp;utm_source=organic&amp;utm_medium=seo&amp;utm_campaign=social_publishing_api"
+            >Start free trial →</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <header class="shell hero">
+        <div>
+          <p class="eyebrow">Social publishing API · REST + MCP</p>
+          <h1>
+            Looking to wire up social?
+            <span>Start with one publishing API.</span>
+          </h1>
+          <p class="hero-copy">
+            One API key. One publishing contract. Per-destination results
+            for eligible connected accounts. We handle connection setup, supported token refresh,
+            provider-aware media paths, and recorded outcomes—so your app or agent
+            can ship the feature.
+          </p>
+          <div class="actions">
+            <a
+              class="button button-primary"
+              href="/start?ref=developer-api&amp;utm_source=organic&amp;utm_medium=seo&amp;utm_campaign=social_publishing_api"
+              >Start your 7-day trial →</a
+            >
+            <a class="button button-secondary" href="#quickstart"
+              >Run the quickstart</a
+            >
+          </div>
+          <p class="microcopy">
+            7 days of full access, no card: every available publishing
+            destination, up to 300 destination publishes. Then pick Builder or Pro to keep
+            posting.
+          </p>
+        </div>
+
+        <div class="proof-console" aria-label="Example multi-destination publishing receipt">
+          <div class="console-top">
+            <div class="console-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>POST /v1/publish</span>
+          </div>
+          <div class="request">
+            <strong>one request</strong><br />
+            {<br />
+            &nbsp;&nbsp;<span class="key">"text"</span>: "Shipping today.",<br />
+            &nbsp;&nbsp;<span class="key">"targets"</span>: ["bluesky",
+            "twitter", "facebook"]<br />
+            }
+          </div>
+          <div class="receipt-list">
+            <div class="receipt">
+              <span class="network">BS</span>
+              <span><b>Bluesky</b><small>job receipt · job_81c…</small></span>
+              <span class="ok">✓ published</span>
+            </div>
+            <div class="receipt">
+              <span class="network">X</span>
+              <span><b>X</b><small>job receipt · job_81d…</small></span>
+              <span class="ok">✓ published</span>
+            </div>
+            <div class="receipt">
+              <span class="network">f</span>
+              <span><b>Facebook Page</b><small>job receipt · job_81e…</small></span>
+              <span class="ok">✓ published</span>
+            </div>
+          </div>
+          <div class="summary">
+            <span>requested: 3</span>
+            <span><b>succeeded: 3</b></span>
+            <span>failed: 0</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="problem">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">The solved problem</p>
+            <h2>One publishing API for provider-specific work.</h2>
+            <p>
+              Every provider has its own authorization, media rules, error
+              shapes, rate limits, and review process. We turn that integration
+              tax into one bounded contract.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card">
+              <small>OAuth</small>
+              <h3>Stop building a token-management product.</h3>
+              <p>
+                Launch provider authorization from one connection flow and keep
+                credentials behind the publishing boundary.
+              </p>
+            </article>
+            <article class="problem-card">
+              <small>Provider differences</small>
+              <h3>Send one shape. Get one normalized result model.</h3>
+              <p>
+                Fan out to as many as 20 connected targets while preserving
+                provider-specific detail where it matters.
+              </p>
+            </article>
+            <article class="problem-card">
+              <small>Operational truth</small>
+              <h3>Know what actually happened.</h3>
+              <p>
+                Every target returns its own success or failure result. Durable
+                jobs, posts, logs, and provider receipts stay visible.
+              </p>
+            </article>
+            <article class="problem-card">
+              <small>Agent control</small>
+              <h3>Give agents a narrow tool, not your social credentials.</h3>
+              <p>
+                The local MCP gateway exposes health, connections, providers,
+                publishing, and receipt lookup through an API-key boundary.
+              </p>
+            </article>
+          </div>
+
+          <div class="versus" aria-label="Direct integration compared with Social Fanout">
+            <div class="versus-row">
+              <div><strong>Direct integrations</strong>One OAuth app and callback maze per provider</div>
+              <div><strong class="answer">With Social Fanout</strong>One connection layer and one API-key contract</div>
+            </div>
+            <div class="versus-row">
+              <div>Provider-specific media, retries, and error handling</div>
+              <div>Provider-aware adapters behind one publish request</div>
+            </div>
+            <div class="versus-row">
+              <div>“Did it post?” scattered across multiple dashboards</div>
+              <div>Per-target results, durable jobs, posts, and receipts</div>
+            </div>
+            <div class="versus-row">
+              <div>Your team keeps maintaining every integration as providers change</div>
+              <div>New approved destinations strengthen the same contract</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quickstart">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">First publishing check</p>
+            <h2>Connect two destinations. Validate once. Publish when ready.</h2>
+            <p>
+              The guided setup gives you an API key, walks through provider
+              connections, and lets you verify the exact request before a live
+              post.
+            </p>
+          </div>
+
+          <div class="quickstart-wrap">
+            <div class="steps" aria-label="Quickstart steps">
+              <div class="step">
+                <span class="step-num">1</span>
+                <span><b>Start your 7-day trial</b>No card. Your first key is created for you.</span>
+              </div>
+              <div class="step">
+                <span class="step-num">2</span>
+                <span><b>Connect destinations</b>Use the guided connection setup in the dashboard.</span>
+              </div>
+              <div class="step">
+                <span class="step-num">3</span>
+                <span><b>Validate the request</b>Keep <code>dryRun</code> true for the first check.</span>
+              </div>
+              <div class="step">
+                <span class="step-num">4</span>
+                <span><b>Publish deliberately</b>After approval, set <code>dryRun: false</code> and use a new key for this live attempt.</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="code-card">
+                <div class="code-title">
+                  <span>shell · multi-target dry run</span>
+                  <span>REST</span>
+                </div>
+                <pre><code><span class="c"># after connecting Bluesky and X</span>
+curl https://socialfanout.com/v1/publish \
+  -H <span class="v">"x-api-key: $SOCIAL_FANOUT_KEY"</span> \
+  -H <span class="v">"content-type: application/json"</span> \
+  -H <span class="v">"idempotency-key: launch-check-001"</span> \
+  -d '{
+    <span class="k">"text"</span>: "Shipping today.",
+    <span class="k">"targets"</span>: ["bluesky", "twitter"],
+    <span class="k">"dryRun"</span>: true
+  }'</code></pre>
+              </div>
+              <p class="code-note">
+                The validation key is only for this dry run. After approving the exact
+                content and accounts, use a distinct live-attempt key; never reuse
+                the validation key to publish. Keep the live key and body unchanged
+                while checking its outcome. Bare target names resolve through stored connections. You can
+                also pass target objects to pin an account, Page, Board,
+                subreddit, or provider-specific setting. A fan-out call accepts
+                up to 20 targets.
+              </p>
+            </div>
+          </div>
+
+          <div class="mcp-strip">
+            <div>
+              <h3>Your agent can use the same publishing boundary.</h3>
+              <p>
+                Connect a compatible client to the hosted OAuth MCP endpoint at
+                <code>https://socialfanout.com/mcp</code>, launch the local stdio
+                MCP package with your Social Fanout key, or import the private
+                GPT Action where Actions are available. Directory availability
+                remains subject to OpenAI and Anthropic review; the local MCP and
+                Action remain API-key alternatives.
+              </p>
+              <div class="tool-list" aria-label="Available MCP tools">
+                <code>fanout_health</code>
+                <code>fanout_list_providers</code>
+                <code>fanout_list_connections</code>
+                <code>fanout_publish_post</code>
+                <code>fanout_get_job</code>
+              </div>
+            </div>
+            <a class="button button-secondary" href="/connectors">Read the connector guide →</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="availability">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Publishing V1 truth</p>
+            <h2>What can publish now—and what is still waiting.</h2>
+            <p>
+              This is a publishing matrix. Comments, replies, and messages are
+              separate provider scopes and are never used to make a publishing
+              destination look more complete than it is.
+            </p>
+          </div>
+
+          <div class="availability-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Destination</th>
+                  <th scope="col">Publishing V1</th>
+                  <th scope="col">Current boundary</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>X</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>100 text-only X posts per API key monthly; link-bearing posts use prepaid Link Packs.</td>
+                </tr>
+                <tr>
+                  <td>LinkedIn members</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>LinkedIn member publishing is available for eligible connected profiles, with periodic reconnect when LinkedIn does not issue refresh access.</td>
+                </tr>
+                <tr>
+                  <td>LinkedIn Pages</td>
+                  <td><span class="status limited">Administered Pages</span></td>
+                  <td>LinkedIn Page publishing works for Pages administered by the connected member under Development Tier, and refreshable Page connections renew on publish; Standard Tier review is pending for unrestricted customer Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it.</td>
+                </tr>
+                <tr>
+                  <td>TikTok</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>Content Posting is approved; comments are a separate review lane.</td>
+                </tr>
+                <tr>
+                  <td>Facebook Pages</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>Page publishing is approved; comments and messages are separate scopes.</td>
+                </tr>
+                <tr>
+                  <td>Bluesky</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>Native publishing through a connected account.</td>
+                </tr>
+                <tr>
+                  <td>Reddit</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>Publishing is bounded by the authorized account and target community.</td>
+                </tr>
+                <tr>
+                  <td>Discord</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>Publishing through a configured, authorized destination.</td>
+                </tr>
+                <tr>
+                  <td>Email</td>
+                  <td>Unavailable</td>
+                  <td>Email publishing is unavailable on Social Fanout.</td>
+                </tr>
+                <tr>
+                  <td>Instagram</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>Standalone image/Reel publishing is approved for eligible Professional accounts through Business Login for Instagram.</td>
+                </tr>
+                <tr>
+                  <td>Threads</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>Text and image publishing is approved for eligible connected accounts.</td>
+                </tr>
+                <tr>
+                  <td>Pinterest</td>
+                  <td><span class="status available">Available</span></td>
+                  <td>Image Pins to a public Board you choose, with an optional title and destination link. Publishing is immediate-only; scheduling is not available.</td>
+                </tr>
+                <tr>
+                  <td>YouTube</td>
+                  <td><span class="status limited">Limited</span></td>
+                  <td>Required Google/YouTube reviews and publishing verification remain pending.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="truth-note">
+            Availability depends on provider approval, requested scopes, account permissions, and upstream API health. Pending destinations do not enter the live publishing lane until approval and production verification are complete.
+          </p>
+        </div>
+      </section>
+
+      <section id="receipts">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Receipts, not promises</p>
+            <h2>The result is part of the product.</h2>
+            <p>
+              A request being accepted is not the same as a provider publishing
+              it. Social Fanout keeps those states distinct.
+            </p>
+          </div>
+          <div class="receipt-proof">
+            <article class="proof-card">
+              <span class="number">1</span>
+              <h3>Request receipt</h3>
+              <p>
+                A cached successful response can be returned for the same key.
+                Concurrent requests, partial fanout, and cache failures can
+                still duplicate posts. Check receipts before retrying.
+              </p>
+            </article>
+            <article class="proof-card">
+              <span class="number">2</span>
+              <h3>Per-target outcome</h3>
+              <p>
+                One failed provider does not erase the truth about the targets
+                that succeeded. Each result remains explicit.
+              </p>
+            </article>
+            <article class="proof-card">
+              <span class="number">3</span>
+              <h3>Durable follow-through</h3>
+              <p>
+                Jobs, posts, logs, and provider receipts give your team or agent
+                somewhere concrete to inspect and recover.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Prove it before you buy it</p>
+            <h2>Start with the integration. Upgrade after the value moment.</h2>
+            <p>
+              No cold-sales loop and no card wall. Build the proof, inspect the
+              receipts, then decide whether the working lane belongs in
+              production.
+            </p>
+          </div>
+
+          <p class="fine">Each destination counts separately when its provider accepts the publish request. Dry runs, scheduling alone, and requests rejected before provider acceptance do not use your allowance. An accepted request still counts if delivery fails later; acceptance does not prove a post is live. Check unclear outcomes before retrying.</p>
+
+          <div class="price-grid">
+            <article class="price-card">
+              <span class="tag">Full access</span>
+              <h3>7-day trial</h3>
+              <p class="price">$0 <span>no card</span></p>
+              <ul>
+                <li>Every available publishing destination</li>
+                <li>Comments and messages where available</li>
+                <li>Up to 300 destination publishes during the trial</li>
+                <li>Guided key, connection, and first-publish setup</li>
+              </ul>
+              <a
+                class="button button-secondary"
+                href="/start?ref=developer-api&amp;utm_source=organic&amp;utm_medium=seo&amp;utm_campaign=social_publishing_api"
+                >Start your 7-day trial →</a
+              >
+              <p class="fine">
+                Then posting pauses until you pick a plan. Your keys and
+                connected accounts are kept.
+              </p>
+            </article>
+
+            <article class="price-card featured">
+              <span class="tag">Publishing</span>
+              <h3>Builder</h3>
+              <p class="price">$5.99 <span>/ month</span></p>
+              <ul>
+                <li>3,000 destination publishes/month</li>
+                <li>Every available publishing destination</li>
+                <li>Dashboard, REST API, hosted OAuth and local MCP</li>
+                <li>Pending destinations unlock after approval and production verification</li>
+              </ul>
+              <a
+                class="button button-primary"
+                href="/signup?plan=builder&amp;ref=developer-api&amp;utm_source=organic&amp;utm_medium=seo&amp;utm_campaign=social_publishing_api"
+                >Choose Builder →</a
+              >
+              <p class="fine">
+                X link-bearing posts use separate Link Pack credits.
+              </p>
+            </article>
+
+            <article class="price-card">
+              <span class="tag">Publishing + inbox</span>
+              <h3>Pro</h3>
+              <p class="price">$7.99 <span>/ month</span></p>
+              <ul>
+                <li>Everything in Builder</li>
+                <li>Comments and replies</li>
+                <li>Messages</li>
+                <li>Facebook Pages and Instagram today</li>
+              </ul>
+              <a
+                class="button button-secondary"
+                href="/signup?plan=pro&amp;ref=developer-api&amp;utm_source=organic&amp;utm_medium=seo&amp;utm_campaign=social_publishing_api"
+                >Choose Pro →</a
+              >
+              <p class="fine">
+                X link-bearing posts use separate Link Pack credits.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Developer FAQ</p>
+            <h2>The questions we would ask before wiring this in.</h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Can one API request publish to multiple destinations?</summary>
+              <p>
+                Yes. <code>POST /v1/publish</code> accepts up to 20 targets and
+                returns a result for every target plus requested, succeeded, and
+                failed counts. Each target must be connected and available for
+                publishing.
+              </p>
+            </details>
+            <details>
+              <summary>Can we build our own calendar or workflow?</summary>
+              <p>
+                Yes. The REST API and MCP tools are the product contract. The
+                dashboard agenda and Post Flight Deck are optional reference
+                clients for review, scheduling, receipts, and recovery.
+              </p>
+            </details>
+            <details>
+              <summary>Is the MCP server remote?</summary>
+              <p>
+                Yes. The hosted Streamable HTTP MCP endpoint at
+                <a href="https://socialfanout.com/mcp">https://socialfanout.com/mcp</a>
+                uses per-user OAuth. The local stdio MCP gateway remains a
+                separate API-key alternative launched by your agent client.
+                Public directory availability remains subject to review.
+              </p>
+            </details>
+            <details>
+              <summary>Do pending providers count as available?</summary>
+              <p>
+                No. Not available, In review, Sandbox, and Limited are distinct
+                statuses. Pending destinations unlock only after provider
+                approval and a production verification pass.
+              </p>
+            </details>
+            <details>
+              <summary>How does X usage work?</summary>
+              <p>
+                Each API key includes 100 text-only X posts per UTC month.
+                X posts containing links use prepaid Link Packs: 40 linked posts
+                for $10. X allowance and Link Pack accounting are separate from plan limits. Check the job receipt and destination before retrying an unclear X result.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <div class="shell final-cta">
+        <p class="eyebrow">Ship the proof</p>
+        <h2>Give us one publish request. Keep the receipts.</h2>
+        <p>
+          Start your 7-day trial, connect two destinations, and validate the
+          exact contract your app or agent will use. When the integration fits
+          your workflow, choose Builder for $5.99 a month, or Pro for $7.99 a
+          month with comments and messages.
+        </p>
+        <div class="actions">
+          <a
+            class="button button-primary"
+            href="/start?ref=developer-api&amp;utm_source=organic&amp;utm_medium=seo&amp;utm_campaign=social_publishing_api"
+            >Start your 7-day trial →</a
+          >
+          <a class="button button-secondary" href="/quickstart"
+            >Read the full quickstart</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <div>
+          <a class="brand sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a>
+          <p class="footer-copy">
+            One REST API plus hosted OAuth and local MCP options for publishing
+            through connected and approved destinations. A Muse Nexus venture.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="/social-publishing-api">For developers</a>
+          <a href="/agents">For agents</a>
+          <a href="/docs/api.md">API reference</a>
+          <a href="/quickstart">Quickstart</a>
+          <a href="/compare">Compare</a>
+          <a href="/faq">FAQ</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </div>
+      </div>
+    </footer>
+    <script src="/attribution.js?v=20260908"></script>
+    <script src="/theme.js"></script>
+    <script src="/consented-ga4.js" defer></script>
+    <script>
+      // Lander telemetry: this page previously emitted no lp_view at all, so
+      // paid traffic landed in a measurement blackout. Names are allowlisted
+      // in POST /v1/events; SFTelemetry attaches path + attribution.
+      (function () {
+        function ready(fn) {
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", fn);
+          } else {
+            fn();
+          }
+        }
+        ready(function () {
+          if (!window.SFTelemetry) return;
+          var variant = "developer-api-v1";
+          window.SFTelemetry.beacon("lp_view", { variant: variant });
+          var ctas = document.querySelectorAll(
+            'a[href^="/signup"], a[href*="socialfanout.com/signup"], a[href^="/start"]',
+          );
+          Array.prototype.forEach.call(ctas, function (link, index) {
+            link.addEventListener("click", function () {
+              var where = "cta_" + index;
+              try {
+                if (link.closest("header") || link.closest("nav")) {
+                  where = "nav";
+                } else if (link.closest("footer")) {
+                  where = "footer";
+                }
+              } catch (error) {
+                // keep positional fallback
+              }
+              window.SFTelemetry.beacon("lp_cta_click", {
+                variant: variant,
+                where: where,
+              });
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

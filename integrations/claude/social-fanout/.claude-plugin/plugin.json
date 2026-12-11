@@ -1,0 +1,12 @@
+{
+  "name": "social-fanout",
+  "displayName": "Social Fanout",
+  "version": "0.1.0",
+  "description": "Publish or schedule posts to eligible connected social accounts, with dry runs and per-account receipts.",
+  "author": {
+    "name": "Muse Nexus",
+    "url": "https://socialfanout.com/connectors?ref=g1-claude-plugin&utm_source=claude&utm_medium=plugin_directory&utm_campaign=socialfanout_plugin&utm_content=website"
+  },
+  "license": "MIT",
+  "privacyPolicyUrl": "https://socialfanout.com/privacy"
+}

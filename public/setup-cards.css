@@ -1,0 +1,20 @@
+/* Compact setup uses existing provider readiness and authorization controls. */
+.inked-app #section-accounts .platform-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.inked-app #section-accounts .platform-card { min-width:0; padding:24px 10px 12px; gap:7px; }
+.inked-app #section-accounts .platform-name { font-size:12px; }
+.inked-app #section-accounts .platform-status { text-align:center; line-height:1.4; }
+.inked-app #section-accounts .platform-logo { width:34px; height:34px; padding:6px; }
+.inked-app #section-accounts .platform-connect-btn { min-height:36px; margin-top:auto; }
+.inked-app #section-accounts .publishing-setup-card { padding:20px; margin-bottom:16px; }
+.inked-app #section-accounts .publishing-key-row { margin-top:14px; }
+.inked-app #section-accounts .setup-enter-top { animation:setup-from-top .65s cubic-bezier(.16,1,.3,1) both; animation-delay:var(--setup-delay,0ms); }
+.inked-app #section-accounts .setup-enter-bottom { animation:setup-from-bottom .65s cubic-bezier(.16,1,.3,1) both; animation-delay:var(--setup-delay,0ms); }
+@keyframes setup-from-top { from { opacity:0; transform:translateY(-42px); } to { opacity:1; transform:translateY(0); } }
+@keyframes setup-from-bottom { from { opacity:0; transform:translateY(42px); } to { opacity:1; transform:translateY(0); } }
+@media(min-width:1400px) { .inked-app #section-accounts .platform-grid { grid-template-columns:repeat(6,minmax(0,1fr)); } }
+@media(max-width:900px) { .inked-app #section-accounts .platform-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:600px) { .inked-app #section-accounts .platform-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:360px) { .inked-app #section-accounts .platform-grid { grid-template-columns:minmax(0,1fr); } }
+@media(prefers-reduced-motion:reduce) { .inked-app #section-accounts :is(.setup-enter-top,.setup-enter-bottom) { animation:none; } }
+
+.inked-app #section-accounts .platform-card.setup-selected-provider { border-color:#00ACAC; box-shadow:0 0 0 1px #00ACAC!important; }

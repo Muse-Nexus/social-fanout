@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "social-fanout": {
+      "type": "http",
+      "url": "https://socialfanout.com/mcp"
+    }
+  }
+}

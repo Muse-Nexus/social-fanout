@@ -1,0 +1,199 @@
+/* Inked workspace. Presentation only; authorization and actions stay in the app. */
+html:has(body.inked-app), body.inked-app {
+  color-scheme: dark;
+  --cream: #000000;
+  --cream-light: #101111;
+  --cream-lift: #1a1b1b;
+  --espresso: #DFDEDC;
+  --charcoal: #000000;
+  --living-coral: #00ACAC;
+  --living-coral-soft: #3ac7c7;
+  --terracotta: #00ACAC;
+  --terracotta-dark: #3ac7c7;
+  --terracotta-2: #3ac7c7;
+  --system-teal: #00ACAC;
+  --warm-brown: #DFDEDC;
+  --tan: #A6A7A2;
+  --border: #464545;
+  --border-bright: #00ACAC;
+  --success: #48c7b1;
+  --danger: #f28b96;
+  --warning: #dfc58e;
+  --signal-gold: #dfc58e;
+  --surface-wash: #101111;
+  --surface-wash-solid: #101111;
+  --cork-wash: #101111;
+  --paper-shadow: none;
+  --paper-shadow-hover: none;
+  background: #000000;
+}
+body.inked-app {
+  background: #000000 !important;
+  color: #DFDEDC !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+.inked-app ::selection { background: #00ACAC; color: #000000; }
+.inked-app :is(button, input, select, textarea) { font-family: inherit; }
+.inked-app :is(h1,h2,h3,h4,strong,b,.card-title,.key-name,.account-name,.platform-name,.stat-value,.activation-title,.post-flight-title,.post-flight-status-line) { font-weight: 500; }
+.inked-app h2 { font-size: clamp(26px,3vw,34px); letter-spacing: -.035em; margin-bottom: 28px; line-height: 1.2; }
+.inked-app h3 { letter-spacing: -.02em; }
+.inked-app a { text-underline-offset: 4px; }
+.inked-app :is(a,button,input,select,textarea,summary):focus-visible { outline: 2px solid #00ACAC; outline-offset: 4px; }
+.inked-app :is(input,select,textarea):focus { box-shadow: 0 0 0 3px #00acac24 !important; border-color: #00ACAC !important; }
+.inked-app .topbar { min-height: 82px; padding: 20px 32px; gap: 20px; background: #000000 !important; }
+.inked-app .wordmark { display: inline-flex; align-items: center; flex: none; gap: 11px; font-size: 25px; line-height: 1; font-weight: 400; letter-spacing: -.055em; color: #DFDEDC; text-decoration: none; }
+.inked-app .wordmark svg { width: 28px; height: 28px; flex: none; }
+.inked-app .wordmark span { color: inherit; }
+.inked-app .health { font-size: 12px; gap: 12px !important; }
+.inked-app .dot { width: 6px; height: 6px; animation: none !important; box-shadow: none; }
+.inked-app #user-chip { max-width: 260px; overflow-wrap: anywhere; background: transparent !important; padding: 6px 10px !important; }
+.inked-app #signout-btn { min-height: 36px; padding: 7px 12px !important; font-size: 12px !important; }
+.inked-app .main { grid-template-columns: 224px minmax(0,1fr); min-height: calc(100vh - 82px); }
+.inked-app .sidebar { padding: 24px 14px; background: #000000 !important; }
+.inked-app .nav-item { gap: 12px; min-height: 46px; margin-bottom: 6px; padding: 12px 14px; font-size: 13px; font-weight: 400; border-color: transparent !important; background: transparent !important; color: #A6A7A2 !important; border-radius: 10px !important; white-space: nowrap; }
+.inked-app .nav-item:hover { background: #101111 !important; color: #DFDEDC !important; }
+.inked-app .nav-item.active { border-color: #464545 !important; background: #141818 !important; color: #DFDEDC !important; }
+.inked-app .nav-item.active .nav-icon { color: #00ACAC; }
+.inked-app .nav-icon { width: 19px; height: 19px; flex: none; }
+.inked-app .content { min-width: 0; padding: 42px clamp(24px,4vw,64px) 72px; }
+.inked-app .section { max-width: 1160px; margin: 0 auto; }
+.inked-app :is(.card,.stat-card,.platform-card,.toast) { background: #101111 !important; box-shadow: none !important; border-radius: 14px; }
+.inked-app .card { padding: 26px; margin-bottom: 24px; }
+.inked-app .card-header { align-items: flex-start; flex-wrap: wrap; gap: 18px; margin-bottom: 22px; }
+.inked-app .card-header > div { min-width: 0; }
+.inked-app .card-header > div[style*="display"] { flex-wrap: wrap; }
+.inked-app .card-title { font-size: 17px; letter-spacing: -.025em; }
+.inked-app :is(.key-meta,.account-platform,.post-time,.stat-label,.platform-status,.post-metrics-note,.schedule-note) { font-size: 12px; line-height: 1.65; }
+.inked-app .key-meta { max-width: 78ch; overflow-wrap: anywhere; }
+.inked-app label { font-size: 12px; font-weight: 400; margin-bottom: 8px; }
+.inked-app :is(input,select,textarea,pre,.api-key-box,.publish-result) { background: #000000 !important; border-color: #777774 !important; color: #DFDEDC !important; border-radius: 8px; }
+.inked-app :is(input:not([type=checkbox]):not([type=radio]),select) { min-height: 44px; padding: 11px 12px; font-size: 13px; }
+.inked-app textarea { min-height: 120px; padding: 14px; font-size: 14px; line-height: 1.65; }
+.inked-app #quick-publish-text { min-height: 180px; font-size: 16px; }
+.inked-app :is(input[type=checkbox],input[type=radio]) { accent-color: #00ACAC; }
+.inked-app .form-row { gap: 16px; }
+.inked-app .form-row > div { min-width: 0; }
+.inked-app :is(.btn,.btn-outline,.btn-ghost,.btn-magic,.platform-connect-btn,.btn-connect,.copy-btn) { min-height: 40px; padding: 10px 15px; font-size: 12px; font-weight: 400; line-height: 1.4; border-radius: 9px !important; box-shadow: none !important; background: transparent !important; color: #DFDEDC !important; border-color: #777774 !important; white-space: normal; }
+.inked-app :is(.btn,.platform-connect-btn,.btn-connect,.copy-btn):hover { background: #202323 !important; border-color: #A6A7A2 !important; transform: none; }
+.inked-app .btn-primary { background: #00ACAC !important; border-color: #00ACAC !important; color: #000000 !important; }
+.inked-app .btn-primary:hover { background: #3ac7c7 !important; color: #000000 !important; }
+.inked-app .btn-danger { color: #f28b96 !important; border-color: #7c4047 !important; }
+.inked-app .btn-danger:hover { background: #381b20 !important; }
+.inked-app button:disabled { opacity: .55; cursor: not-allowed; }
+.inked-app .quick-template-bar { background: transparent; padding: 0 0 20px; border: 0; border-bottom: 1px solid #464545; border-radius: 0; gap: 10px; margin-bottom: 24px; }
+.inked-app .quick-template-bar > div { flex-basis: 200px; }
+.inked-app :is(.sandbox-note,.start-handoff,.publishing-key-reveal,.readiness-nudge,.post-flight-hero,.activation-step) { background: #161b1b; border-color: #464545; }
+.inked-app :is(.activation-card,.publishing-setup-card) { background: #101111 !important; border-color: #464545; }
+.inked-app .activation-card::before { display: none; }
+.inked-app :is(.activation-kicker,.post-flight-kicker,.post-flight-section-title,.activation-step-number,.post-flight-title,.post-flight-status-line,.start-handoff-title) { font-weight: 500; }
+.inked-app :is(.platform-card,.post-review-card):hover { transform: none !important; }
+.inked-app .platform-grid { grid-template-columns: repeat(auto-fill,minmax(178px,1fr)); gap: 14px; }
+.inked-app .platform-card { padding: 28px 16px 18px; }
+.inked-app .platform-name { font-size: 14px; font-weight: 500; }
+.inked-app .platform-connect-btn { width: 100%; }
+.inked-app :is(.platform-card.connected,.platform-connect-btn.connected,.new-key-banner,.publish-result.ok,.badge-green) { background: #102323 !important; border-color: #347d77 !important; color: #74d7c6 !important; }
+.inked-app .platform-status.ok { color: #74d7c6 !important; }
+.inked-app :is(.badge-yellow,.sandbox-badge,.readiness-badge.limited,.readiness-badge.sandbox,.post-status.scheduled,.activation-trial) { background: #2b261b !important; border-color: #796844 !important; color: #dfc58e !important; }
+.inked-app :is(.alert-error,.publish-result.error,.badge-red) { background: #301b20 !important; border-color: #7c4047 !important; color: #f28b96 !important; }
+.inked-app :is(.readiness-badge.unconfigured,.badge-blue) { color: #DFDEDC !important; background: #242525 !important; }
+.inked-app :is(.account-row,.key-row) { gap: 18px; }
+.inked-app .account-actions { flex-wrap: wrap; }
+.inked-app :is(.new-key-value,.post-flight-code) { background: #000000; color: #DFDEDC; overflow-wrap: anywhere; }
+.inked-app .new-key-warning { color: #dfc58e; }
+.inked-app .post-review-card { background: #101111; border-color: #464545; box-shadow: none; }
+.inked-app .post-review-media { background: #000000; }
+.inked-app :is(.post-review-platform,.post-flight-kicker) { color: #A6A7A2; }
+.inked-app .post-flight-deck { background: #101111; }
+.inked-app .post-flight-hero.published { background: #102323; border-color: #347d77; }
+.inked-app .post-flight-step.current .post-flight-node { box-shadow: 0 0 0 4px #00acac22; }
+.inked-app .posts-upcoming-day.active { background: #102323; border-color: #00ACAC; }
+.inked-app .posts-upcoming-day:hover { background: #1a1b1b; }
+.inked-app #publish-preview { background: #000000 !important; }
+.inked-app #inbox-lane-controls { gap: 8px; }
+.inked-app [role=tab][aria-selected=true] { background: #00ACAC !important; color: #000000 !important; border-color: #00ACAC !important; }
+.inked-app :is(#bluesky-modal,#discord-modal,#form-modal) { background: #000000b3 !important; }
+.inked-app :is(#bluesky-modal,#discord-modal,#form-modal) > div { background: #101111 !important; color: #DFDEDC; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); overflow: auto; box-shadow: none !important; }
+.inked-app .empty { padding: 44px 16px; }
+.inked-app .toast { max-width: calc(100vw - 32px); }
+.inked-app .stat-value { font-weight: 400; }
+.inked-app .stat-label { text-transform: none; letter-spacing: 0; }
+.inked-app .sf-atmosphere,.inked-app .sf-theme-switch { display: none; }
+@media(min-width:1100px) { .inked-app .sidebar { position: sticky; top: 0; align-self: start; min-height: calc(100vh - 82px); } }
+@media(max-width:900px) {
+  .inked-app .main { grid-template-columns: 190px minmax(0,1fr); }
+  .inked-app .content { padding: 32px 24px 56px; }
+  .inked-app .card { padding: 22px; }
+  .inked-app .nav-item { font-size: 12px; gap: 9px; padding: 11px 10px; }
+}
+@media(max-width:760px) {
+  .inked-app #dashboard-cookie-preferences #sf-analytics-consent {
+    position: static !important;
+    width: fit-content;
+    margin: 0 0 20px !important;
+    box-shadow: none !important;
+    background: #101111 !important;
+  }
+  .inked-app #dashboard-cookie-preferences summary {
+    min-height: 44px;
+    padding: 10px 0;
+    cursor: pointer;
+  }
+  .inked-app .topbar { padding: 22px 20px 16px; gap: 18px; }
+  .inked-app .wordmark { font-size: 23px; }
+  .inked-app .health { width: 100%; justify-content: flex-start; flex-wrap: wrap; font-size: 11px; }
+  .inked-app #user-chip { max-width: 100%; }
+  .inked-app .main { display: block; }
+  .inked-app .sidebar { display: flex; padding: 10px 16px; gap: 6px; border-right: 0 !important; overflow-x: auto; }
+  .inked-app .nav-item { flex: none; width: auto; margin: 0; padding: 10px 12px; min-height: 44px; }
+  .inked-app .content { padding: 30px 20px 56px; }
+  .inked-app h2 { font-size: 28px; }
+  .inked-app .card { padding: 20px; border-radius: 12px; }
+  .inked-app .card-header { gap: 14px; }
+  .inked-app .card-header > div[style*="display"] { width: 100%; }
+  .inked-app .card-header > div[style*="display"] > .btn { flex: 1 1 120px; }
+  .inked-app .quick-template-bar > div { flex-basis: 100%; }
+  .inked-app .quick-template-bar .btn { flex: 1 1 70px; padding: 10px; }
+  .inked-app :is(.account-row,.key-row) { align-items: flex-start; flex-wrap: wrap; }
+  .inked-app .account-actions { width: 100%; }
+  .inked-app .platform-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .inked-app .platform-card { min-width: 0; padding: 30px 10px 16px; }
+  .inked-app .capability-row { grid-template-columns: 12px minmax(0,1fr); }
+  .inked-app .capability-row .capability-detail { grid-column: 2; text-align: left; white-space: normal; }
+  .inked-app .post-flight-deck { padding: 20px; }
+}
+@media(max-width:360px) {
+  .inked-app .topbar { padding-left: 16px; padding-right: 16px; }
+  .inked-app .content { padding-left: 14px; padding-right: 14px; }
+  .inked-app .card { padding: 16px; }
+  .inked-app .platform-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .inked-app *, .inked-app *::before, .inked-app *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ID-owned buttons are separate so they cannot raise generic button specificity. */
+.inked-app #signout-btn{background:transparent!important;color:#DFDEDC!important;border-color:#777774!important;box-shadow:none!important}
+.inked-app #signout-btn:hover{background:#202323!important;color:#DFDEDC!important}
+.inked-app #bsky-submit-btn,.inked-app #discord-submit-btn{background:#00ACAC!important;border-color:#00ACAC!important;color:#000000!important;box-shadow:none!important}
+.inked-app #bsky-submit-btn:hover,.inked-app #discord-submit-btn:hover{background:#3ac7c7!important;color:#000000!important}
+.inked-app #platform-grid button{background:transparent!important;color:#DFDEDC!important;border-color:#777774!important}
+.inked-app #platform-grid button:hover{background:#202323!important;border-color:#A6A7A2!important}
+.inked-app #platform-grid button.connected{background:#102323!important;border-color:#347d77!important;color:#74d7c6!important}
+
+/* Provider marks can contain fixed black paths; a light chip preserves each mark. */
+.inked-app .platform-logo,.inked-app .account-avatar{background:#DFDEDC!important;color:#000000!important}
+
+@media(max-width:760px){.inked-app .publishing-key-select-wrap{flex:0 1 auto}}
+
+.inked-app .platform-logo path[fill$="(#ig)"],.inked-app .account-avatar path[fill$="(#ig)"]{fill:#C13584}
+
+/* Page-read consent stays in the dashboard until an explicit fresh popup click. */
+.inked-app .linkedin-review-consent { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 28px; overflow-y: auto; background: #101111; color: #DFDEDC; border: 1px solid #777774; border-radius: 14px; }
+.inked-app .linkedin-review-consent::backdrop { background: #000000b3; }
+.inked-app .linkedin-review-consent h2 { font-size: 24px; margin: 0 0 18px; }
+.inked-app .linkedin-review-consent p { margin: 0 0 18px; overflow-wrap: anywhere; }
+.inked-app .linkedin-review-consent-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.inked-app #linkedin-review-consent-error { color: #f28b96; }

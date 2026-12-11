@@ -1,0 +1,24 @@
+# Copy selfhost.env.example to .env and fill it in, then:
+#   docker compose up -d --build
+#
+# The container runs in production mode and will not start until .env holds
+# the database settings (a Supabase project that you create separately), an
+# HTTPS PUBLIC_BASE_URL and your own OAUTH_STATE_SECRET. See SELF_HOSTING.md.
+# Put a reverse proxy with TLS in front of port 3000.
+
+services:
+  social-fanout:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      API_KEY_STORE_PATH: /app/data/api-keys.json
+    ports:
+      - "3000:3000"
+    volumes:
+      - social-fanout-data:/app/data
+
+volumes:
+  social-fanout-data:

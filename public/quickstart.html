@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quickstart - Social Fanout</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'"
+    />
+    <meta
+      name="description"
+      content="Connect a social account, validate without posting, and publish when ready. Start in the dashboard, then choose a hosted OAuth connector, private GPT Action, local MCP, or REST."
+    />
+    <meta name="robots" content="index,follow,max-snippet:-1" />
+    <link rel="canonical" href="https://socialfanout.com/quickstart" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <meta name="theme-color" content="#f3eee3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta property="og:title" content="Your first Social Fanout post, step by step" />
+    <meta
+      property="og:description"
+      content="A readable guide to dashboard setup, hosted OAuth connectors, private GPT Actions, local MCP, and your first approved publish."
+    />
+    <meta property="og:url" content="https://socialfanout.com/quickstart" />
+    <meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <link rel="stylesheet" href="/trust-pages.css" />
+    <link rel="stylesheet" href="/quickstart.css" />
+
+    <link rel="stylesheet" href="/brand-identity.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/inked-pages.css?v=20261104" />
+  <script src="/consented-ga4.js" defer></script>
+</head>
+  <body class="trust-page quickstart-page inked sf-editorial sf-guide">
+    <a class="quickstart-skip" href="#main">Skip to the setup guide</a>
+    <nav class="editorial-nav" aria-label="Primary navigation"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="nav-links"><a href="/quickstart" aria-current="page">Quickstart</a><a href="/agents">For agents</a><a href="/compare">Compare</a><a href="/changelog">Changelog</a><a href="/login">Sign in</a><a href="/start" class="nav-cta">Start free trial</a></div></nav>
+
+    <main class="trust-main" id="main">
+      <header class="quickstart-header">
+        <p class="trust-eyebrow">Connect once. Publish from your tools.</p>
+        <h1>Your first post, step by step.</h1>
+        <p class="trust-lede">
+          Connect an account, validate a post without sending it, then publish
+          when you are ready. Start in the dashboard to set up your publishing
+          key and connections. Then authorize a
+          <a href="/connectors">hosted OAuth connector</a>, or use the API-key
+          paths for private GPT Actions, local MCP, and REST.
+        </p>
+        <div class="quickstart-actions">
+          <a class="trust-action" href="/start">Start your 7-day trial</a>
+          <a href="/dashboard">Already signed in? Open your dashboard</a>
+        </div>
+        <p class="quickstart-format">
+          Prefer the raw guide? <a href="/docs/quickstart.md">Markdown version</a>
+        </p>
+      </header>
+
+      <nav class="quickstart-jumps" aria-label="Setup guides">
+        <a href="#dashboard"><strong>Dashboard</strong><span>Connect your first account</span></a>
+        <a href="#hosted"><strong>Hosted OAuth</strong><span>Authorize your assistant</span></a>
+        <a href="#chatgpt"><strong>ChatGPT</strong><span>Set up a private GPT Action</span></a>
+        <a href="#claude"><strong>Claude Desktop</strong><span>Install the extension</span></a>
+        <a href="#rest"><strong>REST API</strong><span>Make a no-send request</span></a>
+      </nav>
+
+      <section class="trust-section" id="dashboard" aria-labelledby="dashboard-heading">
+        <p class="trust-eyebrow">Start here</p>
+        <h2 id="dashboard-heading">Start in the dashboard</h2>
+        <div class="trust-callout">
+          Your first key starts a 7-day trial with full access and no card:
+          every available publishing destination, plus comments and messages
+          where they are available (Facebook Pages and Instagram today), up to
+          <strong>300 destination publishes during the trial</strong>. When it ends, posting
+          pauses until you pick <strong>Builder ($5.99/month) or Pro
+          ($7.99/month)</strong>. Your key and connected accounts are kept.
+          Each destination counts when its provider accepts the request.
+          <a href="/faq">See what counts toward your allowance.</a>
+        </div>
+        <ol class="quickstart-steps">
+          <li>
+            <h3>Start your trial and sign in</h3>
+            <p>
+              Choose <a href="/start">Start your 7-day trial</a>. You create your
+              account when you connect your first destination, or
+              <a href="/login">sign in</a> if you already have one. Complete any
+              email verification your sign-in screen requests.
+            </p>
+          </li>
+          <li>
+            <h3>Keep your key and connections together</h3>
+            <p>
+              Open <strong>Publishing setup</strong>. A new account's first
+              key is created and selected automatically. Use
+              <strong>Copy key</strong> to save it in your password manager
+              before choosing <strong>I saved it</strong>; it is shown only
+              until you dismiss or reload. Never paste the key into chat.
+            </p>
+            <p>
+              The <strong>Publishing key</strong> dropdown shows the selected
+              key and its connection count. Each key owns its connections and
+              receipts. You do not need another key to connect another destination.
+            </p>
+          </li>
+          <li>
+            <h3>Connect one destination</h3>
+            <p>
+              Under <strong>Connect destinations for</strong> your selected
+              key, choose an available destination. For OAuth, confirm the
+              selected key in Social Fanout, then complete the provider's login
+              and permission screens. Bluesky uses an App Password; Discord
+              can use a webhook. Check the handle under
+              <strong>Connected accounts for</strong> that same key when you return.
+            </p>
+            <p>
+              For the guided first post, choose Threads, Bluesky, a Facebook
+              Page, X, or Discord. Instagram and other media-specific flows
+              use <strong>Quick publish</strong> instead. See
+              <a href="#provider-notes">destination requirements</a> below.
+            </p>
+          </li>
+          <li>
+            <h3>Validate without posting</h3>
+            <p>
+              In <strong>Publishing → Guided first publish</strong>, choose
+              <strong>Open the private validator</strong>. Select one connected
+              account, write a short link-free post, and choose
+              <strong>Validate privately</strong>.
+            </p>
+            <p>
+              This checks API authentication, routing, and plan access without
+              sending to a social provider or consuming publish quota. It
+              records a dry-run job; it is not proof of provider acceptance or
+              native delivery.
+            </p>
+          </li>
+          <li>
+            <h3>Approve the real post, then inspect it</h3>
+            <p>
+              Review the exact account and text. Only when the account owner
+              approves the real post, choose <strong>Publish to 1 destination</strong>
+              and confirm the public publish. Changing the text or destinations
+              requires validation again.
+            </p>
+            <p>
+              Inspect each result in <strong>Posts</strong>, then open the native
+              post link when available. Check the actual account and content on
+              the destination. A queued, scheduled, or provider-accepted receipt
+              is not verified native delivery.
+            </p>
+          </li>
+        </ol>
+        <div class="trust-callout warning">
+          <strong>Never retry successful targets.</strong> If a result is unclear,
+          check Posts and the destination before retrying. A second request
+          could otherwise create a duplicate post.
+        </div>
+      </section>
+
+      <section class="trust-section" id="hosted" aria-labelledby="hosted-heading">
+        <p class="trust-eyebrow">Per-user OAuth</p>
+        <h2 id="hosted-heading">Use the hosted OAuth connector</h2>
+        <p>
+          After dashboard setup, add <code>https://socialfanout.com/mcp</code>
+          as a custom connector in a compatible MCP client and sign in to
+          Social Fanout. Select one active key you own and approve the named
+          OAuth client. The client is limited to that key's connected accounts
+          and plan. It does not receive your API key or social-platform credentials.
+        </p>
+        <p>
+          Follow the <a href="/connectors">hosted connector guide</a> for the
+          exact dry run, confirmation token, and approval steps before publishing.
+          Review or revoke access in <strong>Dashboard → Authorized assistants</strong>.
+        </p>
+        <p>
+          OpenAI and Anthropic control their directories; listing availability
+          remains subject to their review.
+        </p>
+      </section>
+
+      <section class="trust-section" id="chatgpt" aria-labelledby="chatgpt-heading">
+        <p class="trust-eyebrow">Your content, inside ChatGPT</p>
+        <h2 id="chatgpt-heading">Publish from ChatGPT</h2>
+        <p>
+          This section covers the legacy/private
+          <strong>custom GPT with Actions</strong> path, not an ordinary
+          ChatGPT chat. Actions must be available in your account and
+          workspace. For the per-user OAuth MCP path intended for the shared
+          ChatGPT/Codex directory, see the
+          <a href="/connectors">hosted connector guide</a>; directory
+          availability remains subject to OpenAI review.
+        </p>
+        <ol class="quickstart-steps">
+          <li>
+            <h3>Create a private GPT</h3>
+            <p>
+              Open the GPT editor, create or edit a GPT, and open
+              <strong>Configure</strong>. Paste the
+              <a href="/downloads/socialfanout-chatgpt-instructions.txt" download>secret-free GPT instructions</a>
+              into its <strong>Instructions</strong> field.
+            </p>
+          </li>
+          <li>
+            <h3>Import the Action and set its key</h3>
+            <p>
+              Under <strong>Actions → Create new action → Import from URL</strong>,
+              import this <a href="/downloads/socialfanout-chatgpt-action.openapi.json">Action schema</a>:
+            </p>
+            <pre class="quickstart-code" tabindex="0" aria-label="Action schema URL"><code>https://socialfanout.com/downloads/socialfanout-chatgpt-action.openapi.json</code></pre>
+            <p>
+              Set <strong>Authentication → API Key → Bearer</strong>. Enter the
+              saved key from Publishing setup in that authentication field,
+              never in Instructions or chat. Keep this GPT private; anyone
+              allowed to use it can act through that key.
+            </p>
+          </li>
+          <li>
+            <h3>Check the account, then validate</h3>
+            <p>
+              In the Action editor, test
+              <code>listSocialFanoutPublishingConnections</code>. Confirm the
+              returned handle is the account connected to your selected key.
+              An empty list means you should check the key and connection in
+              Publishing setup.
+            </p>
+            <p>In the GPT preview, try:</p>
+            <blockquote class="quickstart-prompt">
+              List my connected publishing accounts. Help me validate a short
+              post to one account. Do not publish it.
+            </blockquote>
+            <p>
+              The GPT should show the account and call
+              <code>publishWithSocialFanout</code> with <code>dryRun: true</code>.
+              Inspect the result. Only then approve the exact final content,
+              destination accounts, and timing for a live request with
+              <code>dryRun: false</code>. Verify its receipt and native post as
+              described above.
+            </p>
+          </li>
+        </ol>
+        <div class="trust-callout warning">
+          <strong>This key is not per-user OAuth.</strong> Keep the GPT private
+          or restricted to authorized publishers. Rotate or revoke an exposed
+          key in Social Fanout. Switching the dashboard's selected key does not
+          change the key configured in your GPT.
+        </div>
+        <p>
+          OpenAI controls Action availability and workspace restrictions.
+          <a href="https://developers.openai.com/api/docs/actions/getting-started">Official GPT Actions setup guide</a>.
+        </p>
+      </section>
+
+      <section class="trust-section" id="claude" aria-labelledby="claude-heading">
+        <p class="trust-eyebrow">Local MCP, hosted publishing</p>
+        <h2 id="claude-heading">Publish from Claude Desktop</h2>
+        <p>
+          Install Social Fanout as a Claude Desktop extension. It runs on your
+          computer and publishes through the accounts connected to your key.
+          There is no configuration file to edit and no separate Node.js
+          install.
+        </p>
+        <div class="quickstart-actions">
+          <a class="trust-action" href="/downloads/socialfanout.mcpb?v=relay-20261102" download>Install in Claude Desktop</a>
+          <a href="#claude-manual">Prefer to edit the configuration yourself?</a>
+        </div>
+        <p class="quickstart-format">
+          Social Fanout extension 0.1.7 for Claude Desktop on macOS and Windows.
+          SHA-256 <code>5f07a0a6d31c6ab458808d5481686e4e866e95a62f8d6a42541c6b19d3d1ce94</code>
+        </p>
+        <ol class="quickstart-steps">
+          <li>
+            <h3>Open the downloaded file</h3>
+            <p>
+              Open <code>socialfanout.mcpb</code>. Claude Desktop shows an
+              install screen for Social Fanout and runs the extension with the
+              Node.js it ships with.
+            </p>
+          </li>
+          <li>
+            <h3>Paste your key into the masked field</h3>
+            <p>
+              Claude Desktop asks for your Social Fanout API key in a field
+              marked sensitive, so the key never goes into chat or a file you
+              edit. Use the key your accounts are connected to. The extension
+              only connects to <code>https://socialfanout.com</code>, so there
+              is no address to set. No key yet?
+              <a href="/start">Start your 7-day trial</a> and connect an
+              account in the dashboard first.
+            </p>
+          </li>
+          <li>
+            <h3>List, dry-run, then approve</h3>
+            <p>
+              Ask Claude to list your connections, then dry-run the post with
+              <code>dryRun: true</code>. Approve the exact text, account and
+              time before any live publish. A dry-run receipt is not proof of
+              native publication.
+            </p>
+          </li>
+        </ol>
+        <p>
+          To check the download before you open it, compare its SHA-256 with
+          the one above: run <code>shasum -a 256 socialfanout.mcpb</code> on
+          macOS or <code>Get-FileHash socialfanout.mcpb</code> in Windows
+          PowerShell. If you added Social Fanout to
+          <code>claude_desktop_config.json</code> by hand earlier, remove that
+          entry after installing so the tools do not appear twice. The
+          extension works in Claude Desktop only. It does not add a connector
+          to claude.ai on the web or on mobile.
+        </p>
+        <h3 id="claude-manual">Manual setup for Claude Desktop</h3>
+        <p>
+          This is a local <code>mcpServers</code> configuration, not a remote
+          connector URL for claude.ai or ChatGPT. With Node.js 18 or newer and
+          npm installed on your computer,
+          add this entry to Claude Desktop's local MCP configuration:
+        </p>
+        <pre class="quickstart-code" tabindex="0" aria-label="Claude Desktop MCP configuration"><code>{
+  "mcpServers": {
+    "socialfanout": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://socialfanout.com/downloads/socialfanout-mcp-0.1.7.tgz",
+        "socialfanout-mcp"
+      ],
+      "env": {
+        "FANOUT_API_KEY": "your-fanout-api-key"
+      }
+    }
+  }
+}</code></pre>
+        <ol class="quickstart-steps">
+          <li>
+            <h3>Add your key; preserve your other tools</h3>
+            <p>
+              Replace <code>your-fanout-api-key</code> with your saved key. Merge only
+              the <code>socialfanout</code> entry into your existing
+              <code>mcpServers</code>; do not overwrite other servers. Keep the
+              key in private configuration, never in chat or source control.
+            </p>
+          </li>
+          <li>
+            <h3>Restart Claude Desktop and list your connections</h3>
+            <p>
+              Save the configuration and restart Claude Desktop. Ask it to use
+              <code>fanout_list_connections</code> and show your connected
+              accounts. This package connects to <code>https://socialfanout.com</code>
+              by default; no local API server or source checkout is needed.
+            </p>
+          </li>
+          <li>
+            <h3>Validate before approving a publish</h3>
+            <p>
+              Check that the installed <code>fanout_publish_post</code> tool
+              schema includes a boolean <code>dryRun</code>. Use
+              <code>dryRun: true</code> for a no-send preflight. Omitted or
+              <code>false</code> keeps live-publish behavior, so first obtain
+              explicit approval of the exact content, account, and schedule.
+              A dry-run receipt is not proof of native publication.
+            </p>
+          </li>
+        </ol>
+        <div class="trust-callout warning">
+          <strong>Do not use the older npm release (<code>socialfanout-mcp</code>
+          version 0.1.1) for a no-send test:</strong>
+          it does not support <code>dryRun</code>. The versioned 0.1.7 download
+          above includes the fix and is also available on npm as
+          <code>socialfanout-mcp@0.1.7</code>.
+          If the field is absent, use only read tools or the REST/GPT Action
+          dry-run flow, not the MCP publish tool.
+        </div>
+        <p>
+          <a href="/downloads/socialfanout-mcp-0.1.7.tgz" download>Download the same MCP 0.1.7 package</a>.
+          Use the <code>--package</code> command on this page, or install the
+          pinned npm version with <code>npx -y socialfanout-mcp@0.1.7</code>.
+          Call <code>fanout_publishing_capabilities</code> before composing to read
+          implemented formats, media limits, selectors and receipt behavior for
+          your owned connections. It makes no provider requests; configuration
+          readiness and stored health do not prove live account permission.
+          Other local MCP clients can use the same command, arguments, and
+          environment settings. A dashboard key switch does not update their
+          configured key.
+        </p>
+        <h3 id="claude-code-cursor">Claude Code and Cursor</h3>
+        <p>
+          Claude Code adds the same local server with one command. Replace
+          <code>your-fanout-api-key</code> with your saved key before you run it:
+        </p>
+        <pre class="quickstart-code" tabindex="0" aria-label="Claude Code MCP command"><code>claude mcp add --env FANOUT_API_KEY=your-fanout-api-key --transport stdio socialfanout \
+  -- npx -y --package=https://socialfanout.com/downloads/socialfanout-mcp-0.1.7.tgz socialfanout-mcp</code></pre>
+        <p>
+          In Cursor,
+          <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=socialfanout&amp;config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIi0tcGFja2FnZT1odHRwczovL3NvY2lhbGZhbm91dC5jb20vZG93bmxvYWRzL3NvY2lhbGZhbm91dC1tY3AtMC4xLjcudGd6Iiwic29jaWFsZmFub3V0LW1jcCJdLCJlbnYiOnsiRkFOT1VUX0FQSV9LRVkiOiJ5b3VyLWZhbm91dC1hcGkta2V5In19">add Social Fanout to Cursor</a>,
+          then open Cursor's MCP settings and replace
+          <code>your-fanout-api-key</code> with your saved key. The link carries
+          only that placeholder, never a real key.
+        </p>
+        <h3 id="upgrade-older-version">Already installed an older version?</h3>
+        <p>
+          Your MCP client keeps running the package version it was first set
+          up with, so an earlier setup (0.1.4, for example) stays on that
+          version until you replace it. To move to 0.1.7:
+        </p>
+        <ul class="trust-list">
+          <li>
+            <strong>Claude Code:</strong> run
+            <code>claude mcp remove socialfanout</code>, then run the
+            <code>claude mcp add</code> command above again. Run both in the
+            project folder where you first added Social Fanout: Claude Code
+            saves servers per project by default. If remove says there is no
+            server named socialfanout, switch to that folder first. If you
+            added it with <code>--scope user</code>, run
+            <code>claude mcp remove socialfanout -s user</code> instead.
+            <code>claude mcp list</code> shows the package URL each server
+            runs; it should end in <code>socialfanout-mcp-0.1.7.tgz</code>.
+          </li>
+          <li>
+            <strong>Claude Desktop:</strong> install the extension above, then
+            delete the old <code>socialfanout</code> entry from
+            <code>claude_desktop_config.json</code>, or replace that entry
+            with the 0.1.7 configuration above. Restart Claude Desktop either
+            way.
+          </li>
+          <li>
+            <strong>Cursor:</strong> remove the <code>socialfanout</code>
+            server in Cursor's MCP settings, then use the add link above.
+          </li>
+        </ul>
+      </section>
+
+      <section class="trust-section" id="rest" aria-labelledby="rest-heading">
+        <p class="trust-eyebrow">A direct API request</p>
+        <h2 id="rest-heading">Use the REST API</h2>
+        <p>
+          Send your API key as <code>x-api-key</code> or
+          <code>Authorization: Bearer</code>. Replace the placeholders below
+          with your private key and the exact connected account's ID. This
+          example validates without posting:
+        </p>
+        <pre class="quickstart-code" tabindex="0" aria-label="REST private validation request"><code>curl https://socialfanout.com/v1/publish \
+  -H "content-type: application/json" \
+  -H "x-api-key: spk_..." \
+  -d '{
+    "accountId": "conn_...",
+    "platform": "bluesky",
+    "connectionId": "conn_...",
+    "text": "Hello from Social Fanout",
+    "mediaUrls": [],
+    "dryRun": true
+  }'</code></pre>
+        <p>
+          To fan out, use a <code>targets</code> array with up to 20 destinations.
+          Pin each exact account with an object such as
+          <code>{"platform":"bluesky","accountId":"conn_..."}</code>.
+          Inspect each target's <code>results</code> entry and the
+          <code>summary</code>; top-level <code>ok</code> is true only when every
+          target succeeds.
+        </p>
+        <p>
+          Private validation records a job without calling a provider or
+          consuming publish quota. Set <code>dryRun</code> to <code>false</code>
+          only after the owner approves the exact content, accounts, and
+          schedule. Never retry successful targets or treat a dry run as native proof.
+          If you send an <code>Idempotency-Key</code>, use a separate key for
+          validation and the approved live attempt. A cached key cannot switch
+          between validation and live mode; the API rejects that conflict. Keep the live key and body
+          unchanged while checking an unclear outcome; do not create a new attempt.
+        </p>
+        <div class="quickstart-resources">
+          <a href="/downloads/SocialFanout.postman_collection.json" download>Download the secret-free Postman starter</a>
+          <a href="/docs/api.md">API reference (Markdown)</a>
+        </div>
+      </section>
+
+      <section class="trust-section" id="provider-notes" aria-labelledby="provider-heading">
+        <h2 id="provider-heading">Destination availability</h2>
+        <p>
+          Connect only accounts you own or are authorized to use. Availability
+          depends on provider approval, OAuth scopes, and account permissions.
+          Check the <a href="/#open">live capability matrix</a> before choosing a destination.
+        </p>
+        <ul class="trust-list">
+          <li>
+            <strong>Publishing and engagement are separate.</strong> TikTok,
+            Facebook Page, standalone Instagram, and Threads publishing are
+            approved and live for eligible accounts. Facebook Page Comments
+            and Messenger are independently approved, Published, and available
+            to eligible Page admins after separate per-Page authorization.
+            Comments replies are sent only on an explicit request, and the
+            dashboard requires a human click. Messenger remains
+            customer-initiated, text-only, and inside 24 hours. Instagram Comments and Messages are available for eligible
+            Professional accounts after separate authorization for each.
+            Comments supports explicit replies, hide/unhide, and deletion of
+            app-created replies. Messages supports customer-initiated, text-only
+            replies inside 24 hours; automatic replies and media replies are not offered.
+          </li>
+          <li>
+            <strong>LinkedIn accounts.</strong> LinkedIn member
+            publishing is available for eligible connected profiles, with periodic
+            reconnect when LinkedIn does not issue refresh access. LinkedIn Page
+            publishing works for Pages administered by the connected member under
+            Development Tier, and refreshable Page connections renew on publish;
+            Standard Tier review is pending for unrestricted customer Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it.
+          </li>
+          <li>
+            <strong>Pinterest publishing is available.</strong> Each Pin needs
+            one image URL and a public Board you choose; it can also carry a
+            title and a destination link. Pins publish immediately; scheduling
+            is not available.
+          </li>
+          <li>
+            <strong>YouTube is limited.</strong> YouTube remains Limited pending required Google/YouTube reviews and live upload verification.
+          </li>
+          <li>
+            <strong>Comments and replies on TikTok are unavailable for production use.</strong>
+            That feature needs its own TikTok app, which requires provider
+            approval, an eligible account grant, and native comment/reply
+            verification before activation.
+          </li>
+        </ul>
+        <p>
+          Limits are scoped to API keys. Comments, replies, and messages are
+          included in Pro and in the 7-day trial. Paid checkout upgrades the
+          exact customer-owned key selected before payment; the signed Stripe
+          webhook completes the upgrade even if the browser never returns.
+        </p>
+      </section>
+    </main>
+
+    <footer class="editorial-footer"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="editorial-footer-links"><a href="/docs/quickstart.md">Markdown guide</a><a href="/quickstart">Docs</a><a href="/compare">Comparisons</a><a href="/status">Status</a><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@socialfanout.com">Contact</a></div><p>© 2026 Muse Nexus · Made in Hawai‘i.</p></footer>
+    <script src="/attribution.js?v=20260908" defer></script>
+    <script src="/lander-telemetry.js" data-variant="quickstart-v1" defer></script>
+  </body>
+</html>

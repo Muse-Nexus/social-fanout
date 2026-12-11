@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Posting for Claude &amp; AI Agents via MCP | Social Fanout</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://us.i.posthog.com https://eu.i.posthog.com; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'"
+    />
+    <meta
+      name="description"
+      content="Post once from Claude, ChatGPT Actions, OpenClaw, Hermes, or your own agent. Publish to connected social accounts and inspect each destination’s result."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://socialfanout.com/agents" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta
+      property="og:title"
+      content="Social Posting for Claude &amp; AI Agents via MCP | Social Fanout"
+    />
+    <meta
+      property="og:description"
+      content="Turn the AI or agent you already use into a social publishing house. Every connected destination returns its own result."
+    />
+    <meta property="og:url" content="https://socialfanout.com/agents" />
+    <meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="One Social Fanout API request returns a result for each eligible connected destination." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Social Posting for Claude &amp; AI Agents via MCP | Social Fanout"
+    />
+    <meta
+      name="twitter:description"
+      content="Turn the AI or agent you already use into a social publishing house. Every connected destination returns its own result."
+    />
+    <meta name="twitter:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <meta name="twitter:image:alt" content="One Social Fanout API request returns a result for each eligible connected destination." />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --cream: #18201f;
+        --cream-light: #202827;
+        --cream-lift: #273331;
+        --espresso: #f7f2ec;
+        --terracotta: #ff6f61;
+        --accent-bright: #ff9188;
+        --terracotta-2: #ff9188;
+        --warm-brown: #d8d2ca;
+        --tan: #9aa5a2;
+        --success: #2fb7a8;
+        --border: rgba(245, 243, 238, 0.1);
+        --border-bright: rgba(255, 111, 97, 0.42);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--cream);
+        color: var(--espresso);
+        font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+      ::selection {
+        background: rgba(255, 111, 97, 0.32);
+        color: #fff;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .reveal[data-delay="1"] {
+        transition-delay: 0.08s;
+      }
+      .reveal[data-delay="2"] {
+        transition-delay: 0.16s;
+      }
+      .reveal[data-delay="3"] {
+        transition-delay: 0.24s;
+      }
+
+      nav {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 48px;
+        background: rgba(24, 32, 31, 0.72);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.3s, background 0.3s;
+      }
+      nav.scrolled {
+        border-bottom-color: var(--border);
+        background: rgba(24, 32, 31, 0.9);
+      }
+      .logo {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--espresso);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .logo-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #18201f;
+        display: grid;
+        place-items: center;
+        font-size: 0.82rem;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+      }
+      .logo-mark img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .logo-mark b {
+        color: #f4f2ec;
+      }
+      .logo-mark i {
+        color: var(--terracotta);
+        font-style: normal;
+      }
+      .logo span {
+        color: var(--terracotta);
+      }
+      .nav-links a {
+        color: var(--warm-brown);
+        text-decoration: none;
+        font-size: 0.9rem;
+        margin-left: 28px;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--espresso);
+      }
+      .nav-cta {
+        background: var(--terracotta) !important;
+        color: var(--ink);
+        font-weight: 700;
+        padding: 9px 20px;
+        border-radius: 7px;
+        box-shadow: 0 6px 18px rgba(255, 111, 97, 0.3);
+      }
+
+      .hero-bg {
+        position: relative;
+        background:
+          radial-gradient(
+            ellipse 70% 55% at 72% 16%,
+            rgba(255, 111, 97, 0.15),
+            transparent 60%
+          ),
+          var(--cream);
+        overflow: hidden;
+      }
+      .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(
+          ellipse 70% 60% at 50% 28%,
+          #000,
+          transparent 75%
+        );
+        opacity: 0.4;
+        pointer-events: none;
+      }
+      .hero {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+        padding: 120px 64px 72px;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 48px;
+      }
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--espresso);
+        background: rgba(255, 111, 97, 0.1);
+        border: 1px solid rgba(255, 111, 97, 0.3);
+        padding: 7px 14px 7px 11px;
+        border-radius: 100px;
+        margin-bottom: 22px;
+      }
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+      }
+      h1 {
+        font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+        font-weight: 900;
+        line-height: 1.03;
+        letter-spacing: -1.6px;
+        margin-bottom: 18px;
+      }
+      .grad {
+        background: linear-gradient(
+          100deg,
+          var(--terracotta) 10%,
+          var(--terracotta-2) 55%,
+          var(--terracotta) 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+      .sub {
+        font-size: 1.05rem;
+        color: var(--warm-brown);
+        max-width: 480px;
+        line-height: 1.62;
+        margin-bottom: 28px;
+      }
+      .sub b {
+        color: var(--espresso);
+        font-weight: 700;
+      }
+      .cta-group {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .btn-primary {
+        background: var(--terracotta);
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.02rem;
+        padding: 14px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        box-shadow: 0 12px 30px rgba(255, 111, 97, 0.36);
+        transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      }
+      .btn-primary:hover {
+        background: var(--accent-bright);
+        transform: translateY(-2px);
+        box-shadow: 0 18px 42px rgba(255, 111, 97, 0.5);
+      }
+      .btn-ghost {
+        color: var(--warm-brown);
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 14px 6px;
+        transition: color 0.2s, gap 0.2s;
+      }
+      .btn-ghost::after {
+        content: "→";
+      }
+      .btn-ghost:hover {
+        color: var(--espresso);
+        gap: 10px;
+      }
+      .trust-row {
+        display: flex;
+        gap: 8px 20px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+        font-size: 0.85rem;
+        color: var(--warm-brown);
+      }
+      .trust-row span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .trust-row span::before {
+        content: "✓";
+        color: var(--terracotta);
+        font-weight: 800;
+      }
+
+      /* terminal */
+      .hero-right {
+        display: flex;
+        justify-content: center;
+      }
+      .term {
+        width: 100%;
+        max-width: 520px;
+        background: #07080b;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6),
+          0 0 60px rgba(255, 111, 97, 0.06);
+      }
+      .term-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+      }
+      .dot.r {
+        background: #ff5f57;
+      }
+      .dot.y {
+        background: #febc2e;
+      }
+      .dot.g {
+        background: #28c840;
+      }
+      .term-title {
+        margin-left: 8px;
+        font-size: 0.74rem;
+        color: rgba(255, 255, 255, 0.34);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+      }
+      .term-body {
+        padding: 22px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.83rem;
+        line-height: 1.9;
+        min-height: 290px;
+      }
+      .term-body .pr {
+        color: var(--terracotta-2);
+      }
+      .term-body .dim {
+        color: rgba(255, 255, 255, 0.42);
+      }
+      .term-body .txt {
+        color: rgba(255, 255, 255, 0.84);
+      }
+      .res {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        opacity: 0;
+        transform: translateX(-6px);
+        transition: opacity 0.3s, transform 0.3s;
+      }
+      .res.show {
+        opacity: 1;
+        transform: none;
+      }
+      .res .ok {
+        color: var(--success);
+        font-weight: 800;
+      }
+      .res .net {
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .term-sum {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        color: rgba(255, 255, 255, 0.55);
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .term-sum.show {
+        opacity: 1;
+      }
+      .term-sum b {
+        color: var(--success);
+      }
+
+      /* works-with strip */
+      .worksbar {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: var(--cream-light);
+        padding: 30px 24px;
+      }
+      .worksbar .lbl {
+        text-align: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--tan);
+        margin-bottom: 18px;
+      }
+      .works {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .work-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 18px;
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        background: var(--cream);
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--espresso);
+      }
+      .work-pill .ic {
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+      }
+      .work-pill .cad {
+        font-size: 1.15rem;
+        line-height: 1;
+        color: var(--terracotta-2);
+      }
+      .works-note {
+        text-align: center;
+        color: var(--tan);
+        font-size: 0.85rem;
+        margin-top: 16px;
+      }
+      .works-note code {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        color: var(--terracotta-2);
+      }
+      .works-note .sha {
+        overflow-wrap: anywhere;
+      }
+      .works-note a {
+        color: var(--terracotta-2);
+        text-decoration: none;
+        border-bottom: 1px solid var(--border-bright);
+      }
+      .works-note a:hover {
+        color: var(--accent-bright);
+      }
+
+      /* destinations band */
+      .destbar {
+        border-bottom: 1px solid var(--border);
+        background: var(--cream);
+        padding: 34px 24px 38px;
+      }
+      .destbar .lbl {
+        text-align: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--tan);
+        margin-bottom: 20px;
+      }
+      .destbar .lbl b {
+        color: var(--terracotta-2);
+        font-weight: 700;
+      }
+      .dests {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        max-width: 880px;
+        margin: 0 auto;
+      }
+      .net-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--warm-brown);
+        white-space: nowrap;
+        background: var(--cream-light);
+      }
+      .net-pill .ic {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        display: inline-block;
+      }
+      .net-pill.muted {
+        opacity: 0.62;
+        font-weight: 500;
+      }
+
+      /* connect demos */
+      .demos {
+        max-width: 980px;
+        margin: 40px auto 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      .demo {
+        background: #07080b;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+      }
+      .demo video {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: #07080b;
+        border-bottom: 1px solid var(--border);
+      }
+      .demo figcaption {
+        padding: 15px 18px;
+        font-size: 0.9rem;
+        color: var(--warm-brown);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .demo figcaption .ic {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+      .demo figcaption b {
+        color: var(--espresso);
+        font-weight: 700;
+      }
+      @media (max-width: 768px) {
+        .demos {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .section {
+        padding: 92px 64px;
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+      .center {
+        text-align: center;
+      }
+      .section-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--terracotta);
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-size: clamp(1.9rem, 4vw, 2.7rem);
+        font-weight: 800;
+        letter-spacing: -0.9px;
+        line-height: 1.1;
+        margin: 0 auto 16px;
+        max-width: 640px;
+      }
+      .section-intro {
+        color: var(--warm-brown);
+        font-size: 1.04rem;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto 48px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: var(--cream-light);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 30px;
+        transition: transform 0.25s, border-color 0.25s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: var(--border-bright);
+      }
+      .card-icon {
+        font-size: 1.7rem;
+        margin-bottom: 14px;
+      }
+      .card h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .card p {
+        font-size: 0.9rem;
+        color: var(--warm-brown);
+        line-height: 1.6;
+      }
+      .card code {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.82em;
+        color: var(--terracotta-2);
+        background: rgba(255, 111, 97, 0.08);
+        padding: 1px 6px;
+        border-radius: 4px;
+      }
+
+      .codebox {
+        max-width: 680px;
+        margin: 36px auto 0;
+        background: #07080b;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .codebox pre {
+        padding: 22px 24px;
+        font-size: 0.82rem;
+        line-height: 1.85;
+        color: rgba(255, 255, 255, 0.74);
+        overflow-x: auto;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+      }
+      .codebox .cm {
+        color: #5a606b;
+      }
+      .codebox .kw {
+        color: #ff9188;
+      }
+      .codebox .str {
+        color: #ffd9a8;
+      }
+
+      .final-cta {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 68px 48px;
+        text-align: center;
+        border-radius: 24px;
+        background:
+          radial-gradient(
+            ellipse 60% 100% at 50% 0%,
+            rgba(255, 111, 97, 0.2),
+            transparent 70%
+          ),
+          var(--cream-light);
+        border: 1px solid var(--border-bright);
+      }
+      .final-cta h2 {
+        font-size: clamp(2rem, 4.5vw, 3.1rem);
+        font-weight: 900;
+        letter-spacing: -1.3px;
+        line-height: 1.05;
+        margin-bottom: 16px;
+      }
+      .final-cta p {
+        color: var(--warm-brown);
+        max-width: 540px;
+        margin: 0 auto 30px;
+        line-height: 1.6;
+        font-size: 1.05rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 36px 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        color: var(--tan);
+        font-size: 0.83rem;
+      }
+      footer a {
+        color: var(--tan);
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: var(--espresso);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          transition-duration: 0.001ms !important;
+          scroll-behavior: auto !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+      @media (max-width: 768px) {
+        nav {
+          padding: 12px 18px;
+        }
+        .logo {
+          font-size: 1.15rem;
+          gap: 8px;
+        }
+        .logo-mark {
+          width: 26px;
+          height: 26px;
+        }
+        .nav-links a:not(.nav-cta) {
+          display: none;
+        }
+        .nav-cta {
+          margin-left: 0;
+          padding: 8px 14px;
+          font-size: 0.82rem;
+          white-space: nowrap;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 104px 24px 56px;
+          gap: 40px;
+          min-height: auto;
+        }
+        .section {
+          padding: 60px 24px;
+        }
+        .final-cta {
+          padding: 48px 26px;
+          border-radius: 18px;
+        }
+        footer {
+          padding: 28px 24px;
+        }
+      }
+    </style>
+
+
+    <link rel="stylesheet" href="/brand-identity.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/inked-pages.css?v=20261104" />
+  </head>
+  <body class="inked sf-editorial sf-agents">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="ic-claude" viewBox="0 0 24 24"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
+      <symbol id="ic-cursor" viewBox="0 0 24 24"><path fill="currentColor" d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></symbol>
+      <symbol id="ic-mcp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v6m0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 6v6M6 7l-2 2 2 2M18 7l2 2-2 2"/></symbol>
+      <symbol id="ic-openai" viewBox="0 0 24 24"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5965 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
+      <symbol id="ic-vscode" viewBox="0 0 24 24"><path fill="currentColor" d="M23.15 2.587 18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448z"/></symbol>
+      <symbol id="sf-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+      <symbol id="sf-x" viewBox="0 0 24 24"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+      <symbol id="sf-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+      <symbol id="sf-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+      <symbol id="sf-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+      <symbol id="sf-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+      <symbol id="sf-pinterest" viewBox="0 0 24 24"><path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></symbol>
+      <symbol id="sf-bluesky" viewBox="0 0 24 24"><path fill="currentColor" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></symbol>
+      <symbol id="sf-threads" viewBox="0 0 24 24"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></symbol>
+      <symbol id="sf-reddit" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></symbol>
+      <symbol id="sf-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 6 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+      <symbol id="sf-email" viewBox="0 0 24 24"><path fill="currentColor" d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></symbol>
+    </svg>
+
+    <a class="editorial-skip" href="#editorial-main">Skip to content</a>
+    <nav id="nav" class="editorial-nav" aria-label="Primary navigation"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="nav-links"><a href="/quickstart">Quickstart</a><a href="/agents" aria-current="page">For agents</a><a href="/compare">Compare</a><a href="/changelog">Changelog</a><a href="/login">Sign in</a><a href="/start" class="nav-cta">Start free trial</a></div></nav>
+    <main id="editorial-main">
+
+    <section class="hero-bg">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">
+            <span class="live-dot"></span> For AI agents &amp; developers
+          </div>
+          <h1>
+            Social media publishing<br /><span class="grad"
+              >automation for AI agents.</span
+            >
+          </h1>
+          <p class="sub">
+            Turn Claude, ChatGPT, OpenClaw, Hermes, or your own agent into a
+            social publishing house. Compatible clients can use the hosted
+            OAuth MCP connector; local MCP, the private GPT Action, and REST
+            remain available alternatives. <b>Inspect each destination’s result.</b> If
+            an outcome is unclear, check the receipt and destination before retrying.
+          </p>
+          <div class="cta-group">
+            <a href="/start" class="btn-primary"
+              >Start your 7-day trial</a
+            >
+            <a href="/quickstart" class="btn-ghost">Choose your setup</a>
+          </div>
+          <div class="trust-row">
+            <span>7-day trial · no card</span>
+            <span>MCP + REST + GPT Action</span>
+            <span>No raw tokens</span>
+            <span>Per-target results</span>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="term" id="term">
+            <div class="term-bar">
+              <div class="dot r"></div>
+              <div class="dot y"></div>
+              <div class="dot g"></div>
+              <span class="term-title">your-agent · social-fanout (mcp)</span>
+            </div>
+            <div class="term-body">
+              <div class="txt">
+                <span class="pr">agent&gt;</span> publish "shipped v2 🚀" to x,
+                bluesky, discord
+              </div>
+              <div class="dim" id="fan" style="opacity: 0; margin-top: 8px">
+                → social-fanout · fanning out…
+              </div>
+              <div id="results" style="margin-top: 6px"></div>
+              <div class="term-sum" id="sum">
+                <b>3 published</b> · 0 raw tokens touched · logged
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKS WITH -->
+    <div class="worksbar">
+      <div class="lbl">Plugs into the agent you already run</div>
+      <div class="works">
+        <span class="work-pill"
+          ><svg class="ic" aria-hidden="true" style="color: #d97757">
+            <use href="#ic-claude" /></svg
+          >Claude</span
+        >
+        <span class="work-pill"
+          ><svg class="ic" aria-hidden="true" style="color: #f7f2ec">
+            <use href="#ic-openai" /></svg
+          >ChatGPT Actions</span
+        >
+        <span class="work-pill"
+          ><svg class="ic" aria-hidden="true" style="color: #f7f2ec">
+            <use href="#ic-cursor" /></svg
+          >Cursor</span
+        >
+        <span class="work-pill"
+          ><svg class="ic" aria-hidden="true" style="color: #3aa0ff">
+            <use href="#ic-vscode" /></svg
+          >VS Code</span
+        >
+        <span class="work-pill"
+          ><img class="ic" src="/openclaw-logo.svg" alt="" />OpenClaw</span
+        >
+        <span class="work-pill"><span class="cad">☤</span>Hermes</span>
+        <span class="work-pill"
+          ><svg class="ic" aria-hidden="true" style="color: #8fb6ff">
+            <use href="#ic-mcp" /></svg
+          >Any MCP client</span
+        >
+      </div>
+      <div class="works-note">
+        Claude, ChatGPT, Codex, and compatible clients through hosted OAuth MCP
+        after the relevant directory or custom-connector setup · local MCP,
+        the imported GPT Action, and REST remain available alternatives.
+      </div>
+    </div>
+
+    <!-- DESTINATIONS — exposed types with explicit live-status boundaries -->
+    <div class="destbar">
+      <div class="lbl">
+        One call out → <b>12 types exposed · live status varies</b>
+      </div>
+      <div class="dests">
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #e1306c"><use href="#sf-instagram" /></svg>Instagram</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #f7f2ec"><use href="#sf-x" /></svg>X / Twitter</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #0a66c2"><use href="#sf-linkedin" /></svg>LinkedIn members</span>
+        <span class="net-pill muted"><svg class="ic" aria-hidden="true" style="color: #ff0000"><use href="#sf-youtube" /></svg>YouTube · limited</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #0866ff"><use href="#sf-facebook" /></svg>Facebook</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #1185fe"><use href="#sf-bluesky" /></svg>Bluesky</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #f7f2ec"><use href="#sf-threads" /></svg>Threads</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #ff4500"><use href="#sf-reddit" /></svg>Reddit</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #5865f2"><use href="#sf-discord" /></svg>Discord</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #ff6f61"><use href="#sf-email" /></svg>Email</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #f7f2ec"><use href="#sf-tiktok" /></svg>TikTok</span>
+        <span class="net-pill"><svg class="ic" aria-hidden="true" style="color: #e60023"><use href="#sf-pinterest" /></svg>Pinterest</span>
+      </div>
+      <div class="works-note">
+        Pass a <code>targets</code> array — up to 20 in one call — and get a
+        per-target result back.
+        <a href="/#faq">here's what's live today</a>.
+        LinkedIn member publishing is available for eligible connected profiles, with
+        periodic reconnect when LinkedIn does not issue refresh access. LinkedIn
+        Page publishing works for Pages administered by the connected member
+        under Development Tier, and refreshable Page connections renew on publish;
+        Standard Tier review is pending for unrestricted customer Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it.
+        Pinterest publishing is available for image Pins to a public Board you
+        choose; Pins publish immediately and scheduling is not available.
+      </div>
+    </div>
+
+    <!-- WHY A GATEWAY (safety) -->
+    <section class="section">
+      <div class="center">
+        <div class="section-label reveal">The agent problem</div>
+        <div class="section-title reveal" role="heading" aria-level="2" data-delay="1">
+          Your agent shouldn't be holding your X password.
+        </div>
+        <p class="section-intro reveal" data-delay="1">
+          Autonomous agents act on their own. Handing one raw platform tokens
+          lets a bad instruction expose those credentials. Social Fanout keeps
+          platform credentials server-side and gives agents a separate,
+          authenticated publishing surface.
+        </p>
+      </div>
+      <div class="cards">
+        <div class="card reveal" data-delay="1">
+          <div class="card-icon">🔑</div>
+          <h3>No raw credentials</h3>
+          <p>
+            Platform tokens stay server-side and refresh only where the
+            provider supports it. Hosted connector clients use per-user OAuth
+            without receiving your Social Fanout API key. REST, local MCP,
+            and private GPT Actions use an API key that must stay private
+            because it authorizes publishing.
+          </p>
+        </div>
+        <div class="card reveal" data-delay="2">
+          <div class="card-icon">🧾</div>
+          <h3>Requests are logged; access can be revoked</h3>
+          <p>
+            Created jobs retain their status and provider receipts when
+            available. Inspect uncertain outcomes before retrying. Revoke a
+            hosted client in Dashboard → Authorized assistants, or delete
+            the API key to block future calls. This does not remove posts
+            already published.
+          </p>
+        </div>
+        <div class="card reveal" data-delay="3">
+          <div class="card-icon">🚦</div>
+          <h3>Scoped &amp; rate-limited</h3>
+          <p>
+            Per-key platform and monthly publish limits bound usage. Review
+            the exact content and accounts before publishing; limits do not
+            replace approval.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW AGENTS USE IT -->
+    <section class="section" style="padding-top: 0">
+      <div class="center">
+        <div class="section-label reveal">Wire it in</div>
+        <div class="section-title reveal" role="heading" aria-level="2" data-delay="1">
+          Social posting for Claude, with MCP or the API.
+        </div>
+        <p class="section-intro reveal" data-delay="1">
+          Connect a compatible client to the hosted OAuth MCP endpoint, point a
+          local client at the stdio MCP package, have an agent call REST, or
+          import the private GPT Action where Actions are available. The hosted
+          connector binds one existing Social Fanout key without exposing it to
+          the client; the alternative paths use customer-managed API keys.
+        </p>
+        <p class="section-intro">Connect an eligible social account, let your agent inspect its publishing capabilities, then review the content before asking it to publish. Social Fanout handles delivery; you keep control of what is sent.</p>
+        <p class="section-intro">For Claude Desktop, use the <a href="/quickstart#claude">local MCP setup guide</a>. Compatible remote clients can use the <a href="/connectors">hosted OAuth MCP connector</a>. Hosted publishing requires an exact dry run and confirmation token before the live request. Client setup and directory availability vary; this is not a claim of an official Claude or ChatGPT listing.</p>
+        <p class="section-intro">Building social posting into your own app? The <a href="/social-publishing-api">social publishing REST API</a> accepts multiple targets in one request and returns a result for each. The local MCP publish tool sends to one destination per call. Inspect each result before retrying so a partial failure does not create duplicate posts.</p>
+        <div class="cta-group reveal" data-delay="1" style="justify-content: center">
+          <a href="/connectors" class="btn-primary">Hosted connector guide</a>
+          <a href="/downloads/socialfanout.mcpb?v=relay-20261102" download class="btn-primary">Install in Claude Desktop</a>
+          <a href="/quickstart#claude" class="btn-ghost">Claude setup guide</a>
+        </div>
+        <p class="works-note reveal" data-delay="1" style="max-width: 680px; margin: 14px auto 0">
+          Claude Desktop extension 0.1.7 for macOS and Windows: open the file,
+          paste your API key into the masked field, then ask Claude to list
+          your connections. It runs locally, not as a claude.ai web or mobile
+          connector. SHA-256 <code class="sha">5f07a0a6d31c6ab458808d5481686e4e866e95a62f8d6a42541c6b19d3d1ce94</code>
+        </p>
+      </div>
+      <div class="codebox reveal" data-delay="1">
+        <div class="term-bar">
+          <div class="dot r"></div>
+          <div class="dot y"></div>
+          <div class="dot g"></div>
+          <span class="term-title">mcp setup</span>
+        </div>
+        <pre><span class="cm"># Claude Code: add the local MCP server with your key</span>
+claude mcp add <span class="kw">--env</span> FANOUT_API_KEY=your-fanout-api-key \
+  <span class="kw">--transport</span> stdio socialfanout \
+  -- npx -y --package=https://socialfanout.com/downloads/socialfanout-mcp-0.1.7.tgz socialfanout-mcp
+<span class="cm"># Cursor or manual Claude Desktop setup: socialfanout.com/quickstart</span>
+<span class="cm"># → your agent gets fanout_publish_post + health,</span>
+<span class="cm">#   providers, connections, publishing_capabilities &amp; start_oauth.</span></pre>
+      </div>
+      <p class="works-note" style="margin-top: 18px; text-align: center">
+        Hosted connector endpoint: <code>https://socialfanout.com/mcp</code>.
+        Directory availability remains subject to OpenAI and Anthropic review.
+        As a separate private-GPT alternative, import
+        <a href="/downloads/socialfanout-chatgpt-action.openapi.json">the hosted Action schema</a>.
+        It calls the REST API directly. The local MCP package remains available
+        for clients that launch a stdio server on your machine.
+      </p>
+    </section>
+
+    <!-- EMBED / build your own -->
+    <section class="section" style="padding-top: 0">
+      <div class="center">
+        <div class="section-label reveal">Building an agent product?</div>
+        <div class="section-title reveal" role="heading" aria-level="2" data-delay="1">
+          Ship publishing as a feature of your own agent.
+        </div>
+        <p class="section-intro reveal" data-delay="1">
+          Embed Social Fanout inside your app or agent and offer it to your own
+          users. Run the open-source release (AGPL-3.0) on your own
+          infrastructure, or embed our hosted service under a lightweight
+          written agreement.
+        </p>
+        <div class="cta-group" style="justify-content: center">
+          <a href="mailto:hello@socialfanout.com?subject=Embedding%20Social%20Fanout" class="btn-ghost">Talk about embedding</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section" style="padding-top: 0; padding-bottom: 0">
+      <div class="final-cta reveal">
+        <h2>Give your agent a voice —<br />not your passwords.</h2>
+        <p>
+          Start a 7-day trial with no card, point your agent at the MCP server,
+          and choose from the connected destinations currently available to
+          that account.
+        </p>
+        <div class="cta-group" style="justify-content: center">
+          <a href="/start" class="btn-primary"
+            >Start your 7-day trial</a
+          >
+          <a href="/quickstart" class="btn-ghost">Read the docs</a>
+        </div>
+      </div>
+    </section>
+
+    </main>
+    <footer class="editorial-footer"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="editorial-footer-links"><a href="/#how">How it works</a><a href="/quickstart">Docs</a><a href="/compare">Comparisons</a><a href="/status">Status</a><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@socialfanout.com">Contact</a></div><p>© 2026 Muse Nexus · Made in Hawai‘i.</p></footer>
+
+    <script>
+      (function () {
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var nav = document.getElementById("nav");
+        var onScroll = function () {
+          nav.classList.toggle("scrolled", window.scrollY > 12);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        var revealEls = document.querySelectorAll(".reveal");
+        if (reduce || !("IntersectionObserver" in window)) {
+          revealEls.forEach(function (el) {
+            el.classList.add("in");
+          });
+        } else {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.16, rootMargin: "0px 0px -40px 0px" },
+          );
+          revealEls.forEach(function (el) {
+            io.observe(el);
+          });
+        }
+
+        // hero terminal results stream
+        var fan = document.getElementById("fan");
+        var results = document.getElementById("results");
+        var sum = document.getElementById("sum");
+        var nets = ["x.com", "bluesky", "discord"];
+        function row(net, show) {
+          var d = document.createElement("div");
+          d.className = show ? "res show" : "res";
+          d.innerHTML =
+            '<span class="ok">✓</span><span class="net">' + net + "</span>";
+          return d;
+        }
+        function stream() {
+          fan.style.transition = "opacity .3s";
+          fan.style.opacity = "1";
+          var k = 0;
+          (function add() {
+            if (k >= nets.length) {
+              setTimeout(function () {
+                sum.classList.add("show");
+              }, 240);
+              setTimeout(loop, 4600);
+              return;
+            }
+            var r = row(nets[k], false);
+            results.appendChild(r);
+            void r.offsetWidth;
+            r.classList.add("show");
+            k++;
+            setTimeout(add, 430);
+          })();
+        }
+        function loop() {
+          fan.style.opacity = "0";
+          results.innerHTML = "";
+          sum.classList.remove("show");
+          setTimeout(stream, 700);
+        }
+        if (results) {
+          if (reduce) {
+            fan.style.opacity = "1";
+            nets.forEach(function (n) {
+              results.appendChild(row(n, true));
+            });
+            sum.classList.add("show");
+          } else {
+            setTimeout(stream, 700);
+          }
+        }
+      })();
+    </script>
+    <script src="/consented-ga4.js" defer></script>
+    <script src="/attribution.js?v=20260908" defer></script>
+    <script src="/lander-telemetry.js" data-variant="agents-v1" defer></script>
+  </body>
+</html>

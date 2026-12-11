@@ -1,0 +1,910 @@
+/* Social Fanout — tactile digital design system.
+   Warm editorial materials meet the existing semantic palette:
+   coral = human action, teal = healthy/connected, gold = pending/review.
+   Theme selection is managed by /theme.js and stored as light, dark, or auto. */
+
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap");
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --living-coral: #ff6f61;
+  --living-coral-soft: #ff9188;
+  --system-teal: #2fb7a8;
+  --signal-gold: #d8b35c;
+  --charcoal: #172321;
+  --charcoal-raised: #22312e;
+  --charcoal-lift: #30413d;
+
+  --cream: #f3eee3;
+  --cream-light: #fbf8f1;
+  --cream-lift: #e9e2d5;
+  --espresso: #172321;
+  --terracotta: var(--living-coral);
+  --terracotta-dark: #dc5e53;
+  --terracotta-2: var(--terracotta-dark);
+  --warm-brown: #455651;
+  --tan: #687873;
+  --border: rgba(23, 35, 33, 0.14);
+  --border-bright: rgba(243, 111, 98, 0.48);
+  --success: #187f76;
+  --danger: #b9384d;
+  --warning: #8b6515;
+
+  --bg: var(--cream);
+  --surface: var(--cream-light);
+  --accent: var(--terracotta);
+  --accent-bright: var(--living-coral-soft);
+  --text: var(--espresso);
+  --ink: var(--espresso);
+  --muted: var(--tan);
+  --faint: #7d8b86;
+  --green: var(--success);
+  --red: var(--danger);
+  --line: var(--border);
+  --panel: rgba(251, 248, 241, 0.9);
+  --lift: rgba(237, 231, 219, 0.92);
+
+  --nav-surface: rgba(247, 243, 234, 0.82);
+  --surface-wash: rgba(251, 248, 241, 0.9);
+  --surface-wash-solid: rgba(251, 248, 241, 0.97);
+  --cork-wash: rgba(246, 241, 231, 0.78);
+  --paper-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.82) inset,
+    0 18px 48px rgba(44, 51, 45, 0.11),
+    0 3px 9px rgba(44, 51, 45, 0.08);
+  --paper-shadow-hover:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 24px 64px rgba(44, 51, 45, 0.15),
+    0 5px 14px rgba(44, 51, 45, 0.09);
+  --ambient-teal: rgba(47, 183, 168, 0.14);
+  --ambient-gold: rgba(216, 179, 92, 0.13);
+  --ambient-coral: rgba(255, 111, 97, 0.1);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --living-coral: #ff776b;
+  --living-coral-soft: #ff9a91;
+  --system-teal: #42c7b8;
+  --signal-gold: #d8b35c;
+  --charcoal: #18201f;
+  --charcoal-raised: #202827;
+  --charcoal-lift: #293532;
+
+  --cream: var(--charcoal);
+  --cream-light: var(--charcoal-raised);
+  --cream-lift: var(--charcoal-lift);
+  --espresso: #f7f2ec;
+  --terracotta: var(--living-coral);
+  --terracotta-dark: var(--living-coral-soft);
+  --terracotta-2: var(--living-coral-soft);
+  --warm-brown: #d8d2ca;
+  --tan: #9aa5a2;
+  --border: rgba(247, 242, 236, 0.12);
+  --border-bright: rgba(255, 119, 107, 0.45);
+  --success: var(--system-teal);
+  --danger: #ef6678;
+  --warning: var(--signal-gold);
+
+  --bg: var(--cream);
+  --surface: var(--cream-light);
+  --accent: var(--terracotta);
+  --accent-bright: var(--living-coral-soft);
+  --text: var(--espresso);
+  --ink: var(--espresso);
+  --muted: var(--tan);
+  --faint: #82908c;
+  --green: var(--success);
+  --red: var(--danger);
+  --line: var(--border);
+  --panel: rgba(32, 40, 39, 0.92);
+  --lift: rgba(41, 53, 50, 0.94);
+
+  --nav-surface: rgba(24, 32, 31, 0.84);
+  --surface-wash: rgba(32, 40, 39, 0.91);
+  --surface-wash-solid: rgba(32, 40, 39, 0.98);
+  --cork-wash: rgba(29, 38, 36, 0.88);
+  --paper-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.035) inset,
+    0 18px 54px rgba(8, 12, 12, 0.28),
+    0 3px 10px rgba(8, 12, 12, 0.2);
+  --paper-shadow-hover:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 24px 68px rgba(8, 12, 12, 0.36),
+    0 5px 16px rgba(8, 12, 12, 0.24);
+  --ambient-teal: rgba(47, 183, 168, 0.12);
+  --ambient-gold: rgba(216, 179, 92, 0.1);
+  --ambient-coral: rgba(255, 111, 97, 0.08);
+}
+
+html {
+  background: var(--cream);
+  scroll-behavior: smooth;
+}
+
+body {
+  --sf-light-x: 72vw;
+  --sf-light-y: 14vh;
+  background-color: var(--cream) !important;
+  background-image:
+    radial-gradient(
+      circle 34rem at var(--sf-light-x) var(--sf-light-y),
+      var(--ambient-teal),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 27rem at 8vw 84vh,
+      var(--ambient-gold),
+      transparent 70%
+    ),
+    linear-gradient(
+      rgba(243, 238, 227, 0.87),
+      rgba(243, 238, 227, 0.94)
+    ),
+    url("/textures/handmade-paper.jpg") !important;
+  background-attachment: fixed, fixed, fixed, fixed !important;
+  background-size: auto, auto, auto, 768px 768px !important;
+  color: var(--espresso) !important;
+  font-family:
+    "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease;
+}
+
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(
+      circle 34rem at var(--sf-light-x) var(--sf-light-y),
+      var(--ambient-teal),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 27rem at 8vw 84vh,
+      var(--ambient-gold),
+      transparent 70%
+    ),
+    linear-gradient(rgba(24, 32, 31, 0.91), rgba(24, 32, 31, 0.96)),
+    url("/textures/handmade-paper.jpg") !important;
+}
+
+/* The hero's product diagram stays terminal-dark in both themes, while the
+   surrounding story opens into the warmer paper surface in light mode. */
+html[data-theme="light"] .hv2.hero-bg {
+  background:
+    radial-gradient(
+      62% 70% at 86% 46%,
+      rgba(243, 111, 98, 0.11),
+      transparent 60%
+    ),
+    radial-gradient(
+      50% 50% at 8% 96%,
+      rgba(47, 183, 168, 0.1),
+      transparent 60%
+    ),
+    linear-gradient(rgba(243, 238, 227, 0.82), rgba(243, 238, 227, 0.92)),
+    url("/textures/handmade-paper.jpg") !important;
+  background-size: auto, auto, auto, 768px 768px !important;
+}
+
+html[data-theme="light"] .hv2.hero-bg::after {
+  background-image: radial-gradient(
+    rgba(23, 35, 33, 0.08) 1px,
+    transparent 1px
+  ) !important;
+}
+
+html[data-theme="light"] .hv2 h1,
+html[data-theme="light"] .hv2 .eyebrow,
+html[data-theme="light"] .hv2 .sub b,
+html[data-theme="light"] .hv2 .btn-ghost:hover {
+  color: var(--espresso) !important;
+}
+
+html[data-theme="light"] .hv2 .sub,
+html[data-theme="light"] .hv2 .btn-ghost,
+html[data-theme="light"] .hv2 .trust-row {
+  color: var(--warm-brown) !important;
+}
+
+::selection {
+  background: rgba(243, 111, 98, 0.28);
+  color: var(--espresso);
+}
+
+a {
+  color: var(--terracotta);
+}
+
+a:hover {
+  color: var(--terracotta-2);
+}
+
+/* Compact three-way theme control, injected into each page header by theme.js. */
+.sf-theme-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 28px);
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--surface-wash-solid), var(--surface-wash-solid)),
+    url("/textures/handmade-paper.jpg");
+  background-size: auto, 380px 380px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.32) inset,
+    0 6px 18px rgba(17, 27, 25, 0.1);
+  flex: 0 0 auto;
+}
+
+.sf-theme-switch--floating {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1001;
+}
+
+.sf-theme-option {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tan);
+  font: 700 12px/1 "Geist", sans-serif;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.sf-theme-option:hover {
+  color: var(--espresso);
+  transform: translateY(-1px);
+}
+
+.sf-theme-option[aria-pressed="true"] {
+  color: var(--espresso);
+  background: var(--cream-lift);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.24) inset,
+    0 2px 8px rgba(17, 27, 25, 0.1);
+}
+
+.sf-theme-option:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+/* A calm field of seed-like flecks. No canvas loop and no interaction cost. */
+.sf-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sf-atmosphere i {
+  --seed-color: var(--signal-gold);
+  position: absolute;
+  left: var(--seed-x);
+  top: var(--seed-y);
+  width: var(--seed-size);
+  height: calc(var(--seed-size) * 0.42);
+  border-radius: 100% 0 100% 0;
+  background: var(--seed-color);
+  opacity: var(--seed-opacity);
+  filter: blur(0.1px);
+  animation: sf-seed-drift var(--seed-speed) ease-in-out var(--seed-delay)
+    infinite alternate;
+  transform: rotate(var(--seed-angle));
+  transform-origin: center;
+}
+
+.sf-atmosphere i:nth-child(3n) {
+  --seed-color: var(--system-teal);
+}
+
+.sf-atmosphere i:nth-child(5n) {
+  --seed-color: var(--living-coral);
+}
+
+@keyframes sf-seed-drift {
+  from {
+    translate: -8px 8px;
+    rotate: -6deg;
+  }
+  to {
+    translate: 18px -28px;
+    rotate: 14deg;
+  }
+}
+
+/* Shared paper surfaces. */
+.card,
+.price-card,
+.plan-opt,
+.stat-card,
+.platform-card,
+.workflow-card,
+.hubcard,
+.compare-card,
+.topbar,
+.sidebar,
+.toast,
+footer {
+  color: var(--espresso) !important;
+  border-color: var(--border) !important;
+}
+
+.card,
+.price-card,
+.plan-opt,
+.stat-card,
+.platform-card,
+.workflow-card,
+.hubcard,
+.compare-card,
+.toast {
+  background-color: var(--cream-light) !important;
+  background-image:
+    linear-gradient(var(--surface-wash), var(--surface-wash)),
+    url("/textures/handmade-paper.jpg") !important;
+  background-size: auto, 520px 520px !important;
+  box-shadow: var(--paper-shadow) !important;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease !important;
+}
+
+.card:hover,
+.price-card:hover,
+.plan-opt:hover,
+.stat-card:hover,
+.platform-card:hover,
+.workflow-card:hover,
+.hubcard:hover,
+.compare-card:hover {
+  box-shadow: var(--paper-shadow-hover) !important;
+}
+
+.price-card:hover,
+.platform-card:hover,
+.workflow-card:hover,
+.hubcard:hover,
+.compare-card:hover {
+  transform: translateY(-3px);
+}
+
+.price-card.featured,
+.price-card.founder,
+.workflow-card.builder,
+.activation-card,
+.final-cta {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--cream-light) !important;
+  background-image:
+    linear-gradient(var(--cork-wash), var(--cork-wash)),
+    url("/textures/plant-fiber-cork.jpg") !important;
+  background-size: auto, 620px 620px !important;
+}
+
+.price-card.featured::before,
+.workflow-card.builder::before,
+.activation-card::before,
+.final-cta::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: -45%;
+  width: 42%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--signal-gold),
+    rgba(255, 246, 206, 0.92),
+    var(--signal-gold),
+    transparent
+  );
+  opacity: 0.9;
+  animation: sf-gold-thread 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sf-gold-thread {
+  0%,
+  22% {
+    left: -45%;
+  }
+  55%,
+  100% {
+    left: 110%;
+  }
+}
+
+.topbar,
+.sidebar,
+footer {
+  background:
+    linear-gradient(var(--surface-wash-solid), var(--surface-wash-solid)),
+    url("/textures/handmade-paper.jpg") !important;
+  background-size: auto, 560px 560px !important;
+}
+
+body > nav,
+nav#nav {
+  background: var(--nav-surface) !important;
+  border-color: var(--border) !important;
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+}
+
+body > nav.scrolled,
+nav#nav.scrolled {
+  background: var(--nav-surface) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+.logo,
+.nav-logo,
+.brand,
+.wm {
+  color: var(--espresso) !important;
+  letter-spacing: 0 !important;
+  text-decoration: none;
+}
+
+.logo span,
+.nav-logo span,
+.brand i,
+.wm i,
+.card-header h1 span,
+footer .logo span {
+  color: var(--terracotta) !important;
+}
+
+.auth-page .card-header {
+  background:
+    linear-gradient(rgba(23, 35, 33, 0.9), rgba(23, 35, 33, 0.94)),
+    url("/textures/plant-fiber-cork.jpg") !important;
+  background-size: auto, 560px 560px !important;
+}
+
+.auth-page .card-header h1 {
+  color: #f7f2ec !important;
+}
+
+.auth-page .card-header h1 span {
+  color: var(--living-coral-soft) !important;
+}
+
+.auth-page .card-header p {
+  color: rgba(247, 242, 236, 0.66) !important;
+}
+
+.nav-links a:not(.nav-cta),
+.card-header p,
+.sub,
+.updated,
+.card-footer,
+.back-link,
+.back-link a,
+.step-label,
+.perks,
+.health,
+.key-meta,
+.account-platform,
+.post-time,
+.empty,
+.stat-label,
+.platform-status,
+footer .links a,
+footer .copy {
+  color: var(--tan) !important;
+}
+
+h1,
+h2,
+h3,
+.card-title,
+.key-name,
+.account-name,
+.stat-value,
+.platform-name,
+.post-content,
+.plan-opt .name,
+.plan-opt .price,
+.standfirst,
+strong {
+  color: var(--espresso) !important;
+}
+
+label,
+.section-label {
+  color: var(--warm-brown) !important;
+}
+
+input,
+select,
+textarea,
+.api-key-box,
+.publish-result,
+pre {
+  background:
+    linear-gradient(var(--surface-wash-solid), var(--surface-wash-solid)),
+    url("/textures/handmade-paper.jpg") !important;
+  background-size: auto, 420px 420px !important;
+  border-color: var(--border) !important;
+  color: var(--espresso) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--tan) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--terracotta) !important;
+  box-shadow: 0 0 0 3px rgba(243, 111, 98, 0.17) !important;
+}
+
+.btn,
+.btn-outline,
+.btn-ghost,
+.btn-magic,
+.platform-connect-btn.connect,
+.btn-connect,
+.copy-btn,
+#signout-btn,
+.sidebar a,
+.nav-item {
+  background: var(--cream-lift) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--warm-brown) !important;
+  border-radius: 8px !important;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease !important;
+}
+
+.btn:hover,
+.btn-outline:hover,
+.btn-ghost:hover,
+.btn-magic:hover,
+.platform-connect-btn.connect:hover,
+.btn-connect:hover,
+.copy-btn:hover,
+#signout-btn:hover,
+.sidebar a:hover,
+.sidebar a.active,
+.nav-item:hover,
+.nav-item.active {
+  background: rgba(243, 111, 98, 0.11) !important;
+  border-color: var(--border-bright) !important;
+  color: var(--espresso) !important;
+}
+
+.btn:active,
+.btn-outline:active,
+.btn-ghost:active,
+.btn-magic:active,
+.platform-connect-btn:active,
+.btn-connect:active,
+.copy-btn:active,
+#signout-btn:active,
+.nav-cta:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn-primary,
+.btn-plan-fill,
+.nav-cta,
+.step.active .step-num,
+.plan-opt.selected,
+#bsky-submit-btn,
+#discord-submit-btn {
+  background: var(--terracotta) !important;
+  border-color: var(--terracotta) !important;
+  color: var(--charcoal) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 22px rgba(243, 111, 98, 0.2) !important;
+}
+
+.btn-primary:hover,
+.btn-plan-fill:hover,
+.nav-cta:hover,
+#bsky-submit-btn:hover,
+#discord-submit-btn:hover {
+  background: var(--terracotta-dark) !important;
+  border-color: var(--terracotta-dark) !important;
+  color: var(--charcoal) !important;
+  transform: translateY(-1px);
+}
+
+#platform-grid button {
+  background: var(--cream-lift) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--espresso) !important;
+}
+
+#platform-grid button:hover {
+  border-color: var(--border-bright) !important;
+}
+
+.plan-opt.selected {
+  box-shadow: 0 0 0 3px rgba(243, 111, 98, 0.18) !important;
+}
+
+.plan-opt.selected .name,
+.plan-opt.selected .price,
+.plan-opt.selected .price span,
+.plan-opt.selected .perks {
+  color: var(--charcoal) !important;
+}
+
+.step-num {
+  background: var(--cream-lift) !important;
+  color: var(--tan) !important;
+}
+
+.step.done .step-num,
+.badge-green,
+.platform-card.connected,
+.platform-connect-btn.connected,
+.alert-success,
+.publish-result.ok,
+.new-key-banner {
+  background: rgba(47, 183, 168, 0.13) !important;
+  border-color: rgba(47, 183, 168, 0.32) !important;
+  color: var(--success) !important;
+}
+
+.badge-yellow,
+.sandbox-badge,
+.readiness-badge.limited,
+.post-status.scheduled {
+  background: rgba(216, 179, 92, 0.13) !important;
+  border-color: rgba(216, 179, 92, 0.34) !important;
+  color: var(--warning) !important;
+}
+
+.alert-error,
+.publish-result.error,
+.badge-red {
+  background: rgba(239, 90, 111, 0.13) !important;
+  border-color: rgba(239, 90, 111, 0.32) !important;
+  color: var(--danger) !important;
+}
+
+.badge,
+.badge-blue {
+  background: rgba(104, 120, 115, 0.09) !important;
+  color: var(--warm-brown) !important;
+}
+
+.divider::before,
+.divider::after,
+.step::after,
+th,
+td,
+.key-row,
+.account-row,
+.post-row {
+  border-color: var(--border) !important;
+}
+
+th {
+  color: var(--tan) !important;
+}
+
+.topbar {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.sidebar {
+  border-right: 1px solid var(--border) !important;
+}
+
+.nav-item.active {
+  border-left-color: var(--terracotta) !important;
+}
+
+.dot {
+  background: var(--success) !important;
+  box-shadow: 0 0 0 0 rgba(47, 183, 168, 0.34);
+  animation: sf-health-pulse 3s ease-out infinite;
+}
+
+@keyframes sf-health-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(47, 183, 168, 0.32);
+  }
+  55%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(47, 183, 168, 0);
+  }
+}
+
+.dot.red {
+  background: var(--danger) !important;
+  animation: none;
+}
+
+.spinner {
+  border-color: rgba(104, 120, 115, 0.18) !important;
+  border-top-color: var(--terracotta) !important;
+}
+
+.platform-card:hover {
+  border-color: var(--border-bright) !important;
+}
+
+.platform-connect-btn.connect {
+  color: var(--terracotta) !important;
+}
+
+#user-chip {
+  background: rgba(104, 120, 115, 0.08) !important;
+  border-color: var(--border) !important;
+  color: var(--warm-brown) !important;
+}
+
+#publish-preview {
+  background: var(--cream) !important;
+  border-color: var(--border) !important;
+}
+
+#bluesky-modal,
+#discord-modal,
+#form-modal {
+  background: rgba(8, 13, 12, 0.58) !important;
+  backdrop-filter: blur(8px);
+}
+
+#bluesky-modal > div,
+#discord-modal > div,
+#form-modal > div {
+  background:
+    linear-gradient(var(--surface-wash-solid), var(--surface-wash-solid)),
+    url("/textures/handmade-paper.jpg") !important;
+  background-size: auto, 520px 520px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--paper-shadow-hover) !important;
+}
+
+#bluesky-modal input,
+#discord-modal input,
+#form-modal input,
+#form-modal select,
+#form-modal textarea {
+  border-color: var(--border) !important;
+  color: var(--espresso) !important;
+}
+
+#bluesky-modal [style*="color: #fff"],
+#discord-modal [style*="color: #fff"],
+#form-modal [style*="color: #fff"] {
+  color: var(--espresso) !important;
+}
+
+#bluesky-modal [style*="color: #888"],
+#bluesky-modal [style*="color: #aaa"],
+#discord-modal [style*="color: #888"],
+#discord-modal [style*="color: #aaa"],
+#form-modal [style*="color: #888"],
+#form-modal [style*="color: #aaa"] {
+  color: var(--tan) !important;
+}
+
+#bluesky-modal button[onclick^="close"],
+#discord-modal button[onclick^="close"],
+#form-modal button[onclick^="close"] {
+  background: var(--cream-lift) !important;
+  border-color: var(--border) !important;
+  color: var(--warm-brown) !important;
+}
+
+@media (max-width: 880px) {
+  nav .sf-theme-switch {
+    margin-left: auto;
+  }
+
+  .nav-links .sf-theme-switch {
+    position: static;
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  .card,
+  .content,
+  .legal {
+    box-shadow: none !important;
+  }
+
+  .topbar .sf-theme-switch {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .sf-theme-switch {
+    grid-template-columns: repeat(3, 24px);
+  }
+
+  .sf-theme-option {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  nav .nav-cta {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    scroll-behavior: auto;
+  }
+
+  .sf-atmosphere i,
+  .price-card.featured::before,
+  .workflow-card.builder::before,
+  .activation-card::before,
+  .final-cta::before,
+  .dot {
+    animation: none !important;
+  }
+
+  .sf-theme-option,
+  .card,
+  .price-card,
+  .plan-opt,
+  .stat-card,
+  .platform-card,
+  .workflow-card,
+  .hubcard,
+  .compare-card,
+  .btn,
+  .nav-cta {
+    transition-duration: 0.01ms !important;
+  }
+
+  .price-card:hover,
+  .platform-card:hover,
+  .workflow-card:hover,
+  .hubcard:hover,
+  .compare-card:hover,
+  .btn:hover,
+  .nav-cta:hover {
+    transform: none !important;
+  }
+}

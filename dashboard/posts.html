@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>Posts — Social Publisher</title><link rel="stylesheet" href="/dashboard/style.css" /></head>
+<body>
+  <nav class="sidebar">
+    <div class="logo">📡 Social Publisher</div>
+    <a href="/dashboard/">Overview</a><a href="/dashboard/api-keys">API Keys</a>
+    <a href="/dashboard/connections">Connections</a><a href="/dashboard/channels">Channels</a>
+    <a href="/dashboard/posts" class="active">Posts</a><a href="/dashboard/jobs">Jobs</a>
+    <a href="/dashboard/webhooks">Webhooks</a><a href="/dashboard/logs">Logs</a><a href="/docs/quickstart.md">Docs</a>
+  </nav>
+  <main class="content">
+    <h1>New Post</h1>
+    <div class="card">
+      <h2>Create Post</h2>
+      <div id="account-selects"><p style="color:#666">Loading accounts...</p></div>
+      <textarea id="post-text" rows="5" placeholder="What do you want to say?"></textarea>
+      <input type="text" id="post-media" placeholder="Media URL (optional)" />
+      <input type="datetime-local" id="post-schedule" />
+      <button class="btn btn-primary" onclick="submitPost()">Publish Now</button>
+      <pre id="post-result" style="margin-top:16px;background:#0a0a0a;padding:16px;border-radius:8px;font-size:13px;display:none"></pre>
+    </div>
+    <div class="card" style="margin-top:24px">
+      <h2>Recent Posts</h2>
+      <div id="posts-history"><p style="color:#666">Loading post history...</p></div>
+    </div>
+  </main>
+  <script>
+    const ICONS = { facebook:'🔵',instagram:'📸',twitter:'🐦',x:'🐦',linkedin:'💼',tiktok:'🎵',youtube:'▶️',pinterest:'📌',threads:'🧵',discord:'💬',bluesky:'🦋' };
+    let accounts = [];
+    async function loadAccounts() {
+      const key = localStorage.getItem('sp_api_key') || '';
+      const c = document.getElementById('account-selects');
+      try {
+        const res = await fetch('/v1/accounts', { headers: { 'Authorization': `Bearer ${key}` } });
+        accounts = (await res.json()).accounts || [];
+        c.innerHTML = accounts.map(a=>`<label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer"><input type="radio" name="publish-account" value="${a.id}" data-platform="${a.platform}" />${ICONS[a.platform]||'🌐'} ${a.platform} — ${a.name||a.id}</label>`).join('');
+      } catch { c.innerHTML = `<p style="color:#f44336">Error loading accounts.</p>`; }
+    }
+    async function submitPost() {
+      const key = localStorage.getItem('sp_api_key') || '';
+      const result = document.getElementById('post-result');
+      result.style.display = 'block'; result.textContent = 'Publishing...';
+      const checked = [...document.querySelectorAll('#account-selects input:checked')];
+      if (!checked.length) { result.textContent = 'Select one account.'; return; }
+      const selected = checked[0];
+      const body = { accountId: selected.value, platform: selected.dataset.platform, text: document.getElementById('post-text').value, mediaUrls: document.getElementById('post-media').value ? [document.getElementById('post-media').value] : [], scheduledAt: document.getElementById('post-schedule').value || null };
+      try {
+        const res = await fetch('/v1/publish', { method:'POST', headers:{'Authorization':`Bearer ${key}`,'Content-Type':'application/json'}, body: JSON.stringify(body) });
+        result.textContent = JSON.stringify(await res.json(), null, 2);
+        if (window.loadPosts) window.loadPosts();
+      } catch (e) { result.textContent = `Error: ${e.message}`; }
+    }
+    document.addEventListener('DOMContentLoaded', loadAccounts);
+  </script>
+  <script src="/dashboard/app.js"></script>
+</body></html>

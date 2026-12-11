@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#18201f">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Publisher API — Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/style.css" />
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="logo">📡 Social Publisher</div>
+    <a href="/dashboard/" class="active">Overview</a>
+    <a href="/dashboard/api-keys">API Keys</a>
+    <a href="/dashboard/connections">Connections</a>
+    <a href="/dashboard/channels">Channels</a>
+    <a href="/dashboard/posts">Posts</a>
+    <a href="/dashboard/jobs">Jobs</a>
+    <a href="/dashboard/webhooks">Webhooks</a>
+    <a href="/dashboard/logs">Logs</a>
+    <a href="/docs/quickstart.md">Docs</a>
+  </nav>
+  <main class="content">
+    <h1>Overview</h1>
+    <div class="stats">
+      <div class="stat-card" id="stat-accounts">Loading...</div>
+      <div class="stat-card" id="stat-jobs">Loading...</div>
+      <div class="stat-card" id="stat-posts">Loading...</div>
+    </div>
+    <div id="recent-jobs">Loading recent jobs...</div>
+  </main>
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>

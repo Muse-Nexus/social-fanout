@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'"
+    />
+    <title>socialfanout.com FAQ - Social Publishing API and MCP Gateway</title>
+    <meta
+      name="description"
+      content="Answers about socialfanout.com, the REST API, hosted OAuth MCP connector, and local MCP gateway for publishing to connected and approved social destinations."
+    />
+    <meta
+      name="robots"
+      content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://socialfanout.com/faq" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="https://socialfanout.com/faq.md"
+    />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-32.png?v=relay-20261102" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png?v=relay-20261102" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#18201f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta
+      property="og:title"
+      content="socialfanout.com FAQ - Social Publishing API and MCP Gateway"
+    />
+    <meta
+      property="og:description"
+      content="REST API, local MCP stdio access, pricing, provider approvals, and dashboard answers for socialfanout.com."
+    />
+    <meta property="og:url" content="https://socialfanout.com/faq" />
+    <meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Social Fanout branches one API call to connected and approved social destinations." />
+    <meta property="fb:app_id" content="1336771441751912" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="socialfanout.com FAQ - Social Publishing API and MCP Gateway"
+    />
+    <meta
+      name="twitter:description"
+      content="REST API, local MCP stdio access, pricing, provider approvals, and dashboard answers for socialfanout.com."
+    />
+    <meta name="twitter:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <meta name="twitter:image:alt" content="Social Fanout branches one API call to connected and approved social destinations." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "name": "socialfanout.com FAQ",
+        "url": "https://socialfanout.com/faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is socialfanout.com?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "socialfanout.com is a hosted REST API and hosted OAuth MCP connector for social publishing across connected, approved social destinations. A local stdio MCP gateway remains available as an API-key alternative."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is socialfanout.com for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "socialfanout.com is for developers, AI-agent builders, agencies, SaaS teams, internal tools, and automations that need programmable social publishing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can AI agents use socialfanout.com?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Compatible clients can connect to the hosted Streamable HTTP endpoint at https://socialfanout.com/mcp with per-user OAuth. Agents can also use the REST API, the local stdio MCP package, or a private GPT Action where available. Directory discovery remains subject to OpenAI and Anthropic review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can ChatGPT publish through socialfanout.com?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The hosted OAuth MCP endpoint is the submission target for the shared ChatGPT/Codex directory, subject to OpenAI review. As a separate private-GPT alternative where Actions are available, import the Social Fanout Action schema and configure a customer-owned Bearer key. That Action calls the REST API and is not the hosted OAuth connector."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does socialfanout.com run a hosted connector service?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The hosted Streamable HTTP endpoint is https://socialfanout.com/mcp and uses per-user OAuth. The local stdio MCP package remains a separate API-key option that runs on your machine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I publish with the API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The API accepts post content and destination targets, then creates publishing jobs for connected destinations. Exact media and destination capabilities depend on the provider."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms does socialfanout.com support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The provider registry includes social destinations such as Bluesky, Discord, Facebook, Instagram, LinkedIn, Pinterest, Reddit, Threads, TikTok, X/Twitter, and YouTube. Actual production availability depends on provider approval, account permissions, OAuth scopes, and configuration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can socialfanout.com publish to TikTok?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TikTok is approved and live for production publishing. Standard customer publishing works; per-account availability still depends on the connected account's permissions and OAuth scopes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can socialfanout.com publish to Facebook, Instagram, or Threads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Facebook Page publishing is approved. Meta has approved and Published the dedicated Facebook Comments and Facebook Messenger apps. Both are available to eligible Page admins after separate per-Page authorization. Comments replies are sent only on an explicit request; Social Fanout never replies on its own, and the dashboard requires a human click. Messenger supports only explicit text replies in customer-initiated conversations inside the standard 24-hour window; it does not offer cold outreach, automation, media replies, or Human Agent. Instagram image and Reel publishing is approved for eligible Professional accounts through Business Login for Instagram. Threads text and image publishing is approved and live for eligible connected accounts. Instagram Comments and Instagram Messages are available for eligible Professional accounts after separate authorization for each. Comments supports explicit replies, hide/unhide, and deletion of app-created replies. Messages supports customer-initiated, text-only replies inside 24 hours; automatic replies and media replies are not offered."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can socialfanout.com publish to Pinterest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pinterest publishing is available with Standard API access. Each Pin needs one image and a public Board you choose, and can carry a title and a destination link. Social Fanout never creates or edits Boards. Connecting requires boards:read, boards:write, pins:read, and pins:write permissions. Pins publish immediately; scheduling is not available."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can socialfanout.com publish to LinkedIn Pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LinkedIn member publishing is available for eligible connected profiles, with periodic reconnect when LinkedIn does not issue refresh access. LinkedIn Page publishing works for Pages administered by the connected member under Development Tier, and refreshable Page connections renew on publish; Standard Tier review is pending for unrestricted customer Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does API authentication work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "API requests use an API key through x-api-key or Authorization: Bearer. Keys are stored hashed at rest and carry their own plan limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does pricing work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every account starts with a 7-day trial: full access with no card, covering every available publishing destination plus comments and messages where they are available (Facebook Pages and Instagram today), up to 300 destination publishes during the trial. When the trial ends, posting pauses until you pick a plan; your keys and connected accounts are kept and nothing is deleted. Builder is $5.99/month for every available publishing destination, 3,000 destination publishes a month, the dashboard, REST API, and MCP for AI agents. Pro is $7.99/month for everything in Builder plus comments, replies, and messages (Facebook Pages and Instagram today). Pro can also add one automatic first comment, up to 2,000 characters, to a post sent only to one Facebook Page, after you connect Facebook Comments for that Page. It works on a text post published right away, or on an uploaded JPEG or PNG image published right away or scheduled to go live within 3 days of upload. If the comment can't be sent, your post stays up. Scale is custom. These plan-wide counters still apply to X. X additionally includes 100 text-only posts per API key per UTC month; X posts containing links use prepaid Link Packs at 40 linked posts for $10. X allowance and Link Pack accounting are separate from plan limits. Check the job receipt and destination before retrying an unclear X result. Each destination counts separately when its provider accepts the publish request. Dry runs, scheduling alone, and requests rejected before provider acceptance do not use your allowance. An accepted request still counts if delivery fails later; acceptance does not prove a post is live. Check unclear outcomes before retrying. Connecting a provider does not count as a publish; if Facebook and Instagram both accept the same update, that counts as two publishes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are limits per workspace or per API key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Current launch limits are API-key scoped. First-class brand or workspace quotas are not the launch contract."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a paid checkout key show up in the dashboard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Checkout upgrades the exact customer-owned key selected before payment, so the key you used during the trial keeps its connections. The signed Stripe webhook and return page use the same idempotent fulfillment path, so a browser close or replay cannot mint another key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do dashboard-created keys inherit paid access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When the dashboard has a selected paid key, newly created dashboard keys inherit that paid billing metadata. Otherwise dashboard-created keys start without a paid plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does socialfanout.com store provider credentials?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "socialfanout.com stores connection records needed to operate connected accounts. Secrets and API keys are treated as sensitive server-side values."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What makes socialfanout.com different from Buffer, Hootsuite, or Sprout?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Those products are calendar-first social media tools. socialfanout.com is API-first infrastructure for builders who need programmable publishing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What makes socialfanout.com different from Zapier, Make, or n8n?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Automation tools orchestrate many kinds of workflows. socialfanout.com specializes in social publishing through one API plus hosted OAuth and local MCP options."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is socialfanout.com ready for production use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The REST API, API-key billing, dashboard, hosted OAuth MCP endpoint, and local MCP gateway are the product surfaces. Public connector-directory availability is separate and still requires provider review. Individual social-provider availability also depends on approval, account permissions, and live provider health."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should developers start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with the hosted connector guide for per-user OAuth, or start with an API key, connect destinations in the dashboard, and call POST /v1/publish. AI-agent users can also run the local MCP package with that API key."
+            }
+          }
+        ]
+      }
+    </script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --cream: #18201f;
+        --cream-light: #202827;
+        --espresso: #f7f2ec;
+        --terracotta: #ff6f61;
+        --warm-brown: #d8d2ca;
+        --tan: #9aa5a2;
+        --border: rgba(245, 243, 238, 0.1);
+      }
+      body {
+        background: var(--cream);
+        color: var(--espresso);
+        font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 48px;
+        background: rgba(24, 32, 31, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .logo {
+        color: var(--espresso);
+        font-size: 1.3rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--terracotta);
+      }
+      .links {
+        display: flex;
+        gap: 22px;
+      }
+      .links a {
+        color: var(--warm-brown);
+        font-size: 0.92rem;
+        text-decoration: none;
+      }
+      .links a:hover {
+        color: var(--espresso);
+      }
+      main {
+        max-width: 940px;
+        margin: 0 auto;
+        padding: 72px 32px 96px;
+      }
+      .eyebrow {
+        color: var(--terracotta);
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 5vw, 4.2rem);
+        line-height: 1.05;
+        letter-spacing: 0;
+        margin-bottom: 18px;
+      }
+      .lede {
+        color: var(--warm-brown);
+        font-size: 1.18rem;
+        max-width: 760px;
+        margin-bottom: 36px;
+      }
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 30px 0 46px;
+      }
+      .summary div {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--cream-light);
+        padding: 16px;
+      }
+      .summary strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .summary span {
+        color: var(--warm-brown);
+        font-size: 0.92rem;
+      }
+      details {
+        background: var(--cream-light);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 0 20px;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 1.02rem;
+        font-weight: 750;
+        list-style: none;
+        padding: 18px 0;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details p {
+        color: var(--warm-brown);
+        padding: 0 0 20px;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 42px;
+      }
+      .button {
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        text-decoration: none;
+        font-weight: 800;
+      }
+      .button.primary {
+        background: var(--terracotta);
+        color: #fff;
+      }
+      .button.secondary {
+        border: 1px solid var(--border);
+        color: var(--espresso);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        color: var(--tan);
+        font-size: 0.88rem;
+        padding: 28px 48px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      footer a {
+        color: var(--warm-brown);
+        text-decoration: none;
+        margin-left: 16px;
+      }
+      @media (max-width: 720px) {
+        nav,
+        footer {
+          padding: 18px 22px;
+        }
+        nav,
+        footer,
+        .links,
+        .summary {
+          flex-direction: column;
+        }
+        .summary {
+          display: flex;
+        }
+        main {
+          padding: 52px 20px 72px;
+        }
+      }
+    </style>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/brand-identity.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="logo sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a>
+      <div class="links">
+        <a href="/#pricing">Pricing</a>
+        <a href="/docs/api.md">API</a>
+        <a href="/login.html">Login</a>
+        <a href="/start">Start free trial</a>
+      </div>
+    </nav>
+    <main>
+      <div class="eyebrow">FAQ</div>
+      <h1>Answers for builders shipping social publishing.</h1>
+      <p class="lede">
+        socialfanout.com is built around one practical promise: give apps and AI agents
+        a reliable API surface for publishing through connected and approved
+        social destinations.
+      </p>
+      <section class="summary" aria-label="socialfanout.com summary">
+        <div>
+          <strong>REST API</strong>
+          <span
+            >API-key protected endpoints for providers, connections, jobs,
+            posts, and publish requests.</span
+          >
+        </div>
+        <div>
+          <strong>Local MCP</strong>
+          <span
+            >A stdio MCP gateway that lets agent clients call the same hosted
+            REST API.</span
+          >
+        </div>
+        <div>
+          <strong>Provider-aware</strong>
+          <span
+            >Availability follows account permissions, OAuth scopes, provider
+            approval, and live API health.</span
+          >
+        </div>
+      </section>
+      <section aria-label="Questions and answers">
+        <details open>
+          <summary>What is socialfanout.com?</summary>
+          <p>
+            socialfanout.com is a hosted REST API and hosted OAuth MCP
+            connector for social publishing across connected, approved social
+            destinations. A local stdio MCP gateway remains available as an
+            API-key alternative.
+          </p>
+        </details>
+        <details>
+          <summary>Who is socialfanout.com for?</summary>
+          <p>
+            socialfanout.com is for developers, AI-agent builders, agencies, SaaS teams,
+            internal tools, and automations that need programmable social
+            publishing.
+          </p>
+        </details>
+        <details>
+          <summary>Can AI agents use socialfanout.com?</summary>
+          <p>
+            Yes. Compatible clients can connect to the hosted Streamable HTTP endpoint at
+            <code>https://socialfanout.com/mcp</code> with per-user OAuth.
+            Agents can also call the REST API directly, run the local stdio MCP
+            package, or use a private GPT Action where available. Directory
+            discovery remains subject to OpenAI and Anthropic review.
+          </p>
+        </details>
+        <details>
+          <summary>Can ChatGPT publish through socialfanout.com?</summary>
+          <p>
+            Yes. The hosted OAuth MCP endpoint is the submission target for the
+            shared ChatGPT/Codex directory, subject to OpenAI review. As a
+            separate private-GPT alternative where Actions are available, import the
+            <a href="/downloads/socialfanout-chatgpt-action.openapi.json">hosted Social Fanout Action schema</a>
+            into a custom GPT and configure a customer-owned Social Fanout key
+            as Bearer authentication. The Action calls the REST API and is not
+            the hosted OAuth connector. ChatGPT plan, model, workspace, and
+            domain restrictions still apply.
+            Keep the GPT private or restrict it to people authorized to publish
+            through that key because it is a shared server-to-server credential,
+            not per-user OAuth. Rotate or revoke the key if exposure is suspected.
+          </p>
+        </details>
+        <details>
+          <summary>Does socialfanout.com run a hosted connector service?</summary>
+          <p>
+            Yes. The hosted Streamable HTTP endpoint is
+            <code>https://socialfanout.com/mcp</code> and uses per-user OAuth.
+            The local stdio MCP package remains a separate API-key option that
+            runs on your machine. See the <a href="/connectors">connector documentation</a>.
+          </p>
+        </details>
+        <details>
+          <summary>What can I publish with the API?</summary>
+          <p>
+            The API accepts post content and destination targets, then creates
+            publishing jobs for connected destinations. Exact media and
+            destination capabilities depend on the provider.
+          </p>
+        </details>
+        <details>
+          <summary>Which platforms does socialfanout.com support?</summary>
+          <p>
+            The provider registry includes social destinations such as Bluesky,
+            Discord, Facebook, Instagram, LinkedIn, Pinterest, Reddit, Threads,
+            TikTok, X/Twitter, and YouTube. Actual production availability
+            depends on provider approval, account permissions, OAuth scopes, and
+            configuration.
+          </p>
+        </details>
+        <details>
+          <summary>Can socialfanout.com publish to TikTok?</summary>
+          <p>
+            TikTok is approved and live for production publishing. Standard
+            customer publishing works; per-account availability still depends on
+            the connected account's permissions and OAuth scopes.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Can socialfanout.com publish to Facebook, Instagram, or Threads?
+          </summary>
+          <p>
+            Facebook Page publishing is approved. Meta has approved and Published the
+            dedicated Facebook Comments and Facebook Messenger apps. Both are
+            available to eligible Page admins after separate per-Page
+            authorization. Comments replies are sent only on an
+            explicit request; Social Fanout never replies on its own, and the
+            dashboard requires a human click. Messenger supports only explicit
+            text replies in customer-initiated conversations inside the standard
+            24-hour window; it does not offer cold outreach, automation, media
+            replies, or Human Agent. Instagram image/Reel publishing is
+            approved for eligible Professional accounts through Business Login
+            for Instagram. Threads text/image publishing is approved and live
+            for eligible connected accounts. Instagram Comments and Instagram Messages are available for eligible
+            Professional accounts after separate authorization for each.
+            Comments supports explicit replies, hide/unhide, and deletion of
+            app-created replies. Messages supports customer-initiated, text-only
+            replies inside 24 hours; automatic replies and media replies are not offered.
+          </p>
+        </details>
+        <details>
+          <summary>Can socialfanout.com publish to Pinterest?</summary>
+          <p>
+            Yes. Pinterest publishing is available with Standard API access. Each Pin needs one image and a public Board you choose, and can carry a title and a destination link. Social Fanout never creates or edits Boards. Connecting requires boards:read, boards:write, pins:read, and pins:write permissions. Pins publish immediately; scheduling is not available.
+          </p>
+        </details>
+        <details>
+          <summary>Can socialfanout.com publish to LinkedIn Pages?</summary>
+          <p>
+            LinkedIn member publishing is available for eligible connected profiles,
+            with periodic reconnect when LinkedIn does not issue refresh access.
+            LinkedIn Page publishing works for Pages administered by the connected
+            member under Development Tier, and refreshable Page connections renew
+            on publish; Standard Tier review is pending for unrestricted customer
+            Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it.
+          </p>
+        </details>
+        <details>
+          <summary>How does API authentication work?</summary>
+          <p>
+            API requests use an API key through x-api-key or Authorization:
+            Bearer. Keys are stored hashed at rest and carry their own plan
+            limits.
+          </p>
+        </details>
+        <details>
+          <summary>How does pricing work?</summary>
+          <p>
+            Every account starts with a 7-day trial: full access with no card,
+            covering every available publishing destination plus comments and
+            messages where they are available (Facebook Pages and Instagram
+            today), up to 300 destination publishes during the trial. When the trial ends,
+            posting pauses until you pick a plan; your keys and connected
+            accounts are kept and nothing is deleted. Builder is $5.99/month for
+            every available publishing destination, 3,000 destination publishes a month, the
+            dashboard, REST API, and MCP for AI agents. Pro is $7.99/month for
+            everything in Builder plus comments, replies, and messages (Facebook
+            Pages and Instagram today). Pro can also add one automatic first comment, up to 2,000 characters, to a post sent only to one Facebook Page, after you connect Facebook Comments for that Page. It works on a text post published right away, or on an uploaded JPEG or PNG image published right away or scheduled to go live within 3 days of upload. If the comment can't be sent, your post stays up. Scale is custom. These plan-wide counters still apply to X. X additionally
+            includes 100 text-only posts per API key per UTC month. X posts
+            containing links use prepaid Link Packs: 40 linked posts for $10.
+            X allowance and Link Pack accounting are separate from plan limits. Check the job receipt and destination before retrying an unclear X result.
+          </p>
+          <p>
+            Each destination counts separately when its provider accepts the
+            publish request. Dry runs, scheduling alone, and requests rejected
+            before provider acceptance do not use your allowance. An accepted
+            request still counts if delivery fails later; acceptance does not
+            prove a post is live. Check unclear outcomes before retrying.
+            Connecting a provider does not count as a publish. If Facebook and Instagram both accept the same update, that
+            counts as two publishes.
+          </p>
+        </details>
+        <details>
+          <summary>Are limits per workspace or per API key?</summary>
+          <p>
+            Current launch limits are API-key scoped. First-class brand or
+            workspace quotas are not the launch contract.
+          </p>
+        </details>
+        <details>
+          <summary>Does a paid checkout key show up in the dashboard?</summary>
+          <p>
+            Yes. Checkout upgrades the exact customer-owned key selected before
+            payment, so the key you used during the trial keeps its
+            connections. The signed Stripe webhook and return page use the
+            same idempotent fulfillment path, so a browser close or replay
+            cannot mint another key.
+          </p>
+        </details>
+        <details>
+          <summary>Do dashboard-created keys inherit paid access?</summary>
+          <p>
+            When the dashboard has a selected paid key, newly created dashboard
+            keys inherit that paid billing metadata. Otherwise dashboard-created
+            keys start without a paid plan.
+          </p>
+        </details>
+        <details>
+          <summary>Does socialfanout.com store provider credentials?</summary>
+          <p>
+            socialfanout.com stores connection records needed to operate connected
+            accounts. Secrets and API keys are treated as sensitive server-side
+            values.
+          </p>
+        </details>
+        <details>
+          <summary>
+            What makes socialfanout.com different from Buffer, Hootsuite, or Sprout?
+          </summary>
+          <p>
+            Those products are calendar-first social media tools. socialfanout.com is
+            API-first infrastructure for builders who need programmable
+            publishing.
+          </p>
+        </details>
+        <details>
+          <summary>
+            What makes socialfanout.com different from Zapier, Make, or n8n?
+          </summary>
+          <p>
+            Automation tools orchestrate many kinds of workflows. socialfanout.com
+            specializes in social publishing through one API plus hosted OAuth
+            and local MCP options.
+          </p>
+        </details>
+        <details>
+          <summary>Is socialfanout.com ready for production use?</summary>
+          <p>
+            The REST API, API-key billing, dashboard, hosted OAuth MCP endpoint,
+            and local MCP gateway are the product surfaces. Public
+            connector-directory availability is separate and still requires
+            provider review. Individual social-provider availability also
+            depends on approval, account permissions, and live provider health.
+          </p>
+        </details>
+        <details>
+          <summary>Where should developers start?</summary>
+          <p>
+            Start with the <a href="/connectors">hosted connector guide</a> for
+            per-user OAuth, or start with an API key, connect destinations in
+            the dashboard, and call POST /v1/publish. AI-agent users can also
+            run the local MCP package with that API key.
+          </p>
+        </details>
+      </section>
+      <div class="cta">
+        <a class="button primary" href="/start">Start your 7-day trial</a>
+        <a class="button secondary" href="/docs/api.md">Read the API notes</a>
+        <a class="button secondary" href="/llms.txt">AI summary</a>
+      </div>
+    </main>
+    <footer>
+      <div>© 2026 Muse Nexus LLC. Site content and marks are not covered by the software licence.</div>
+      <div>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/faq.md">FAQ markdown</a>
+      </div>
+    </footer>
+    <script src="/consented-ga4.js" defer></script>
+      <script src="/attribution.js?v=20260908"></script>
+    <script src="/lander-telemetry.js" data-variant="faq-v1" defer></script>
+  </body>
+</html>

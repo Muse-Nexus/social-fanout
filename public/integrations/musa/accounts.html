@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Show your social accounts in Musa · SocialFanout</title>
+<style>body{margin:0;background:#f5f3ed;color:#173d32;font:16px/1.6 system-ui,sans-serif}main{max-width:680px;margin:5vh auto;padding:28px}h1{font-size:clamp(28px,6vw,40px);line-height:1.15}li{padding:10px 0;overflow-wrap:anywhere}button,a{min-height:44px}button{font:inherit;padding:10px 20px;border:0;border-radius:8px;background:#173d32;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:default}.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap}a{color:inherit}#status{font-weight:600}small{display:block}</style></head>
+<body><main><p>SocialFanout → Musa</p><h1>Show your social accounts in Musa</h1>
+<p>Allow administrators of this Musa business workspace to see the names, social networks, connection status and SocialFanout workspace labels of all your connected social accounts.</p>
+<p>This shares account labels and status across your SocialFanout workspaces. It does not share passwords, API keys, private messages or billing information. Your publishing workspace stays <strong id="selected">unchanged</strong>. Accounts are not moved.</p>
+<p>Nothing is posted. Publishing access remains limited to your selected workspace and Musa’s supported, reviewed post workflow.</p>
+<ul id="accounts" aria-label="Accounts to show in Musa"></ul><p id="status" role="status">Checking your connection…</p>
+<div class="actions"><button id="approve" disabled>Allow account sync</button><a href="https://bookmusa.com/dashboard/marketing">Return to Musa</a></div>
+<script type="module">
+const clientId=new URLSearchParams(location.search).get('client_id')||'';
+const status=document.getElementById('status'),approve=document.getElementById('approve');
+let token='',grantId='',attemptId='';
+try{token=localStorage.getItem('spa_sb_token')||'';}catch{}
+const next='/integrations/musa/accounts.html?client_id='+encodeURIComponent(clientId);
+const recoveryKey='musa-account-sync-recovery-v1:'+clientId;
+const login=()=>{
+ try{
+  if(sessionStorage.getItem(recoveryKey)==='1')throw Error();
+  sessionStorage.setItem(recoveryKey,'1');
+ }catch{status.textContent='Your session could not be verified. Return to Musa and try again later.';return;}
+ location.replace('/login.html?next='+encodeURIComponent(next));
+};
+if(!/^[a-f0-9-]{36}$/i.test(clientId)){status.textContent='Start account sync from Musa Marketing.';}
+else if(!token){login();}
+else{
+ try{
+  const r=await fetch('/integrations/musa/accounts/details?client_id='+encodeURIComponent(clientId),{headers:{Authorization:'Bearer '+token}});
+  if(r.status===401){login();}else{
+   const d=await r.json();if(!r.ok||d.ok!==true)throw Error();
+   try{sessionStorage.removeItem(recoveryKey);}catch{}
+   grantId=d.grantId;attemptId=d.attemptId;
+   document.getElementById('selected').textContent=d.selectedWorkspace;
+   document.getElementById('accounts').replaceChildren(...d.connections.map(c=>{
+    const li=document.createElement('li');li.textContent=c.handle+' · '+c.provider;
+    const label=document.createElement('small');label.textContent=c.workspaceName+' · '+c.status;li.append(label);return li;
+   }));
+   status.textContent=d.connections.length?'Review these accounts before allowing sync.':'No connected accounts found. Sync will also show accounts you connect later.';approve.disabled=false;
+  }
+ }catch{status.textContent='Your account connection could not be checked. Return to Musa and try again.';}
+}
+approve.addEventListener('click',async()=>{
+ approve.disabled=true;status.textContent='Saving your choice…';
+ try{
+  const r=await fetch('/integrations/musa/accounts/approve',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({clientId,grantId,attemptId,scopeVersion:'accounts-v1'})});
+  const d=await r.json();if(!r.ok||d.ok!==true)throw Error();
+  status.textContent='Account sync approved. Return to Musa and choose Check connection. Nothing was posted.';
+ }catch{status.textContent='Approval could not be confirmed. Return to Musa and check the connection before trying again.';}
+});
+</script></main></body></html>
