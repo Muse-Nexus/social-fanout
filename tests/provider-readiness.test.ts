@@ -298,8 +298,13 @@ describe("provider readiness", () => {
     expect(byId.pinterest.note).toMatch(/destination link/i);
     expect(byId.pinterest.note).toMatch(/scheduling is not available/i);
     expect(byId.pinterest.note).not.toMatch(/owner-approved|provider defect|remains limited/i);
-    expect(byId.tiktok.status).toBe("production");
-    expect(byId.tiktok.note).toBeUndefined();
+    expect(byId.tiktok.status).toBe("limited");
+    expect(byId.tiktok.note).toContain("Public TikTok Direct Post");
+    const tiktok = resolveProviderReadiness(descriptor("tiktok", true), {
+      overrides: { tiktok: "production" }, notes: { tiktok: "Production publishing approved." },
+    });
+    expect(tiktok).toMatchObject({ status: "limited", sellableToday: false });
+    expect(tiktok.note).toContain("Public TikTok Direct Post");
     expect(byId.twitter.status).toBe("production");
     expect(byId.twitter.note).toBeUndefined();
     expect(byId.youtube.status).toBe("limited");
@@ -480,6 +485,6 @@ describe("sellableToday (anti-overclaim guard)", () => {
     expect(response.body.providers.find((provider: { id: string }) => provider.id === "linkedin").readiness)
       .toMatchObject({ status: "production", note: expect.stringMatching(/reconnects periodically/i) });
     expect(sellable.pinterest).toBe(true);
-    expect(sellable.tiktok).toBe(true);
+    expect(sellable.tiktok).toBe(false);
   });
 });

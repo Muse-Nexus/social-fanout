@@ -87,7 +87,7 @@ describe("tiktok photo and video boundaries", () => {
     connectionId: "conn_fixture",
     platform: "tiktok" as const,
     text: "Synthetic post",
-    mediaUrls,
+    mediaUrls, privacyLevel: "SELF_ONLY",
   });
   it.each([
     [[...media(36)], "at most 35 media URLs"],

@@ -49,7 +49,7 @@ The provider registry includes social destinations such as Bluesky, Discord, Fac
 
 ## Can socialfanout.com publish to TikTok?
 
-TikTok is approved and live for production publishing. Per-account availability still depends on the connected account's permissions and OAuth scopes.
+Public TikTok Direct Post is unavailable until TikTok approves it.
 
 ## Can socialfanout.com publish to Facebook, Instagram, or Threads?
 

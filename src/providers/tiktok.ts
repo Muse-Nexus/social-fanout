@@ -228,6 +228,18 @@ export function createTikTokProvider(
         );
       }
 
+      const publishMode = request.publishMode ?? "direct";
+      // The production app has not passed TikTok's public Direct Post audit.
+      if (publishMode === "direct" && !request.privacyLevel?.trim()) {
+        throw new Error("TikTok direct post requires an explicit privacyLevel. Select Only me.");
+      }
+      if (publishMode === "direct" && request.privacyLevel !== "SELF_ONLY") {
+        throw new Error("TikTok Direct Post is private-only until TikTok approves public posting. Select Only me.");
+      }
+      if (publishMode === "direct" && request.brandContentToggle) {
+        throw new Error("TikTok branded content requires Everyone or Friends visibility and is unavailable for private Direct Post.");
+      }
+
       const credentials = await options.resolveCredentials(
         request.connectionId,
       );
@@ -248,7 +260,6 @@ export function createTikTokProvider(
         );
       }
 
-      const publishMode = request.publishMode ?? "direct";
       if (
         publishMode === "draft" &&
         hasKnownScope(credentials.scope) &&
@@ -575,15 +586,7 @@ async function fetchUserInfo(
   return payload.data.user;
 }
 
-/**
- * Submit a TikTok Direct Post via the Content Posting API using the
- * FILE_UPLOAD source: we download the video from `videoUrl` and upload the
- * bytes straight to TikTok. Unlike PULL_FROM_URL this needs no per-domain URL
- * ownership verification, so customer media can live on any domain (sandbox or
- * production).
- *
- * Returns the publish_id, which is used by the caller to poll status.
- */
+/** TikTok pulls videos hosted on Social Fanout’s verified origin. */
 async function directPostFromUrl(input: {
   accessToken: string;
   videoUrl: string;
@@ -606,11 +609,11 @@ async function directPostFromUrl(input: {
     input.privacyLevel,
     creatorInfo.privacy_level_options,
   );
-  const media = await downloadVideoForUpload(
-    input.videoUrl,
-    input.mediaFetchImpl,
-  );
-  const plan = planUploadChunks(media.size);
+  const sourceUrl = new URL(input.videoUrl);
+  if (sourceUrl.username || sourceUrl.password) throw new Error("TikTok video URLs cannot include credentials.");
+  const hosted = sourceUrl.origin === "https://socialfanout.com";
+  const media = hosted ? undefined : await downloadVideoForUpload(input.videoUrl, input.mediaFetchImpl);
+  const plan = media ? planUploadChunks(media.size) : undefined;
   const body = {
     post_info: {
       title: input.title ?? "",
@@ -628,12 +631,12 @@ async function directPostFromUrl(input: {
       brand_organic_toggle: input.brandOrganicToggle ?? false,
       is_aigc: input.isAiGenerated ?? false,
     },
-    source_info: {
+    source_info: media && plan ? {
       source: "FILE_UPLOAD",
       video_size: media.size,
       chunk_size: plan.chunkSize,
       total_chunk_count: plan.totalChunks,
-    },
+    } : { source: "PULL_FROM_URL", video_url: sourceUrl.href },
   };
 
   const response = await input.fetchImpl(
@@ -653,17 +656,14 @@ async function directPostFromUrl(input: {
     .catch(() => ({}))) as TikTokDirectPostResponse;
   const publishId = stringValue(payload.data?.publish_id);
   const uploadUrl = stringValue(payload.data?.upload_url);
-  if (!response.ok || !publishId || !uploadUrl) {
+  if (!response.ok || (payload.error?.code && payload.error.code !== "ok") || !publishId || (!hosted && !uploadUrl)) {
     throw new Error(
       `TikTok direct post failed: ${response.status}${formatProviderError(payload.error)}`,
     );
   }
-  await uploadVideoChunks({
-    uploadUrl,
-    media,
-    plan,
-    fetchImpl: input.fetchImpl,
-  });
+  if (media && plan && uploadUrl) {
+    await uploadVideoChunks({ uploadUrl, media, plan, fetchImpl: input.fetchImpl });
+  }
   return publishId;
 }
 

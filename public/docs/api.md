@@ -332,8 +332,8 @@ an absolute `http://` or `https://` URL of at most 2,048 characters;
 otherwise the request is rejected with `400`. Send `link` on a
 single-destination body or on a `targets[]` object, exactly like `subject`.
 Only Pinterest uses it; other platforms ignore it, so put a URL in `text` for
-them. `link` is not yet accepted by the `strict-v1` contract or the MCP publish
-tool.
+them. The `strict-v1` contract and the MCP publish tool (`fanout_publish_post`)
+accept `link` too, for Pinterest only.
 
 Server-fetched media is limited to 512 MiB per file. Bluesky URL images have a
 2,000,000-byte limit per file. Downloads have a five-minute total deadline and a
@@ -467,7 +467,7 @@ The MCP server exposes agent-friendly tools for health, provider discovery, conn
 
 Public integrations should say: socialfanout.com publishes to connected and approved destinations. Availability depends on provider approval, OAuth scopes, account permissions, and upstream provider health.
 
-TikTok publishing, Facebook Page publishing, standalone Instagram Publishing,
+Public TikTok Direct Post is unavailable until TikTok approves it. Facebook Page publishing, standalone Instagram Publishing,
 and Threads publishing are approved and live for eligible accounts. Meta has approved and Published the
 dedicated Facebook Comments and Facebook Messenger apps. Both are available to
 eligible Page admins after separate per-Page authorization. Comments replies

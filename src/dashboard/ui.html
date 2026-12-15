@@ -2569,9 +2569,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title">
-                  TikTok publishing<span class="sandbox-badge"
-                    >Live</span
-                  >
+                  TikTok publishing
                 </div>
                 <div class="key-meta" id="publish-tiktok-media-summary">
                   Choose a connected account, review its privacy options, and
@@ -2592,8 +2590,8 @@
             </div>
             <div class="sandbox-note">
               <strong>Review before publishing.</strong>
-              Refresh account info to see the privacy and interaction settings
-              TikTok allows. Direct Post submits immediately; Send draft uploads
+              Public Direct Post is unavailable until TikTok approves it. Eligible private accounts can post with Only me visibility. Review the privacy and interaction settings
+              TikTok allows. Processing can take a few minutes before a post appears on your profile; Send draft uploads
               to TikTok Inbox/Activity so you can finish in the mobile app.
               <span id="publish-tiktok-draft-help">Draft uploads contain the video only:
                 add the caption, privacy, and disclosure settings in TikTok before posting.</span>
@@ -2657,6 +2655,7 @@
                 <label>Preview</label
                 ><video
                   id="publish-preview"
+                  preload="metadata"
                   controls
                   muted
                   playsinline
@@ -2758,7 +2757,7 @@
                     />
                     Promotes a brand, product, or service</label
                   >
-                  <label style="display: flex; gap: 8px; align-items: center"
+                  <label hidden style="display: flex; gap: 8px; align-items: center"
                     ><input
                       type="checkbox"
                       id="publish-brand-organic"
@@ -2767,7 +2766,7 @@
                     />
                     Your brand</label
                   >
-                  <label style="display: flex; gap: 8px; align-items: center"
+                  <label hidden style="display: flex; gap: 8px; align-items: center"
                     ><input
                       type="checkbox"
                       id="publish-brand-content"
@@ -2776,6 +2775,7 @@
                     />
                     Branded content</label
                   >
+                  <span id="publish-brand-label" aria-live="polite"></span>
                 </div>
               </div>
             </div>
@@ -2784,7 +2784,8 @@
               id="publish-consent"
               style="margin-top: 0"
             >
-              By posting, you agree to TikTok's Music Usage Confirmation.
+              By posting, you agree to TikTok's
+              <span id="publish-branded-notice" hidden><a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener noreferrer">Branded Content Policy</a> and </span><a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer">Music Usage Confirmation</a>.
             </div>
             <div class="form-row" style="justify-content: flex-end">
               <button
@@ -2814,7 +2815,7 @@
               </button>
               <button
                 class="btn btn-primary"
-                id="publish-submit"
+                id="publish-submit" disabled
                 onclick="publishReviewVideo('direct')"
               >
                 Publish video
@@ -7459,9 +7460,12 @@
           .join("");
         select.value = tiktokConnections.some((c) => c.id === previousId)
           ? previousId
-          : tiktokReviewMode && tiktokConnections.length === 1
+          : !preferredId && tiktokReviewMode && tiktokConnections.length === 1
             ? tiktokConnections[0].id
             : "";
+        // An inventory refresh for the same selection must preserve its choices and receipt.
+        if (!preferredId && select.value && lastTikTokCreatorInfoContext?.key === activeKey &&
+            lastTikTokCreatorInfoContext.connectionId === select.value) return;
         clearTikTokCreatorInfo("Refresh the selected TikTok account, then choose privacy and disclosure settings.");
         if (refresh && select.value) void loadTikTokCreatorInfo();
       }
@@ -12577,9 +12581,9 @@
       function renderTikTokCreatorInfo(info) {
         lastTikTokCreatorInfo = info;
         const privacy = document.getElementById("publish-privacy");
-        const options = info.privacy_level_options || [];
+        const options = (info.privacy_level_options || []).filter((option) => option === "SELF_ONLY");
         if (privacy) {
-          privacy.disabled = false;
+          privacy.disabled = options.length === 0;
           privacy.innerHTML =
             '<option value="">Select privacy</option>' +
             options
@@ -12619,7 +12623,9 @@
           result.textContent =
             "Connected: " +
             (account || "TikTok creator") +
-            ". Pick your privacy level and interaction settings, then publish." +
+            (options.length
+              ? ". Direct Post is private-only for now. Select Only me and choose interaction settings."
+              : ". TikTok did not offer Only me. Direct Post requires an eligible private TikTok account.") +
             maxDuration;
           result.className = "publish-result show ok";
         }
@@ -12673,9 +12679,13 @@
             const message = isTikTokTokenRefreshError(rawMessage)
               ? tiktokReconnectMessage(rawMessage)
               : rawMessage;
-            clearTikTokCreatorInfo(message, "error");
-            showPublishResult(message, "error");
+            clearTikTokCreatorInfo(message + " Try again later.", "error");
+            showPublishResult(message + " Try again later.", "error");
             toast(message, "error");
+            return;
+          }
+          if (!d.creatorInfo.creator_nickname?.trim() || !d.creatorInfo.privacy_level_options?.length) {
+            clearTikTokCreatorInfo("TikTok did not return an eligible creator and privacy choices. Try again later.", "error");
             return;
           }
           renderTikTokCreatorInfo(d.creatorInfo);
@@ -12701,20 +12711,26 @@
         const organic = document.getElementById("publish-brand-organic");
         const branded = document.getElementById("publish-brand-content");
         const privacy = document.getElementById("publish-privacy");
-        const consent = document.getElementById("publish-consent");
+        const notice = document.getElementById("publish-branded-notice");
+        const label = document.getElementById("publish-brand-label");
+        const publish = document.getElementById("publish-submit");
         const enabled = Boolean(commercial && commercial.checked);
-        if (organic) organic.disabled = !enabled;
-        if (branded) {
-          const privateVisibility = privacy && privacy.value === "SELF_ONLY";
-          branded.disabled = !enabled || privateVisibility;
-          if (branded.disabled) branded.checked = false;
-        }
-        if (consent) {
-          const brandedChecked = branded && branded.checked;
-          consent.textContent = brandedChecked
-            ? "By posting, you agree to TikTok's Branded Content Policy and Music Usage Confirmation."
-            : "By posting, you agree to TikTok's Music Usage Confirmation.";
-        }
+        organic.parentElement.hidden = !enabled;
+        branded.parentElement.hidden = !enabled;
+        organic.disabled = !enabled;
+        if (!enabled) organic.checked = false;
+        branded.disabled = true;
+        branded.checked = false;
+        notice.hidden = !branded.checked;
+        const needsBrand = enabled && !organic.checked;
+        const media = isTikTokPhotoMode() ? "photo" : "video";
+        const messages = [];
+        if (needsBrand) messages.push("Choose Your brand to label your own promotion.");
+        if (organic.checked) messages.push("Your " + media + " will be labeled Promotional content.");
+        if (enabled) messages.push("Paid partnerships are unavailable for private Direct Post.");
+        label.textContent = messages.join(" ");
+        publish.disabled = tikTokPublishPending || !lastTikTokCreatorInfo || privacy.value !== "SELF_ONLY" || needsBrand;
+        publish.title = needsBrand ? messages[0] : "";
       }
 
       function showPublishResult(message, type) {
@@ -12815,7 +12831,7 @@
       function openTikTokComposer(connection) {
         tiktokComposerOpen = true;
         setTikTokReviewVisibility();
-        syncTikTokComposerConnections(connection.id, false);
+        syncTikTokComposerConnections(connection.id);
         const selected = document.getElementById("publish-connection");
         if (!selected || selected.value !== connection.id) {
           toast("Choose an available TikTok connection before continuing", "error");
@@ -12840,7 +12856,7 @@
         document.getElementById("publishing-advanced-tools").open = true;
         document.getElementById("tiktok-review-card")?.scrollIntoView({ block: "start", behavior: "smooth" });
         document.getElementById("creator-info-submit")?.focus();
-        toast("Draft moved to TikTok options. Nothing sent; refresh account info and review before publishing.");
+        toast("Review the account and settings before publishing.");
       }
 
       let quickOwnedSelectedTargets=new Set();
@@ -13849,7 +13865,7 @@
         if (status === "SEND_TO_USER_INBOX")
           return "TikTok delivered the upload to the OAuth-connected account. Open that account in the TikTok mobile app, then check Inbox/Activity.";
         if (status === "PUBLISH_COMPLETE")
-          return "TikTok says the creator finished the post from the upload flow.";
+          return "TikTok confirmed publication with the selected privacy setting.";
         if (status === "FAILED")
           return (
             "TikTok failed after accepting the upload. Reason: " +
@@ -13858,6 +13874,17 @@
         if (status === "PROCESSING_UPLOAD")
           return "TikTok is still processing the uploaded media.";
         return "TikTok status: " + status;
+      }
+
+      function scheduleTikTokStatusCheck(receipt) {
+        const revision = tikTokStatusRequest;
+        if (receipt.polls >= 24) return;
+        window.setTimeout(() => {
+          if (lastTikTokPublish === receipt && tikTokStatusRequest === revision &&
+              activeKey === receipt.key && selectedTikTokComposerConnection()?.id === receipt.connectionId) {
+            void checkTikTokStatus();
+          }
+        }, 5000);
       }
 
       async function checkTikTokStatus() {
@@ -13891,6 +13918,10 @@
             showPublishResult(message, "error");
             toast(message, "error");
             return;
+          }
+          if (receipt.mode === "direct" && ["PROCESSING_DOWNLOAD", "PROCESSING_UPLOAD"].includes(d.status)) {
+            receipt.polls += 1;
+            scheduleTikTokStatusCheck(receipt);
           }
           const message = tiktokStatusMessage(d) + " Upload id: " + d.publishId;
           showPublishResult(message, d.status === "FAILED" ? "error" : "ok");
@@ -13983,7 +14014,7 @@
           toast("Refresh TikTok account info first", "error");
           return;
         }
-        if (publishMode === "direct" && (!privacyLevel || !lastTikTokCreatorInfo.privacy_level_options?.includes(privacyLevel))) {
+        if (publishMode === "direct" && (privacyLevel !== "SELF_ONLY" || !lastTikTokCreatorInfo.privacy_level_options?.includes(privacyLevel))) {
           toast("Select TikTok privacy before publishing", "error");
           return;
         }
@@ -13998,11 +14029,23 @@
         }
         if (
           publishMode === "direct" &&
-          brandContentToggle &&
-          privacyLevel === "SELF_ONLY"
+          brandContentToggle
         ) {
-          toast("Branded content cannot be posted as Only me", "error");
+          toast("Paid partnerships are unavailable for private Direct Post", "error");
           return;
+        }
+        if (publishMode === "direct" && !photos) {
+          const preview = document.getElementById("publish-preview");
+          const limit = lastTikTokCreatorInfo.max_video_post_duration_sec;
+          if (!Number.isFinite(limit) || limit <= 0) {
+            return toast("TikTok did not return the video duration limit. Refresh account info and try again.", "error");
+          }
+          if (preview.readyState < 1 || preview.currentSrc !== mediaUrls[0] || !Number.isFinite(preview.duration) || preview.duration <= 0) {
+            return toast("Wait for the selected video preview to load and its duration to be verified.", "error");
+          }
+          if (preview.duration > limit) {
+            return toast("This video exceeds the account’s " + limit + "-second limit. Choose a shorter video.", "error");
+          }
         }
         if (!confirmPlatformSlot("tiktok", showPublishResult)) {
           return;
@@ -14012,6 +14055,9 @@
         const isCurrent = () => activeKey === keyAtStart && selectedKeyRevision === revision &&
           selectedTikTokComposerConnection()?.id === connectionId;
         tikTokPublishPending = true;
+        lastTikTokPublish = null;
+        tikTokStatusRequest += 1;
+        document.getElementById("status-submit").style.display = "none";
         const publishButton = document.getElementById("publish-submit");
         const draftButton = document.getElementById("draft-submit");
         const activeButton =
@@ -14071,6 +14117,10 @@
             toast(message, "error");
             return;
           }
+          if (d.dryRun || d.provider === "dry-run") {
+            showPublishResult("Dry run complete. Nothing was sent to TikTok.", "ok");
+            return;
+          }
           const receipt =
             publishMode === "draft"
               ? "TikTok accepted the draft upload. It appears as a TikTok mobile app Inbox/Activity notification, not in the Drafts folder. Tap that notification to finish editing/posting. Job: " +
@@ -14081,7 +14131,7 @@
                 (d.jobId || "created") +
                 ". Publish id: " +
                 (d.providerPostId || "pending");
-          lastTikTokPublish = { key: keyAtStart, connectionId, publishId: d.providerPostId };
+          lastTikTokPublish = { key: keyAtStart, connectionId, publishId: d.providerPostId, mode: publishMode, polls: 0 };
           document.getElementById("status-submit").style.display =
             d.providerPostId ? "inline-flex" : "none";
           showPublishResult(receipt, "ok");
@@ -14090,6 +14140,7 @@
               ? "Check TikTok Inbox/Activity"
               : "TikTok post queued",
           );
+          if (publishMode === "direct" && d.providerPostId) scheduleTikTokStatusCheck(lastTikTokPublish);
           loadStats();
           loadPosts();
         } catch (e) {
@@ -14099,7 +14150,7 @@
           toast(message, "error");
         } finally {
           tikTokPublishPending = false;
-          publishButton.disabled = false;
+          updateTikTokCommercialControls();
           draftButton.disabled = false;
           publishButton.textContent = isTikTokPhotoMode() ? "Publish photos" : "Publish video";
           draftButton.textContent = "Send draft";

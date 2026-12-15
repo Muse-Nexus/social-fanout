@@ -59,6 +59,21 @@ describe("TikTok native publish", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
+  it.each([true, false])("uses verified-host pull and never falls back after provider rejection (accepted=%s)", async (accepted) => {
+    const fetchImpl = makeFetch([
+      { body: { data: { privacy_level_options: ["SELF_ONLY"] } } },
+      { body: accepted ? { data: { publish_id: "pull-video" } } : { error: { code: "url_ownership_unverified" } } },
+    ]);
+    const provider = createTikTokProvider({ fetchImpl, resolveCredentials: async () => ({ accessToken: "test" }) });
+    const url = "https://socialfanout.com/assets/clip.mp4";
+    const result = provider.publishPost({ accountId: "tt", connectionId: "fixture", platform: "tiktok",
+      text: "Caption", mediaUrls: [url], privacyLevel: "SELF_ONLY" });
+    if (accepted) await expect(result).resolves.toMatchObject({ status: "queued", providerPostId: "pull-video" });
+    else await expect(result).rejects.toThrow("url_ownership_unverified");
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(JSON.parse(String(callAt(fetchImpl, 1)[1].body)).source_info).toEqual({ source: "PULL_FROM_URL", video_url: url });
+  });
+
   it.each(["hello tiktok", "😀".repeat(1100)])("submits a Direct Post with the exact allowed caption via FILE_UPLOAD", async (caption) => {
     const fetchImpl = makeFetch([
       // 0: creator_info
@@ -98,7 +113,7 @@ describe("TikTok native publish", () => {
       text: caption,
       mediaUrls: ["https://cdn.example.com/v.mp4"],
       connectionId: "conn-1",
-      privacyLevel: "PUBLIC_TO_EVERYONE",
+      privacyLevel: "SELF_ONLY",
       allowComment: true,
       allowDuet: true,
       allowStitch: true,
@@ -136,7 +151,7 @@ describe("TikTok native publish", () => {
       total_chunk_count: 1,
     });
     expect(body.post_info.title).toBe(caption);
-    expect(body.post_info.privacy_level).toBe("PUBLIC_TO_EVERYONE");
+    expect(body.post_info.privacy_level).toBe("SELF_ONLY");
     expect(body.post_info.disable_comment).toBe(false);
     expect(body.post_info.disable_duet).toBe(false);
     expect(body.post_info.disable_stitch).toBe(true);
@@ -152,6 +167,22 @@ describe("TikTok native publish", () => {
     expect(putHeaders["Content-Range"]).toBe("bytes 0-1023/1024");
     expect(putHeaders["Content-Type"]).toBe("video/mp4");
   });
+
+  it.each(["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR"])(
+    "rejects unaudited Direct Post visibility %s before contacting TikTok",
+    async (privacyLevel) => {
+      const fetchImpl = makeFetch([]);
+      const resolveCredentials = vi.fn(async () => ({ accessToken: "tok" }));
+      const provider = createTikTokProvider({ fetchImpl, resolveCredentials, photoUrlSigner: url => url });
+      for (const mediaUrls of [["https://socialfanout.com/sample.mp4"], ["https://socialfanout.com/sample.jpg"]]) {
+        await expect(provider.publishPost({
+          accountId: "tt", connectionId: "c", platform: "tiktok", text: "caption", mediaUrls, privacyLevel,
+        })).rejects.toThrow("private-only");
+      }
+      expect(fetchImpl).not.toHaveBeenCalled();
+      expect(resolveCredentials).not.toHaveBeenCalled();
+    },
+  );
 
   it("honors an explicit self-only privacy choice", async () => {
     const fetchImpl = makeFetch([
@@ -206,8 +237,7 @@ describe("TikTok native publish", () => {
       accountId: "tt-acct", platform: "tiktok", text: "Synthetic",
       mediaUrls: ["https://cdn.example.com/v.mp4"], connectionId: "conn-1", privacyLevel,
     })).rejects.toThrow("requires an explicit privacyLevel");
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
-    expect(callAt(fetchImpl, 0)[0]).toBe("https://open.tiktokapis.com/v2/post/publish/creator_info/query/");
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it("uploads videos to TikTok drafts via the inbox endpoint using FILE_UPLOAD", async () => {
@@ -429,6 +459,7 @@ describe("TikTok native publish", () => {
         text: "x",
         mediaUrls: ["https://cdn.example.com/v.mp4"],
         connectionId: "conn-1",
+        privacyLevel: "SELF_ONLY",
       }),
     ).rejects.toThrow(/accessToken/);
   });
@@ -563,7 +594,7 @@ describe("TikTok photo posts", () => {
       platform: "tiktok",
       text: "Four shirts, one sale.",
       mediaUrls: images,
-      privacyLevel: "PUBLIC_TO_EVERYONE",
+      privacyLevel: "SELF_ONLY",
     });
     expect(result).toEqual({ ok: true, provider: "tiktok", providerPostId: "p_pub_url~photo", status: "queued" });
     expect(fetchImpl).toHaveBeenCalledTimes(2);
@@ -575,7 +606,7 @@ describe("TikTok photo posts", () => {
       post_mode: "DIRECT_POST",
       post_info: {
         description: "Four shirts, one sale.",
-        privacy_level: "PUBLIC_TO_EVERYONE",
+        privacy_level: "SELF_ONLY",
         disable_comment: true,
         auto_add_music: true,
       },
@@ -595,7 +626,7 @@ describe("TikTok photo posts", () => {
     await expect(
       provider.publishPost({ accountId: "tt", connectionId: "conn-1", platform: "tiktok", text: "x", mediaUrls: images }),
     ).rejects.toThrow("explicit privacyLevel");
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it("sends photos to the TikTok inbox as MEDIA_UPLOAD in draft mode", async () => {

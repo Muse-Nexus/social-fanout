@@ -179,9 +179,7 @@ const DEFAULT_READINESS: Partial<Record<ProviderId, ProviderReadinessStatus>> =
     // Standard Tier remains pending for unrestricted customer Page access.
     linkedin: "production",
     "linkedin-pages": "limited",
-    // TikTok approved for production publishing (2026-06-24) — defaults to
-    // "production" now. (A TIKTOK_READINESS env override, if set to "sandbox"
-    // in deploy config, still wins — clear/flip it to go fully live.)
+    tiktok: "limited",
   };
 
 const DEFAULT_NOTES: Partial<Record<ProviderId, string>> = {
@@ -201,6 +199,7 @@ const DEFAULT_NOTES: Partial<Record<ProviderId, string>> = {
     "Meta approved Threads publishing for production on 2026-08-28, including threads_basic and threads_content_publish. Text and image publishing plus token renewal are live; availability still depends on the connected account, its granted scopes, and upstream API health.",
   pinterest:
     "Pinterest publishing is available with Standard access. Each Pin needs one image and a public Board you choose; it can also carry a title and a destination link. Pins publish immediately; scheduling is not available. Pinterest requires boards:read, boards:write, pins:read, and pins:write for creating Pins; Social Fanout never calls a Board mutation endpoint.",
+  tiktok: "Public TikTok Direct Post is unavailable until TikTok approves it.",
   tiktok_comments:
     "TikTok Comments is unavailable for production use. Its separate app requires provider approval, an eligible account grant, and native comment/reply verification before activation. TikTok Business Messaging is not included.",
   youtube:
@@ -217,6 +216,11 @@ const DEFAULT_BLOCKERS: Partial<Record<ProviderId, ProviderReadinessBlocker>> = 
     label: "Waiting on TikTok",
     nextStep:
       "TikTok must approve the developer profile and dedicated app before an eligible account grant and native comment/reply verification can finish.",
+  },
+  tiktok: {
+    owner: "provider",
+    label: "TikTok public Direct Post",
+    nextStep: "TikTok approval is required for public Direct Post.",
   },
   youtube: {
     owner: "mixed",
@@ -276,7 +280,9 @@ export function resolveProviderReadiness(
   descriptor: ProviderDescriptor,
   options: ResolveReadinessOptions = {},
 ): ProviderReadiness {
-  const note = options.notes?.[descriptor.id] ?? DEFAULT_NOTES[descriptor.id];
+  const note = descriptor.id === "tiktok"
+    ? DEFAULT_NOTES.tiktok
+    : options.notes?.[descriptor.id] ?? DEFAULT_NOTES[descriptor.id];
   if (!descriptor.configured) {
     const status = "unconfigured" as const;
     return {
@@ -289,7 +295,8 @@ export function resolveProviderReadiness(
   }
   const override = options.overrides?.[descriptor.id];
   const status: ProviderReadinessStatus =
-    override ?? DEFAULT_READINESS[descriptor.id] ?? "production";
+    descriptor.id === "tiktok" && override === "production" ? "limited" :
+      override ?? DEFAULT_READINESS[descriptor.id] ?? "production";
   const blocker = resolveReadinessBlocker(descriptor, status);
   return {
     status,

@@ -12,7 +12,7 @@ const contrast = (a:string,b:string) => { const x=luminance(a),y=luminance(b); r
 describe('Inked app presentation safety',()=>{
   it('pins the independently reviewed setup and multi-target dashboard script',()=>{
     const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(x=>x[1]).filter(x=>x.trim()).join('\n');
-    expect(createHash('sha256').update(scripts).digest('hex')).toBe('f9551a25d126c42c1b0ecd302ee4ac626e72cf086e497c0b511c43249fc4a7e5');
+    expect(createHash('sha256').update(scripts).digest('hex')).toBe('4df423ccb8ee6d7a4c0721d40211af7c8a673efda4a1b0ee5c4b1b75390dadfb');
   });
   it('keeps Inked color and typography scoped to the authenticated workspace',()=>{
     for (const color of ['#000000','#DFDEDC','#464545','#00ACAC','#A6A7A2']) expect(css).toContain(color);

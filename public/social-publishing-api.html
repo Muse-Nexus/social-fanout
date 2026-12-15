@@ -125,7 +125,7 @@
             "name": "Which destinations are available?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Publishing availability is shown separately from comments and messages. X, LinkedIn member profiles, TikTok, Facebook Pages, Instagram, Threads, Pinterest, Bluesky, Reddit, and Discord are available publishing destinations with the limits named below. Email publishing is unavailable on Social Fanout. Instagram Publishing is approved for eligible Professional accounts through Business Login. Threads text and image publishing is approved for eligible connected accounts. LinkedIn member publishing is available for eligible connected profiles, with periodic reconnect when LinkedIn does not issue refresh access. LinkedIn Page publishing works for Pages administered by the connected member under Development Tier, and refreshable Page connections renew on publish; Standard Tier review is pending for unrestricted customer Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it. Pinterest publishing is available for image Pins to a public Board you choose, with an optional title and destination link; Pins publish immediately and scheduling is not available. YouTube is limited pending required Google/YouTube reviews and publishing verification."
+              "text": "Publishing availability is shown separately from comments and messages. X, LinkedIn member profiles, Facebook Pages, Instagram, Threads, Pinterest, Bluesky, Reddit, and Discord are available publishing destinations with the limits named below. Public TikTok Direct Post is unavailable until TikTok approves it. Email publishing is unavailable on Social Fanout. Instagram Publishing is approved for eligible Professional accounts through Business Login. Threads text and image publishing is approved for eligible connected accounts. LinkedIn member publishing is available for eligible connected profiles, with periodic reconnect when LinkedIn does not issue refresh access. LinkedIn Page publishing works for Pages administered by the connected member under Development Tier, and refreshable Page connections renew on publish; Standard Tier review is pending for unrestricted customer Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it. Pinterest publishing is available for image Pins to a public Board you choose, with an optional title and destination link; Pins publish immediately and scheduling is not available. YouTube is limited pending required Google/YouTube reviews and publishing verification."
             }
           },
           {
@@ -1400,8 +1400,8 @@ curl https://socialfanout.com/v1/publish \
                 </tr>
                 <tr>
                   <td>TikTok</td>
-                  <td><span class="status available">Available</span></td>
-                  <td>Content Posting is approved; comments are a separate review lane.</td>
+                  <td><span class="status limited">Public Direct Post unavailable</span></td>
+                  <td>TikTok approval is required.</td>
                 </tr>
                 <tr>
                   <td>Facebook Pages</td>

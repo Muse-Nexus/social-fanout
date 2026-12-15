@@ -114,7 +114,7 @@ Publishing is reported separately from comments, replies, and messages.
 | X | Available | 100 text-only X posts per API key monthly; link-bearing posts use prepaid Link Packs. |
 | LinkedIn members | Available | LinkedIn member publishing is available for eligible connected profiles, with periodic reconnect when LinkedIn does not issue refresh access. |
 | LinkedIn Pages | Administered Pages | LinkedIn Page publishing works for Pages administered by the connected member under Development Tier, and refreshable Page connections renew on publish; Standard Tier review is pending for unrestricted customer Page access. LinkedIn uses the dashboard, REST API, or local MCP; the current ChatGPT Action excludes it. |
-| TikTok | Available | Content Posting is approved; comments are a separate review lane. |
+| TikTok | Public Direct Post unavailable | TikTok approval is required. |
 | Facebook Pages | Available | Page publishing is approved; comments and messages are separate scopes. |
 | Bluesky | Available | Native publishing through a connected account. |
 | Reddit | Available | Bounded by the authorized account and target community. |

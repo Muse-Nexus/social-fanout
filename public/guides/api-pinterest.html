@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post to Pinterest from the API | Social Fanout</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    />
+    <meta name="description" content="How to post to Pinterest from the REST API with Social Fanout: connect once, run a dry run, then publish and check the receipt." />
+    <meta name="robots" content="index,follow,max-snippet:-1" />
+    <link rel="canonical" href="https://socialfanout.com/guides/api-pinterest" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+    <meta name="theme-color" content="#18201f" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta property="og:title" content="Post to Pinterest from the API" />
+    <meta property="og:description" content="How to post to Pinterest from the REST API with Social Fanout: connect once, run a dry run, then publish and check the receipt." />
+    <meta property="og:url" content="https://socialfanout.com/guides/api-pinterest" />
+    <meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/trust-pages.css" />
+    <link rel="stylesheet" href="/guides.css" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/brand-identity.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Post to Pinterest from the API","description":"How to post to Pinterest from the REST API with Social Fanout: connect once, run a dry run, then publish and check the receipt.","step":[{"@type":"HowToStep","position":1,"name":"Connect your Pinterest account"},{"@type":"HowToStep","position":2,"name":"Send a dry run"},{"@type":"HowToStep","position":3,"name":"Send it live"},{"@type":"HowToStep","position":4,"name":"Check the job before you retry"}]}</script>
+  </head>
+  <body class="trust-page guide-page">
+    <nav class="trust-nav" aria-label="Primary navigation">
+      <a class="trust-brand sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a>
+      <div class="nav-links">
+        <a href="/quickstart">Docs</a>
+        <a href="/guides/">Guides</a>
+        <a href="/agents">Agents</a>
+        <a href="/faq">FAQ</a>
+        <a href="/status">Status</a>
+      </div>
+    </nav>
+
+    <main class="trust-main">
+      <p class="trust-eyebrow">Guide · REST API · Pinterest</p>
+      <h1>Post to Pinterest from the API</h1>
+      <p class="trust-lede">One HTTPS request posts to Pinterest from a script, a server or an agent that can run a command. Social Fanout holds the Pinterest sign-in; your code holds one API key.</p>
+      <p class="trust-updated">Last reviewed: December 9, 2026</p>
+      <section class="trust-section">
+        <h2>1. Connect your Pinterest account</h2>
+        <p>Create a key in the <a href="/dashboard/setup">Social Fanout dashboard</a>. Under that key, choose Pinterest and finish its sign-in and permission screens.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>2. Send a dry run</h2>
+        <p>A Pin needs a Board. Find the connection ID with <code>GET /v1/connections</code>, then list its Boards with <code>GET /v1/connections/CONNECTION_ID/targets</code> and use one Board ID as <code>pageId</code>.</p><pre><code>curl https://socialfanout.com/v1/publish \
+          -H "x-api-key: $SOCIALFANOUT_API_KEY" \
+          -H "content-type: application/json" \
+          -d '{"accountId":"CONNECTION_ID","platform":"pinterest","pageId":"BOARD_ID","subject":"Pin title","text":"Pin description","mediaUrls":["https://example.com/pin.jpg"],"link":"https://example.com/post","dryRun":true}'</code></pre>
+        <p>A dry run checks the account and your plan without contacting Pinterest and without using any of your allowance.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>3. Send it live</h2>
+        <p>Send the same request with <code>"dryRun": false</code>. The response is one publishing job with its status and job ID.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>4. Check the job before you retry</h2>
+        <pre><code>curl https://socialfanout.com/v1/jobs/JOB_ID -H "x-api-key: $SOCIALFANOUT_API_KEY"</code></pre>
+        <p>An accepted request is not proof that the post is visible. A timeout does not prove that nothing was posted. Read the job, or look at Pinterest, before sending again.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>What Pinterest accepts</h2>
+        <p>One image URL, or one MP4, M4V or MOV video URL, saved to a public Board you choose. The title goes in <code>subject</code> (up to 100 characters) and the description in <code>text</code>.</p>
+        <ul>
+          <li>Pins publish immediately. Pinterest posts cannot be scheduled.</li>
+          <li>The optional <code>link</code> sets where the Pin sends people. It must be an absolute http or https URL of at most 2,048 characters.</li>
+          <li>Pinterest publishing is available with Standard access.</li>
+        </ul>
+        <p>A dry run checks the account, the routing and your plan. It does not check your media against Pinterest's rules, so a post can still be refused when it goes live. Whether a post goes out still depends on Pinterest's own rules, your account's permissions and the network being up.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>Good to know</h2>
+        <ul>
+          <li>This guide sends to one destination per request. The other API guides show how to send one post to several networks at once.</li>
+        </ul>
+      </section>
+
+      <section class="trust-section">
+        <h2>What it costs</h2>
+        <p>Social Fanout has a 7-day trial with full access and no card. After that, Builder is $5.99 a month and covers publishing. Dry runs never use your allowance. See <a href="/#pricing">pricing</a>.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>Related guides</h2>
+        <ul>
+
+          <li><a href="/guides/api-bluesky">Post to Bluesky from the API</a></li>
+          <li><a href="/guides/api-threads">Post to Threads from the API</a></li>
+          <li><a href="/guides/api-facebook-pages">Post to Facebook Pages from the API</a></li>
+          <li><a href="/guides/api-discord">Post to Discord from the API</a></li>
+          <li><a href="/guides/api-linkedin">Post to LinkedIn from the API</a></li>
+          <li><a href="/guides/api-instagram">Post to Instagram from the API</a></li>
+          <li><a href="/guides/api-tiktok">Post to TikTok from the API</a></li>
+          <li><a href="/guides/api-x">Post to X from the API</a></li>
+          <li><a href="/guides/">All guides</a></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="trust-footer">
+      <span>© 2026 Social Fanout · A Muse Nexus product</span>
+      <div class="trust-footer-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/status">Status</a>
+        <a href="/changelog">Changelog</a>
+        <a href="mailto:hello@socialfanout.com">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post to LinkedIn from n8n | Social Fanout</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; script-src 'self'; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    />
+    <meta name="description" content="How to post to LinkedIn from n8n with Social Fanout: connect once, run a dry run, then publish and check the receipt." />
+    <meta name="robots" content="index,follow,max-snippet:-1" />
+    <link rel="canonical" href="https://socialfanout.com/guides/n8n-linkedin" />
+    <link rel="icon" href="/favicon.svg?v=relay-20261102" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
+    <meta name="theme-color" content="#18201f" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="socialfanout.com" />
+    <meta property="og:title" content="Post to LinkedIn from n8n" />
+    <meta property="og:description" content="How to post to LinkedIn from n8n with Social Fanout: connect once, run a dry run, then publish and check the receipt." />
+    <meta property="og:url" content="https://socialfanout.com/guides/n8n-linkedin" />
+    <meta property="og:image" content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102" />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/trust-pages.css" />
+    <link rel="stylesheet" href="/guides.css" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/brand-identity.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Post to LinkedIn from n8n","description":"How to post to LinkedIn from n8n with Social Fanout: connect once, run a dry run, then publish and check the receipt.","step":[{"@type":"HowToStep","position":1,"name":"Connect your LinkedIn member profile"},{"@type":"HowToStep","position":2,"name":"Import the workflow"},{"@type":"HowToStep","position":3,"name":"Add your key as a credential"},{"@type":"HowToStep","position":4,"name":"Point it at LinkedIn and run a dry run"},{"@type":"HowToStep","position":5,"name":"Go live and read each result"}]}</script>
+  </head>
+  <body class="trust-page guide-page">
+    <nav class="trust-nav" aria-label="Primary navigation">
+      <a class="trust-brand sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a>
+      <div class="nav-links">
+        <a href="/quickstart">Docs</a>
+        <a href="/guides/">Guides</a>
+        <a href="/agents">Agents</a>
+        <a href="/faq">FAQ</a>
+        <a href="/status">Status</a>
+      </div>
+    </nav>
+
+    <main class="trust-main">
+      <p class="trust-eyebrow">Guide · n8n · LinkedIn</p>
+      <h1>Post to LinkedIn from n8n</h1>
+      <p class="trust-lede">One HTTP Request node in n8n can post to LinkedIn through Social Fanout. You do not build a LinkedIn credential in n8n; the node carries one Social Fanout key and the post.</p>
+      <p class="trust-updated">Last reviewed: December 9, 2026</p>
+      <section class="trust-section">
+        <h2>1. Connect your LinkedIn member profile</h2>
+        <p>Create a key in the <a href="/dashboard/setup">Social Fanout dashboard</a>. Under that key, choose LinkedIn and finish its sign-in and permission screens.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>2. Import the workflow</h2>
+        <p>The <a href="https://github.com/Muse-Nexus/socialfanout-agent-kit/tree/main/n8n">Social Fanout agent kit</a> has three n8n workflows: a manual starter, an RSS feed to social, and a rotating queue of evergreen posts. Import one into n8n. Each ends in a single HTTP Request node.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>3. Add your key as a credential</h2>
+        <p>Open the HTTP Request node and create a <strong>Header Auth</strong> credential with the name <code>x-api-key</code> and your Social Fanout key as the value. The key stays in n8n's credential store, not in the workflow file.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>4. Point it at LinkedIn and run a dry run</h2>
+        <p>Set the targets to <code>["linkedin"]</code>. The workflows ship with <code>dryRun</code> set to true, so the first run sends this and posts nothing:</p>
+        <pre><code>POST https://socialfanout.com/v1/publish
+        { "text": "Shipped a small fix today. Notes: https://example.com/notes", "targets": ["linkedin"], "dryRun": true }</code></pre>
+        <p>A dry run checks the account and your plan without contacting LinkedIn and without using any of your allowance.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>5. Go live and read each result</h2>
+        <p>Set <code>dryRun</code> to false. The response has one result per target and a summary. The top-level <code>ok</code> is true only when every target succeeded, so branch on each result, not on the HTTP status alone.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>What LinkedIn accepts</h2>
+        <p>Text, up to 20 public HTTPS image URLs in post order, or one public HTTPS MP4 URL (75 KB to 500 MB). Video cannot be mixed with other media.</p>
+        <ul>
+          <li>LinkedIn member publishing is available for eligible connected profiles. Expect to reconnect from time to time when LinkedIn does not issue refresh access.</li>
+          <li>LinkedIn Page publishing is limited: it works for Pages administered by the connected member while broader Page access is under review.</li>
+          <li>LinkedIn processes a video before the post is created, which can take several minutes. Keep the receipt when the outcome is unclear.</li>
+        </ul>
+        <p>A dry run checks the account, the routing and your plan. It does not check your media against LinkedIn's rules, so a post can still be refused when it goes live. Whether a post goes out still depends on LinkedIn's own rules, your account's permissions and the network being up.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>Good to know</h2>
+        <ul>
+          <li>Add more names to targets to post the same text to several networks in one request, up to 20.</li>
+          <li>If one target fails, resend only that target. Resending the whole request posts again to the targets that already succeeded.</li>
+          <li>The RSS workflow was run on n8n 2.50.8 with a scheduled trigger: one new feed item produced exactly one request.</li>
+        </ul>
+      </section>
+
+      <section class="trust-section">
+        <h2>What it costs</h2>
+        <p>Social Fanout has a 7-day trial with full access and no card. After that, Builder is $5.99 a month and covers publishing. Dry runs never use your allowance. See <a href="/#pricing">pricing</a>.</p>
+      </section>
+
+      <section class="trust-section">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="/guides/api-linkedin">Post to LinkedIn from the API</a></li>
+          <li><a href="/guides/n8n-bluesky">Post to Bluesky from n8n</a></li>
+          <li><a href="/guides/n8n-threads">Post to Threads from n8n</a></li>
+          <li><a href="/guides/n8n-facebook-pages">Post to Facebook Pages from n8n</a></li>
+          <li><a href="/guides/n8n-discord">Post to Discord from n8n</a></li>
+          <li><a href="/guides/n8n-x">Post to X from n8n</a></li>
+          <li><a href="/guides/">All guides</a></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="trust-footer">
+      <span>© 2026 Social Fanout · A Muse Nexus product</span>
+      <div class="trust-footer-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/status">Status</a>
+        <a href="/changelog">Changelog</a>
+        <a href="mailto:hello@socialfanout.com">Contact</a>
+      </div>
+    </footer>
+  </body>
+</html>

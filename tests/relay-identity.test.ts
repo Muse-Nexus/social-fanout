@@ -14,7 +14,7 @@ const pins: Record<string, string[]> = {
   ],
   "public/connectors.html": [],
   "public/faq.html": [
-    "fd77319563e42bbdbc61fbc64722b724d630567bb58ce4b80dddfa3839a4362b"
+    "9aed2cf5940c1f224b4ebbe38c37370b1fd0f90eab8ea1333632bf9317580835"
   ],
   "public/index.html": [
     "b0ba3db00839caf6fec0b3204b439fab4156b319b9cd3f1ab34f9cdaec4df5e5",
@@ -61,7 +61,7 @@ const pins: Record<string, string[]> = {
   ],
   "public/social-publishing-api.html": [
     "ef9c93cefa4dd8ad4b04fe87662825f89bb8cac856dfe07096dc20d5214e0bf9",
-    "6a31de3711e65d434cd57db2fc6da5ff65cbdd5cc1a3ed6ce5921d6379026bbe",
+    "4a8777a3b14fd1b74345b2a2a9edc35f566da706acdcbee40f693aedff5d242b",
     "2e29c37e7a11afc10e7fa3e9d667368999b5b1f9011779df7dabac5be778be71"
   ],
   "public/status.html": [],
@@ -69,7 +69,7 @@ const pins: Record<string, string[]> = {
     "a1f5379bd66c8b65ee16e1d8a8add8456f5df9241e33dd4b872935493a2e58b0"
   ],
   "src/dashboard/ui.html": [
-    "f9551a25d126c42c1b0ecd302ee4ac626e72cf086e497c0b511c43249fc4a7e5"
+    "4df423ccb8ee6d7a4c0721d40211af7c8a673efda4a1b0ee5c4b1b75390dadfb"
   ]
 };
 const asset = read('public/assets/social-fanout-identity.svg');

@@ -302,7 +302,7 @@ For the client safety checklist, see [Social Fanout for AI agents](/docs/agents.
 - Paid checkout upgrades the exact customer-owned key selected before
   payment. The signed Stripe webhook completes that upgrade even if the
   browser never returns.
-- TikTok publishing, Facebook Page publishing, standalone Instagram
+- Public TikTok Direct Post is unavailable until TikTok approves it. Facebook Page publishing, standalone Instagram
   Publishing, and Threads publishing are approved and live for eligible
   accounts. Facebook Page
   Comments and Messenger are independently approved, Published, and available
