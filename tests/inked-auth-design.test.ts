@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-const baselines = {"login": ["9fa6f8c90bed8176d51fb9b257a54d14978022292b8bade9eb407255dee7846c"], "signup": ["bcdaa13f501977763074a0fb91af1e940bb87324468bd043b63f85098680234b", "9e91ea686d238a53aed109cb02e2b2db819283b2e828d1eae2373b3d66a6f90b"]} as const;
+const baselines = {"login": ["d1e9ea82d8ddfa8960812240acb09de17823978a070badebe4d103c5c5a73ca4"], "signup": ["bcdaa13f501977763074a0fb91af1e940bb87324468bd043b63f85098680234b", "9e91ea686d238a53aed109cb02e2b2db819283b2e828d1eae2373b3d66a6f90b"]} as const;
 const css = readFileSync("public/inked-auth.css", "utf8");
 function contrast(a: string,b: string) {
  const l=(h:string)=>h.slice(1).match(/../g)!.map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);

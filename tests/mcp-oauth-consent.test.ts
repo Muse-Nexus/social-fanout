@@ -363,6 +363,19 @@ describe("server-owned MCP OAuth consent", () => {
     expect(fixture.activeGrant()).toBeUndefined();
   });
 
+  it("lists a key created through the store as ready for the approval step", async () => {
+    // The consent page creates a new account's first key and then reads the
+    // keys again; that only works if a fresh key is selection-ready at once.
+    const store = createMemoryApiKeyStore();
+    const fixture = await setup({ apiKeyStore: { list: store.list, getOwnedRecord: store.getOwnedRecord } });
+    const before = await getDetails(fixture.app).expect(200);
+    expect(before.body.keys).toEqual([]);
+    const created = await store.create("Default", "user-1");
+    const after = await getDetails(fixture.app).expect(200);
+    expect(after.body.keys).toMatchObject([{ id: created.id, name: "Default" }]);
+    expect(JSON.stringify(after.body)).not.toContain(created.key);
+  });
+
   it("keeps approval and client discovery on the server-owned API", () => {
     const consent = readFileSync(
       join(process.cwd(), "public/oauth/consent.html"),
@@ -373,6 +386,20 @@ describe("server-owned MCP OAuth consent", () => {
     expect(consent).toContain("/oauth/consent/details");
     expect(consent).toContain("/oauth/consent/decision");
     expect(consent).toContain('input.name = "api-key"');
+    // A new account arriving from an assistant has no key yet: the page creates
+    // the first one through the signed-in key endpoint, never shows its value,
+    // and selects it when it is the only key.
+    expect(consent).toContain('fetch("/dashboard/api/api-keys"');
+    expect(consent).toContain("if (!musa && availableKeys.length === 0)");
+    expect(consent).toContain("if (availableKeys.length === 1)");
+    expect(consent).not.toMatch(/createResponse\.json|created\.key/);
+    // First visit opens on account creation; an expired session opens on sign-in.
+    expect(consent).toContain('accessToken ? "" : "mode=signup&"');
+    expect(consent).not.toContain("Select one API key");
+    expect(consent).not.toContain("<strong>Callback</strong>");
+    expect(consent).toContain("--accent: #00ACAC;");
+    expect(login).toContain('target.pathname === "/oauth/consent"');
+    expect(login).toContain("to finish connecting your assistant");
     expect(consent).not.toContain("getAuthorizationDetails(");
     expect(consent).not.toContain("approveAuthorization(");
     expect(consent).not.toContain("denyAuthorization(");

@@ -548,6 +548,14 @@
         if (offer && MODE === "login") document.getElementById("footer-link").textContent = SIGNUP_LABEL;
       }
 
+      // Someone sent here by an assistant's connection request should see why.
+      if (MODE !== "recovery" && target.pathname === "/oauth/consent") {
+        document.getElementById("card-tagline").textContent =
+          MODE === "signup"
+            ? "Create your Social Fanout account to finish connecting your assistant. Your 7-day trial needs no card."
+            : "Sign in to Social Fanout to finish connecting your assistant.";
+      }
+
       if (!SUPABASE_URL || !SUPABASE_ANON) {
         disableAuth(
           "Login is not configured yet. SUPABASE_URL and SUPABASE_ANON_KEY must be set on the server.",

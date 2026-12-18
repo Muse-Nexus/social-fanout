@@ -8,12 +8,12 @@
     <style>
       :root {
         color-scheme: dark;
-        --bg: #0a0b0f;
-        --card: #14171c;
-        --line: #30353d;
-        --text: #f5f3ee;
-        --muted: #aeb4bd;
-        --accent: #ff6f61;
+        --bg: #000000;
+        --card: #141414;
+        --line: #464545;
+        --text: #DFDEDC;
+        --muted: #A6A7A2;
+        --accent: #00ACAC;
       }
       * { box-sizing: border-box; }
       body {
@@ -86,14 +86,13 @@
       <div class="brand sf-brand sf-brand--reverse" role="img" aria-label="Social Fanout"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></div>
       <h1>Connect <span id="client-name">this assistant</span>?</h1>
       <p id="access-intro">
-        This grants the assistant access to Social Fanout as your signed-in
-        account. It does not connect a social network or publish anything by
-        itself.
+        This lets the assistant use Social Fanout as your signed-in account.
+        It does not connect a social network or publish anything by itself.
       </p>
       <div class="client">
-        <p><strong>Client</strong><br /><span id="client-detail">Loading…</span></p>
-        <p><strong>Callback</strong><br /><span id="redirect-uri">Loading…</span></p>
-        <p><strong>Identity permissions</strong></p>
+        <p><strong>Requested by</strong><br /><span id="client-detail">Loading…</span></p>
+        <p><strong>After you choose, you go back to</strong><br /><span id="redirect-uri">Loading…</span></p>
+        <p><strong>What it learns about you</strong></p>
         <ul id="scopes"><li>Loading…</li></ul>
       </div>
       <p id="access-capabilities">If you allow access, the assistant can use the selected Social Fanout key to:</p>
@@ -104,8 +103,8 @@
         <li>publish, schedule, or cancel only through clearly labeled write tools.</li>
       </ul>
       <fieldset id="key-section">
-        <legend id="key-legend">Select one API key</legend>
-        <p id="key-help">Loading your active keys…</p>
+        <legend id="key-legend">Key this assistant will use</legend>
+        <p id="key-help">Loading your keys…</p>
         <div id="keys"></div>
       </fieldset>
       <p id="publish-review">
@@ -166,12 +165,14 @@
         tokenPayload.exp * 1000 <= Date.now()
       ) {
         const next = `/oauth/consent?authorization_id=${encodeURIComponent(safeAuthorizationId)}`;
-        location.replace(`/login.html?next=${encodeURIComponent(next)}`);
+        // No saved session at all usually means a first visit from the assistant,
+        // so open on account creation; an expired session opens on sign-in.
+        location.replace(`/login.html?${accessToken ? "" : "mode=signup&"}next=${encodeURIComponent(next)}`);
       } else {
-        const detailsResponse = await fetch(
-          `/oauth/consent/details?authorization_id=${encodeURIComponent(safeAuthorizationId)}`,
-          { headers: { Authorization: `Bearer ${accessToken}` } },
-        );
+        const detailsUrl = `/oauth/consent/details?authorization_id=${encodeURIComponent(safeAuthorizationId)}`;
+        const detailsResponse = await fetch(detailsUrl, {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
         const details = await detailsResponse.json().catch(() => null);
         if (detailsResponse.status === 401) {
           const next = `/oauth/consent?authorization_id=${encodeURIComponent(safeAuthorizationId)}`;
@@ -186,10 +187,15 @@
           document.getElementById("client-detail").textContent = clientName;
           document.getElementById("redirect-uri").textContent = details.redirectUri || "Not provided";
           const scopes = Array.isArray(details.scopes) ? details.scopes : [];
+          const SCOPE_LABELS = {
+            openid: "That you are signed in to Social Fanout",
+            email: "Your account email",
+            profile: "Your basic profile",
+          };
           document.getElementById("scopes").replaceChildren(
             ...(scopes.length ? scopes : ["account access"]).map((scope) => {
               const item = document.createElement("li");
-              item.textContent = scope;
+              item.textContent = SCOPE_LABELS[scope] || scope;
               return item;
             }),
           );
@@ -211,13 +217,48 @@
             document.getElementById("key-legend").textContent = "Choose your publishing workspace";
             document.getElementById("publish-review").textContent = "Review each post, its destination and any artwork in Musa before publishing. No post is sent during this connection.";
           }
-          const availableKeys = Array.isArray(details.keys) ? details.keys : [];
+          let availableKeys = Array.isArray(details.keys) ? details.keys : [];
+          let createdFirstKey = false;
+          if (!musa && availableKeys.length === 0) {
+            // A new account gets its first key in the dashboard, which someone
+            // arriving from an assistant never opens. Create it here through the
+            // same endpoint, then read the keys again. The key value is not shown.
+            keyHelp.textContent = "Setting up your first Social Fanout key…";
+            try {
+              const createResponse = await fetch("/dashboard/api/api-keys", {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${accessToken}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  name: "Default",
+                  attribution: clientName === "Claude" ? { ref: "g1-claude-connector" } : {},
+                }),
+              });
+              if (createResponse.ok) {
+                const refreshed = await fetch(detailsUrl, {
+                  headers: { Authorization: `Bearer ${accessToken}` },
+                });
+                const fresh = await refreshed.json().catch(() => null);
+                if (refreshed.ok && fresh?.ok && Array.isArray(fresh.keys)) {
+                  availableKeys = fresh.keys;
+                  createdFirstKey = availableKeys.length > 0;
+                }
+              }
+            } catch {
+              // Fall through to the manual instructions below.
+            }
+          }
           if (availableKeys.length === 0) {
             keyHelp.textContent =
-              musa ? "No active publishing workspace is available. Finish SocialFanout setup in its dashboard, then return here to connect. Posting requires a plan that includes the selected network." : "No selection-ready key is available. Create or activate a key in the Social Fanout dashboard, then restart this connection.";
+              musa ? "No active publishing workspace is available. Finish SocialFanout setup in its dashboard, then return here to connect. Posting requires a plan that includes the selected network." : "We couldn’t set up a key for this account. Open socialfanout.com/dashboard once to create one, then start the connection again from your assistant.";
           } else {
             keyHelp.textContent =
-              musa ? "Choose the SocialFanout workspace for this Musa business. You won’t need to copy an API key." : "Choose the one key this assistant may use. No other Social Fanout key will be exposed.";
+              musa ? "Choose the SocialFanout workspace for this Musa business. You won’t need to copy an API key."
+                : createdFirstKey ? "We set up your first key for this account. The assistant will use it, and you never need to copy it."
+                : availableKeys.length === 1 ? "The assistant will use this key. No other Social Fanout key will be exposed."
+                : "Choose the one key this assistant may use. No other Social Fanout key will be exposed.";
             keys.replaceChildren(
               ...availableKeys.map((key) => {
                 const label = document.createElement("label");
@@ -240,6 +281,14 @@
                 return label;
               }),
             );
+          }
+          // With a single key there is nothing to choose, so select it.
+          if (availableKeys.length === 1) {
+            const only = keys.querySelector('input[name="api-key"]');
+            if (only) {
+              only.checked = true;
+              approve.disabled = false;
+            }
           }
           deny.disabled = false;
 
