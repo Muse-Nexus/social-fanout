@@ -400,6 +400,12 @@ describe("server-owned MCP OAuth consent", () => {
     expect(consent).toContain("--accent: #00ACAC;");
     expect(login).toContain('target.pathname === "/oauth/consent"');
     expect(login).toContain("to finish connecting your assistant");
+    // Email links can land on this page with a one-time token, so the address
+    // people click is this site. The return address must be this page's own.
+    expect(login).toContain("supabase.auth.verifyOtp({");
+    expect(login).toContain("token_hash: emailTokenHash");
+    expect(login).toContain("if (url.origin !== window.location.origin) return null;");
+    expect(login).toContain('/^[A-Za-z0-9_-]{16,256}$/.test(emailTokenHash)');
     expect(consent).not.toContain("getAuthorizationDetails(");
     expect(consent).not.toContain("approveAuthorization(");
     expect(consent).not.toContain("denyAuthorization(");

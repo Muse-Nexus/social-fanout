@@ -390,8 +390,30 @@
         }
       }
 
+      // An email link that points at this page carries the original return
+      // address in redirect_to (always last in the link, as Supabase wrote it).
+      // Only this page's own address is accepted; the next value inside it is
+      // then checked like any other.
+      function nextFromEmailRedirect() {
+        const marker = "redirect_to=";
+        const at = window.location.search.indexOf(marker);
+        if (at < 0) return null;
+        let raw = window.location.search.slice(at + marker.length);
+        try {
+          if (!/^https?:/i.test(raw)) raw = decodeURIComponent(raw);
+          const url = new URL(raw);
+          if (url.origin !== window.location.origin) return null;
+          if (!["/login.html", "/login"].includes(url.pathname)) return null;
+          return url.searchParams.get("next");
+        } catch {
+          return null;
+        }
+      }
+
       function dashboardRedirectTarget() {
-        const next = new URLSearchParams(window.location.search).get("next");
+        const next =
+          new URLSearchParams(window.location.search).get("next") ||
+          nextFromEmailRedirect();
         if (
           next &&
           (/^\/v1\/oauth\/authorize\?state=sfoauth_[A-Za-z0-9_-]{43}$/.test(next) ||
@@ -571,6 +593,45 @@
       } catch (error) {
         disableAuth("Login could not load. Please refresh and try again.");
         throw error;
+      }
+
+      // Sign-in and confirmation emails link here with a one-time token, so the
+      // address people click is this site. Nothing is verified until this
+      // script runs, so a mail scanner that only fetches the link cannot use it up.
+      const emailTokenHash = params.get("token_hash");
+      if (
+        MODE !== "recovery" &&
+        emailTokenHash &&
+        /^[A-Za-z0-9_-]{16,256}$/.test(emailTokenHash)
+      ) {
+        const requestedType = params.get("type");
+        const emailTypes = [
+          ...new Set([
+            ["email", "signup", "magiclink"].includes(requestedType) ? requestedType : "email",
+            "email",
+            "signup",
+            "magiclink",
+          ]),
+        ];
+        let emailSession = null;
+        for (const type of emailTypes) {
+          const { data, error } = await supabase.auth.verifyOtp({
+            token_hash: emailTokenHash,
+            type,
+          });
+          if (!error && data?.session) {
+            emailSession = data.session;
+            break;
+          }
+        }
+        if (emailSession) {
+          persistDashboardSession(emailSession);
+          window.location.href = dashboardRedirectTarget();
+        } else {
+          showError(
+            "This link has expired or was already used. Enter your email to get a new one.",
+          );
+        }
       }
 
       // If already logged in, go to dashboard
