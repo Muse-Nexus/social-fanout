@@ -4,8 +4,9 @@
   padding: 14px 16px;
   overflow-x: auto;
   border-radius: 8px;
-  background: #18201f;
-  color: #ede8dc;
+  background: var(--panel, #141414);
+  color: var(--paper, #DFDEDC);
+  border: 1px solid var(--line, #464545);
   font-size: 13px;
   line-height: 1.55;
 }

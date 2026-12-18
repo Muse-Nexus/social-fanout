@@ -72,14 +72,16 @@ html body.inked-auth #sf-analytics-consent button{background:var(--inked-black)!
 html body.inked-auth #sf-analytics-consent>div>button:first-child{background:var(--inked-teal)!important;color:var(--inked-black)!important;border-color:var(--inked-teal)!important}
 
 /* Keep the optional cookie controls reachable without covering the account form. */
-@media (max-width: 700px), (max-height: 640px) {
-  html body.inked-auth {
-    flex-direction: column;
-  }
-  html body.inked-auth #sf-analytics-consent {
-    position: static !important;
-    flex: none;
-    margin: 20px auto 0 !important;
-    max-height: none;
-  }
+html body.inked-auth { flex-direction: column; }
+html body.inked-auth #sf-analytics-consent {
+  position: static !important;
+  flex: none;
+  margin: 20px auto 0 !important;
+  max-height: none;
+}
+
+html body.inked-auth #password-hint:not([hidden]) { display:block; margin-top:6px; font-size:14px; }
+@media (max-width:600px) {
+  html body.inked-auth input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]) { font-size:16px!important; }
+  html body.inked-auth .card-footer a { display:inline-flex; align-items:center; min-height:44px; }
 }

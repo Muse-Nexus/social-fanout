@@ -54,17 +54,17 @@ describe('guest setup boundary',()=>{
  });
 });
 
-function guestHarness(){
+function guestHarness(search=''){
  const events:any[]=[];const navigations:string[]=[];const pending:Array<(result:any)=>void>=[];
  const classes=()=>{const values=new Set<string>();return {toggle:(key:string,on:boolean)=>on?values.add(key):values.delete(key),contains:(key:string)=>values.has(key)};};
  const nodes=new Map<string,any>();
  function node(id:string){const el:any=new EventTarget();Object.assign(el,{id,value:'',textContent:'',hidden:true,disabled:false,open:false,dataset:{},classList:classes(),setAttribute(){},focus(){events.push(['focus',id]);},click(){el.dispatchEvent(new Event('click'));}});nodes.set(id,el);return el;}
- for(const id of ['setup-availability','setup-auth','setup-auth-message','setup-google','setup-email-submit','setup-email','setup-password-link','setup-signin-link','setup-auth-detail','setup-auth-close','setup-email-form'])node(id);
+ for(const id of ['setup-create','setup-signin','setup-availability','setup-auth','setup-auth-message','setup-google','setup-email-submit','setup-email','setup-password-link','setup-signin-link','setup-auth-detail','setup-auth-close','setup-email-form'])node(id);
  const dialog=nodes.get('setup-auth');dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{dialog.open=false;dialog.dispatchEvent(new Event('close'));};
  const cards=['meta','instagram','youtube'].map(id=>{const card=node('card-'+id);card.dataset.provider=id;card.querySelector=()=>({textContent:id==='meta'?'Facebook Pages':id==='instagram'?'Instagram':'YouTube'});const button=node('button-'+id);button.dataset.connectProvider=id;button.closest=()=>card;node('status-'+id);return card;});
  nodes.get('setup-availability').textContent=JSON.stringify([{id:'meta',status:'production',available:true},{id:'instagram',status:'production',available:true},{id:'youtube',status:'limited',available:false}]);
  const doc={getElementById:(id:string)=>nodes.get(id),querySelectorAll:(selector:string)=>selector==='[data-provider]'?cards:cards.map(c=>nodes.get('button-'+c.dataset.provider)),querySelector:(selector:string)=>nodes.get('status-'+selector.match(/="([^"]+)"/)![1])};
- const environment:any={location:{origin:'https://socialfanout.com',search:'',assign:(url:string)=>navigations.push(url)},history:{replaceState:(_state:any,_title:string,url:string)=>{environment.location.search=new URL(url,'https://socialfanout.com').search;}},__ENV__:{SUPABASE_URL:'https://auth.example',SUPABASE_ANON_KEY:'public-anon-fixture'}};
+ const environment:any={location:{origin:'https://socialfanout.com',search,assign:(url:string)=>navigations.push(url)},history:{replaceState:(_state:any,_title:string,url:string)=>{environment.location.search=new URL(url,'https://socialfanout.com').search;}},__ENV__:{SUPABASE_URL:'https://auth.example',SUPABASE_ANON_KEY:'public-anon-fixture'}};
  let imports=0,clients=0;
  const client={auth:{signInWithOAuth:(options:any)=>{events.push(['google',options]);return new Promise(resolve=>pending.push(resolve));},signInWithOtp:(options:any)=>{events.push(['email',options]);return new Promise(resolve=>pending.push(resolve));}}};
  const loadAuthModule=()=>{imports++;return Promise.resolve({createClient:()=>{clients++;return client;}});};
@@ -123,4 +123,19 @@ it('highlights the chosen authenticated provider only after real key inventory w
  const run=new Function('document',`let activeKey='', accountInventoryLoading=false;const window={location:{pathname:'/dashboard/setup'}};const dashboardParams=new URLSearchParams('?provider=instagram');const PLATFORMS=[{id:'instagram'}];${hook};return {run:focusRequestedSetupProvider,selectKey(){activeKey='id:synthetic'}};`)({getElementById:()=>({querySelector:()=>card})});
  run.run();expect(calls).toEqual([]);run.selectKey();run.run();run.run();expect(calls.filter(x=>x==='focus')).toHaveLength(1);expect(calls).toContain('setup-selected-provider');
  expect(hook).not.toMatch(/connectPlatform\(|createKey\(|openOAuthPopup\(/);
+});
+
+it('preserves only campaign fields through start, selection and first-party account links',async()=>{
+ const result=await request(app()).get('/start?ref=developer-api&utm_source=linkedin&next=bad&token=private&utm_medium=a&utm_medium=b&utm_term='+'x'.repeat(501));
+ expect(result.status).toBe(302);
+ expect(result.headers.location).toBe('/dashboard/setup?utm_source=linkedin&ref=developer-api');
+ const h=guestHarness('?utm_source=linkedin&ref=developer-api&token=private');
+ expect(h.nodes.get('setup-create').href).toBe('/login.html?mode=signup&next=%2Fdashboard%2Fsetup&utm_source=linkedin&ref=developer-api');
+ h.nodes.get('button-instagram').click();
+ expect(h.environment.location.search).toBe('?provider=instagram&utm_source=linkedin&ref=developer-api');
+ expect(h.nodes.get('setup-signin').href).toBe('/login.html?next=%2Fdashboard%2Fsetup%3Fprovider%3Dinstagram&utm_source=linkedin&ref=developer-api');
+ expect(h.nodes.get('setup-password-link').href).toBe(h.nodes.get('setup-create').href);
+ h.nodes.get('setup-google').click();
+ await flush();
+ expect(h.events.find(row=>row[0]==='google')[1].options.redirectTo).toBe('https://socialfanout.com/login.html?next=%2Fdashboard%2Fsetup%3Fprovider%3Dinstagram');
 });

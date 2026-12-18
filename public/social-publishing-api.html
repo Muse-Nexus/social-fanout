@@ -53,8 +53,6 @@
       content="https://socialfanout.com/og/social-publishing-api.png?v=relay-20261102"
     />
     <meta name="twitter:image:alt" content="Social Fanout turns one publishing request into per-destination social receipts." />
-    <link rel="stylesheet" href="/brand.css" />
-    <link rel="stylesheet" href="/island-dusk.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -141,18 +139,18 @@
     </script>
     <style>
       :root {
-        --page: #1b2725;
-        --page-deep: #131d1c;
-        --panel: #233330;
-        --panel-soft: #2b3c38;
-        --paper: #f7f2ec;
-        --muted: #b8c4c0;
-        --line: rgba(247, 242, 236, 0.13);
-        --coral: #ff6f61;
-        --coral-bright: #ff8b81;
-        --teal: #42c7b8;
-        --gold: #d8b35c;
-        --shadow: 0 24px 72px rgba(5, 13, 12, 0.32);
+        --page: #000000;
+        --page-deep: #000000;
+        --panel: #141414;
+        --panel-soft: #202020;
+        --paper: #DFDEDC;
+        --muted: #A6A7A2;
+        --line: #464545;
+        --coral: #00ACAC;
+        --coral-bright: #00BDBD;
+        --teal: #00ACAC;
+        --gold: #DFDEDC;
+        --shadow: 0 24px 72px rgba(0, 0, 0, 0.32);
       }
 
       * {
@@ -169,8 +167,8 @@
         margin: 0;
         color: var(--paper);
         background:
-          radial-gradient(circle at 80% 0%, rgba(66, 199, 184, 0.12), transparent 31rem),
-          radial-gradient(circle at 8% 14%, rgba(255, 111, 97, 0.12), transparent 28rem),
+          radial-gradient(circle at 80% 0%, rgba(0, 172, 172, 0.12), transparent 31rem),
+          radial-gradient(circle at 8% 14%, rgba(0, 172, 172, 0.12), transparent 28rem),
           var(--page);
         font-family:
           Geist,
@@ -213,7 +211,7 @@
         z-index: 50;
         top: 0;
         border-bottom: 1px solid var(--line);
-        background: rgba(27, 39, 37, 0.86);
+        background: rgba(0, 0, 0, 0.86);
         backdrop-filter: blur(20px);
       }
 
@@ -286,9 +284,9 @@
       }
 
       .button-primary {
-        color: #172321;
+        color: #000000;
         background: var(--coral);
-        box-shadow: 0 14px 34px rgba(255, 111, 97, 0.24);
+        box-shadow: 0 14px 34px rgba(0, 172, 172, 0.24);
       }
 
       .button-primary:hover,
@@ -304,7 +302,7 @@
 
       .nav-cta {
         padding: 10px 15px;
-        border: 1px solid rgba(255, 111, 97, 0.5);
+        border: 1px solid rgba(0, 172, 172, 0.5);
         border-radius: 10px;
         color: var(--paper) !important;
       }
@@ -336,7 +334,7 @@
         height: 7px;
         border-radius: 50%;
         background: currentColor;
-        box-shadow: 0 0 0 5px rgba(66, 199, 184, 0.12);
+        box-shadow: 0 0 0 5px rgba(0, 172, 172, 0.12);
         content: "";
       }
 
@@ -382,11 +380,11 @@
         position: relative;
         min-width: 0;
         overflow: hidden;
-        border: 1px solid rgba(66, 199, 184, 0.26);
+        border: 1px solid rgba(0, 172, 172, 0.26);
         border-radius: 24px;
         background:
-          linear-gradient(145deg, rgba(255, 111, 97, 0.08), transparent 44%),
-          #172321;
+          linear-gradient(145deg, rgba(0, 172, 172, 0.08), transparent 44%),
+          #000000;
         box-shadow: var(--shadow);
       }
 
@@ -535,7 +533,7 @@
         padding: 26px;
         border: 1px solid var(--line);
         border-radius: 18px;
-        background: rgba(35, 51, 48, 0.72);
+        background: rgba(20, 20, 20, 0.72);
       }
 
       .problem-card small {
@@ -561,7 +559,7 @@
       .versus {
         margin-top: 18px;
         overflow: hidden;
-        border: 1px solid rgba(255, 111, 97, 0.25);
+        border: 1px solid rgba(0, 172, 172, 0.25);
         border-radius: 18px;
         background: rgba(19, 29, 28, 0.5);
       }
@@ -618,7 +616,7 @@
         border: 1px solid var(--line);
         border-radius: 14px;
         color: var(--muted);
-        background: rgba(35, 51, 48, 0.54);
+        background: rgba(20, 20, 20, 0.54);
       }
 
       .step b {
@@ -642,7 +640,7 @@
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 18px;
-        background: #101918;
+        background: #000000;
         box-shadow: var(--shadow);
       }
 
@@ -692,9 +690,9 @@
         grid-template-columns: 1fr auto;
         gap: 24px;
         align-items: center;
-        border: 1px solid rgba(66, 199, 184, 0.24);
+        border: 1px solid rgba(0, 172, 172, 0.24);
         border-radius: 18px;
-        background: linear-gradient(120deg, rgba(66, 199, 184, 0.08), rgba(255, 111, 97, 0.04));
+        background: linear-gradient(120deg, rgba(0, 172, 172, 0.08), rgba(0, 172, 172, 0.04));
       }
 
       .mcp-strip h3 {
@@ -716,9 +714,9 @@
 
       .tool-list code {
         padding: 6px 8px;
-        border: 1px solid rgba(66, 199, 184, 0.22);
+        border: 1px solid rgba(0, 172, 172, 0.22);
         border-radius: 7px;
-        color: #b7eee8;
+        color: #DFDEDC;
         background: rgba(16, 25, 24, 0.7);
         font-size: 0.72rem;
       }
@@ -727,7 +725,7 @@
         overflow-x: auto;
         border: 1px solid var(--line);
         border-radius: 20px;
-        background: rgba(35, 51, 48, 0.67);
+        background: rgba(20, 20, 20, 0.67);
       }
 
       table {
@@ -811,7 +809,7 @@
         padding: 24px;
         border: 1px solid var(--line);
         border-radius: 18px;
-        background: rgba(35, 51, 48, 0.68);
+        background: rgba(20, 20, 20, 0.68);
       }
 
       .proof-card .number {
@@ -857,14 +855,14 @@
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 22px;
-        background: rgba(35, 51, 48, 0.72);
+        background: rgba(20, 20, 20, 0.72);
       }
 
       .price-card.featured {
-        border-color: rgba(255, 111, 97, 0.55);
+        border-color: rgba(0, 172, 172, 0.55);
         background:
-          radial-gradient(circle at 100% 0%, rgba(255, 111, 97, 0.16), transparent 18rem),
-          rgba(35, 51, 48, 0.84);
+          radial-gradient(circle at 100% 0%, rgba(0, 172, 172, 0.16), transparent 18rem),
+          rgba(20, 20, 20, 0.84);
       }
 
       .price-card .tag {
@@ -935,7 +933,7 @@
         padding: 19px 21px;
         border: 1px solid var(--line);
         border-radius: 15px;
-        background: rgba(35, 51, 48, 0.64);
+        background: rgba(20, 20, 20, 0.64);
       }
 
       summary {
@@ -952,12 +950,12 @@
         margin: 45px 0 96px;
         padding: clamp(32px, 6vw, 68px);
         overflow: hidden;
-        border: 1px solid rgba(255, 111, 97, 0.38);
+        border: 1px solid rgba(0, 172, 172, 0.38);
         border-radius: 26px;
         background:
-          radial-gradient(circle at 92% 0%, rgba(66, 199, 184, 0.2), transparent 24rem),
-          radial-gradient(circle at 5% 100%, rgba(255, 111, 97, 0.17), transparent 24rem),
-          #22312e;
+          radial-gradient(circle at 92% 0%, rgba(0, 172, 172, 0.2), transparent 24rem),
+          radial-gradient(circle at 5% 100%, rgba(0, 172, 172, 0.17), transparent 24rem),
+          #141414;
         box-shadow: var(--shadow);
       }
 
@@ -1116,8 +1114,13 @@
           transition-duration: 0.01ms !important;
         }
       }
+          /* Inked palette: same colors and type as the homepage. */
+      html { background: #000000; }
+      html:root { --sf-logo-ink: #DFDEDC; }
+      h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
     </style>
     <link rel="stylesheet" href="/brand-identity.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
   </head>
   <body class="sf-dark">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -1674,7 +1677,6 @@ curl https://socialfanout.com/v1/publish \
       </div>
     </footer>
     <script src="/attribution.js?v=20260908"></script>
-    <script src="/theme.js"></script>
     <script src="/consented-ga4.js" defer></script>
     <script>
       // Lander telemetry: this page previously emitted no lp_view at all, so

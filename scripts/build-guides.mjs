@@ -195,7 +195,7 @@ const AGENTS = {
     steps: (n) => [
       {
         title: `Connect your ${n.account}`,
-        body: `<p>Create a key in the <a href="/dashboard/setup">Social Fanout dashboard</a>. Under that key, choose ${n.name} and finish its sign-in and permission screens.</p>`,
+        body: `<p>Open <a href="/dashboard/setup">Social Fanout setup</a> and choose ${n.name} if it’s marked “Ready to connect”. Sign in or create an account. Your first publishing key is created automatically. Use <strong>Copy key</strong> to save it securely before leaving the page. If you already have a key, select it. Then finish connecting ${n.name}.</p>`,
       },
       {
         title: "Import the workflow",
@@ -218,6 +218,7 @@ const AGENTS = {
       },
     ],
     limits: () => [
+      `If you run n8n yourself, you can also use our <a href="https://www.npmjs.com/package/n8n-nodes-socialfanout">Social Fanout community node</a>. Follow the <a href="${KIT}/tree/main/n8n-node">installation guide</a> to choose a version and preview your first post. The HTTP Request workflows above work without it.`,
       "Add more names to targets to post the same text to several networks in one request, up to 20.",
       "If one target fails, resend only that target. Resending the whole request posts again to the targets that already succeeded.",
       "The RSS workflow was run on n8n 2.50.8 with a scheduled trigger: one new feed item produced exactly one request.",
@@ -232,7 +233,7 @@ const AGENTS = {
     steps: (n) => [
       {
         title: `Connect your ${n.account}`,
-        body: `<p>Create a key in the <a href="/dashboard/setup">Social Fanout dashboard</a>. Under that key, choose ${n.name} and finish its sign-in and permission screens.</p>`,
+        body: `<p>Open <a href="/dashboard/setup">Social Fanout setup</a> and choose ${n.name} if it’s marked “Ready to connect”. Sign in or create an account. Your first publishing key is created automatically. Use <strong>Copy key</strong> to save it securely before leaving the page. If you already have a key, select it. Then finish connecting ${n.name}.</p>`,
       },
       {
         title: "Send a dry run",
@@ -287,33 +288,25 @@ function shell({ path, title, description, h1, eyebrow, lede, body, jsonLd }) {
     <link rel="icon" href="/favicon.ico?v=relay-20261102" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
-    <meta name="theme-color" content="#18201f" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="socialfanout.com" />
     <meta property="og:title" content="${esc(h1)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${SITE}/og/social-publishing-api.png?v=relay-20261102" />
-    <link rel="stylesheet" href="/brand.css" />
     <link rel="stylesheet" href="/trust-pages.css" />
     <link rel="stylesheet" href="/guides.css" />
-    <script src="/theme.js"></script>
     <link rel="stylesheet" href="/brand-identity.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/inked-pages.css?v=20261104" />
     <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   </head>
-  <body class="trust-page guide-page">
-    <nav class="trust-nav" aria-label="Primary navigation">
-      ${BRAND}
-      <div class="nav-links">
-        <a href="/quickstart">Docs</a>
-        <a href="/guides/">Guides</a>
-        <a href="/agents">Agents</a>
-        <a href="/faq">FAQ</a>
-        <a href="/status">Status</a>
-      </div>
-    </nav>
+  <body class="trust-page guide-page inked sf-editorial sf-guide">
+    <a class="editorial-skip" href="#editorial-main">Skip to content</a>
+    <nav class="editorial-nav" aria-label="Primary navigation"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="nav-links"><a href="/quickstart">Quickstart</a><a href="/agents">For agents</a><a href="/compare">Compare</a><a href="/changelog">Changelog</a><a href="/login">Sign in</a><a href="/start" class="nav-cta">Start free trial</a></div></nav>
 
-    <main class="trust-main">
+    <main id="editorial-main" class="trust-main">
       <p class="trust-eyebrow">${eyebrow}</p>
       <h1>${h1}</h1>
       <p class="trust-lede">${lede}</p>
@@ -321,16 +314,7 @@ function shell({ path, title, description, h1, eyebrow, lede, body, jsonLd }) {
 ${body}
     </main>
 
-    <footer class="trust-footer">
-      <span>© 2026 Social Fanout · A Muse Nexus product</span>
-      <div class="trust-footer-links">
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/status">Status</a>
-        <a href="/changelog">Changelog</a>
-        <a href="mailto:hello@socialfanout.com">Contact</a>
-      </div>
-    </footer>
+    <footer class="editorial-footer"><a class="sf-brand" href="/" aria-label="Social Fanout home"><svg class="sf-brand-lockup" viewBox="0 0 234 48" width="195" height="40" aria-hidden="true" focusable="false"><use href="/assets/social-fanout-identity.svg#lockup"/></svg></a><div class="editorial-footer-links"><a href="/quickstart">Docs</a><a href="/compare">Comparisons</a><a href="/status">Status</a><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:hello@socialfanout.com">Contact</a></div><p>© 2026 Muse Nexus · Made in Hawai‘i.</p></footer>
   </body>
 </html>
 `;

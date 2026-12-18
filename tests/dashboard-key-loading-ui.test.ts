@@ -24,8 +24,7 @@ function createHarness() {
   const source = [
     sourceBetween("function clearPostEngagement", 'document.addEventListener("visibilitychange"'),
     sourceBetween("function readDashboardJson", "(function resetDashboardForDemo"),
-    sourceBetween("function keyAuthHeaders", "function publishingKeyOptionLabel"),
-    sourceBetween("async function loadPublishingKeyConnectionCounts", "function oneTimeKeyElements"),
+    sourceBetween("function keyAuthHeaders", "function oneTimeKeyElements"),
     sourceBetween("async function loadStats", "const ACTIVATION_TEXT_PLATFORMS"),
     sourceBetween("async function loadKeys", "function keyMeta"),
     sourceBetween("async function useKeyById", "async function revokeKey"),
@@ -64,12 +63,16 @@ function createHarness() {
     const elements = new Map();
     const metricSlots = [];
     const document = {
+      createElement() { return {}; },
       querySelectorAll(selector) { return selector === "[data-post-metrics]" ? metricSlots : []; },
       getElementById(id) {
         if (!elements.has(id)) elements.set(id, {
           innerHTML: "", textContent: "", focused: false,
-          replaceChildren() { this.innerHTML = ""; this.textContent = ""; },
-          focus() { this.focused = true; },
+          options: [], style: {}, attributes: {},
+          setAttribute(key, value) { this.attributes[key] = String(value); },
+          getAttribute(key) { return this.attributes[key] ?? null; },
+          replaceChildren(...options) { this.options = options; this.innerHTML = ""; this.textContent = ""; },
+          focus() { this.focused = true; document.activeElement = this; },
         });
         return elements.get(id);
       },
@@ -96,7 +99,6 @@ function createHarness() {
     function messageFrom(error, fallback) { return error?.message || fallback; }
     function esc(value) { return String(value); }
     function keyMeta() { return "metadata"; }
-    function renderPublishingKeyControl() {}
     function renderPlatformGrid() {}
     function updatePublishConnectionOptions(connections) { dashboardConnections = connections; }
     function updateActivationWizard() {}
@@ -131,6 +133,7 @@ function createHarness() {
     return {
       reads, keys, toasts, rendered, elements, storage, metricSlots,
       useKeyById, loadPosts, loadStats, loadKeys, loadAccounts, loadProviders, readDashboardJson,
+      retrySetup() { return retrySetup(); },
       setHistoryScope(value) { document.getElementById("posts-history-scope").value = value; },
       setPostSearch(value) { document.getElementById("posts-search").value = value; },
       setOAuth(value) { pendingOAuthKey = value; },
@@ -150,12 +153,13 @@ function createHarness() {
     toasts: Array<[string, string?]>;
     rendered: { feed: string[]; feedRenders: number; billing: unknown; forecast: unknown; health: unknown };
     metricSlots: Array<{ dataset: { postMetrics: string }; innerHTML: string }>;
-    elements: Map<string, { innerHTML: string; textContent: string | number; focused: boolean; value?: string; disabled?: boolean; checked?: boolean }>;
+    elements: Map<string, { innerHTML: string; textContent: string | number; focused: boolean; value?: string; disabled?: boolean; checked?: boolean; hidden?: boolean; focus?: () => void; attributes?: Record<string, string> }>;
     storage: Map<string, string>;
     useKeyById: (id: string) => Promise<boolean>;
     loadPosts: () => Promise<void>;
     loadStats: () => Promise<void>;
     loadKeys: () => Promise<void>;
+    retrySetup: () => Promise<void>;
     loadAccounts: () => Promise<void>;
     loadProviders: () => Promise<void>;
     readDashboardJson: (path: string) => Promise<unknown>;
@@ -414,6 +418,83 @@ async function loadKeyInventory(
   pending(harness, "/dashboard/api/api-keys").respond(data);
   await loading;
 }
+
+describe("publishing setup inventory recovery", () => {
+  const path = "/dashboard/api/api-keys";
+  const retryId = "publishing-key-retry";
+
+  it("offers an accessible inline retry and keeps creation disabled until a fresh read succeeds", async () => {
+    const h = createHarness();
+    h.select("");
+    const initial = h.loadKeys();
+    pending(h, path).respond({}, 503);
+    await initial;
+    const button = h.elements.get(retryId);
+    expect(button?.hidden).toBe(false);
+    expect(html).toMatch(/<button[^>]+id="publishing-key-retry"[^>]+aria-describedby="publishing-key-capacity"[^>]+onclick="retrySetup\(\)"[^>]+hidden[^>]*>\s*Retry setup/);
+    expect(html).toContain("#publishing-key-retry[hidden]");
+    expect(h.elements.get("publishing-key-capacity")?.textContent).toContain("couldn’t load");
+    expect(h.elements.get("publishing-key-summary")?.textContent).not.toContain("Create your first key");
+    expect(h.elements.get("publishing-new-key-toggle")?.disabled).toBe(true);
+    button?.focus?.();
+    const retry = h.retrySetup();
+    void h.retrySetup();
+    expect(button?.attributes?.["aria-disabled"]).toBe("true");
+    expect(h.reads).toHaveLength(2);
+    expect(pending(h, path).cache).toBe("no-store");
+    expect(h.state().ensureFirstKeyCalls).toBe(0);
+    pending(h, path).fail();
+    await retry;
+    expect(button?.hidden).toBe(false);
+    expect(button?.attributes?.["aria-disabled"]).toBe("false");
+    expect(h.state().ensureFirstKeyCalls).toBe(0);
+
+    const recovery = h.retrySetup();
+    pending(h, path).respond({ keys: h.keys, keyLimit: 5 });
+    await recovery;
+    expect(button?.hidden).toBe(true);
+    expect(h.elements.get("publishing-key-summary")?.focused).toBe(true);
+    expect(h.elements.get("publishing-new-key-toggle")?.disabled).toBe(false);
+    expect(h.state().ensureFirstKeyCalls).toBe(0);
+  });
+
+  it("requires valid capacity and preserves the one-attempt guard across later failures", async () => {
+    const h = createHarness();
+    h.select("");
+    await loadKeyInventory(h, { keys: [] });
+    expect(h.elements.get(retryId)?.hidden).toBe(false);
+    expect(h.state().ensureFirstKeyCalls).toBe(0);
+    for (const result of [{ keys: null, keyLimit: 5 }, { keys: [], keyLimit: 5 }]) {
+      const retry = h.retrySetup();
+      expect(h.state().ensureFirstKeyCalls).toBe(0);
+      pending(h, path).respond(result);
+      await retry;
+    }
+    expect(h.state().ensureFirstKeyCalls).toBe(1);
+    await loadKeyInventory(h, {});
+    const retry = h.retrySetup();
+    pending(h, path).respond({ keys: [], keyLimit: 5 });
+    await retry;
+    expect(h.state().ensureFirstKeyCalls).toBe(1);
+  });
+
+  it("ignores a late empty retry after a newer inventory already found a key", async () => {
+    const h = createHarness();
+    h.select("");
+    await loadKeyInventory(h, {});
+    expect(h.elements.get(retryId)?.hidden).toBe(false);
+    const retry = h.retrySetup();
+    const stale = pending(h, path);
+    const fresh = h.loadKeys();
+    h.reads.at(-1)!.respond({ keys: h.keys, keyLimit: 5 });
+    await fresh;
+    stale.respond({ keys: [], keyLimit: 5 });
+    await retry;
+    expect(h.state().dashboardKeys).toEqual(h.keys);
+    expect(h.state().ensureFirstKeyCalls).toBe(0);
+    expect(h.elements.get(retryId)?.hidden).toBe(true);
+  });
+});
 
 describe("dashboard key-capacity metadata ingestion", () => {
   it.each([5, null])("accepts authoritative keyLimit %s", async (keyLimit) => {

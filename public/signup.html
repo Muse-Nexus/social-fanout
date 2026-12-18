@@ -775,7 +775,8 @@
       }
 
       const signupIntent = resolveSignupIntent(planParam, normalizedPromo);
-      selectPlan(signupIntent.plan, selectedCadence === "year" ? "" : signupIntent.promotion);
+      let offerSelected = signupIntent.paidIntent || selectedCadence === "year" || Boolean(signupIntent.promotion);
+      selectPlan(signupIntent.plan, selectedCadence === "year" ? "" : signupIntent.promotion, offerSelected);
       setTimeout(() => { void refreshAnnualAvailability(); }, 0);
       if (signupIntent.paidIntent) {
         document.body.classList.add("paid-intent");
@@ -810,9 +811,13 @@
       else recordSignupView();
       window.addEventListener?.("sf-consent-change", recordSignupView);
 
-      function selectPlan(plan, promotionCode = "") {
+      function selectPlan(plan, promotionCode = "", explicit = true) {
         if (checkoutPending || annualCheckPending) return;
+        offerSelected = explicit;
         selectedPlan = plan;
+        for (const id of ["builder", "pro"]) {
+          document.getElementById("plan-" + id).setAttribute("aria-pressed", String(plan === id));
+        }
         if (promotionCode) {
           document.getElementById("promo-code").value = promotionCode;
         }
@@ -858,6 +863,7 @@
       function selectCadence(cadence) {
         if (checkoutPending || annualCheckPending || !["month", "year"].includes(cadence)) return;
         if (cadence === "year" && !annualAvailability) return;
+        offerSelected = true;
         selectedCadence = cadence;
         if (cadence === "year") document.getElementById("promo-code").value = "";
         updateSignupPlanCopy();
@@ -896,6 +902,11 @@
         document.getElementById("checkout-button").disabled = checkoutPending || annualCheckPending || (annual && !annualAvailability);
         document.getElementById("checkout-button").setAttribute("aria-busy", String(checkoutPending || annualCheckPending));
         const signedIn = hasFreshAccountSession();
+        if (!signedIn) {
+          const code = document.getElementById("promo-code").value.trim().toUpperCase();
+          document.getElementById("account-link").href =
+            offerSelected ? "/login.html?next=" + encodeURIComponent(paidSignupReturnPath(code)) : "/login.html";
+        }
         if (paidIntent) {
           document.getElementById("signup-heading").textContent =
             annual && !annualAvailability ? "Yearly billing unavailable" : "Start " + plan + " at " + price + interval;

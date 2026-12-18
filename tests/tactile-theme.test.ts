@@ -127,14 +127,25 @@ describe("tactile theme system", () => {
     // legacy surfaces still use the persisted tactile theme.
     const editorialPages = ["agents.html", "quickstart.html", "changelog.html", "compare.html",
       "social-fanout-vs-postiz.html", "social-fanout-vs-ayrshare.html", "social-fanout-vs-buffer.html",
-      "social-fanout-vs-hootsuite.html", "social-fanout-vs-blotato.html"];
+      "social-fanout-vs-hootsuite.html", "social-fanout-vs-blotato.html",
+      "affiliates.html", "security.html", "status.html", "connectors.html"];
+    // These pages keep their own inline styles, recolored to the Inked palette.
+    const inlineInkedPages = ["faq.html", "privacy.html", "terms.html", "404.html", "social-publishing-api.html"];
+    for (const file of inlineInkedPages) {
+      const html = repositoryFile(`public/${file}`);
+      expect(html, file).toContain("html { background: #000000; }");
+      expect(html, file).toContain("html:root { --sf-logo-ink: #DFDEDC; }");
+      expect(html, file).not.toContain('src="/theme.js"');
+      expect(html, file).not.toContain('href="/brand.css"');
+      expect(html, file).not.toContain('href="/island-dusk.css"');
+    }
     const publicHtml = readdirSync(join(process.cwd(), "public"))
-      .filter((file) => file.endsWith(".html") && !["start.html", "publishing.html", "index.html", "login.html", "signup.html", "setup.html", ...editorialPages].includes(file))
+      .filter((file) => file.endsWith(".html") && !["start.html", "publishing.html", "index.html", "login.html", "signup.html", "setup.html", ...editorialPages, ...inlineInkedPages].includes(file))
       .map((file) => `public/${file}`);
     const home = repositoryFile("public/index.html");
     const start = repositoryFile("public/start.html");
     const setup = repositoryFile("public/setup.html");
-    expect(setup).toContain('href="/setup.css?v=20261101-guest-1"');
+    expect(setup).toContain('href="/setup.css?v=20261216-guest-2"');
     expect(home).toContain('href="/inked.css?v=20261129-trial-offer"');
     for (const html of [home, start, setup]) {
       expect(html).not.toContain('src="/theme.js"');
@@ -153,6 +164,8 @@ describe("tactile theme system", () => {
       expect(html, surface).toContain(surface.includes("dashboard") ? 'href="/inked-app.css?v=20261102-linkedin-consent"' : 'href="/inked-auth.css"');
     }
     const htmlSurfaces = publicHtml;
+    // No public page is left on the legacy theme; a new page must join one of the lists above.
+    expect(htmlSurfaces).toEqual([]);
 
     for (const surface of htmlSurfaces) {
       const html = repositoryFile(surface);

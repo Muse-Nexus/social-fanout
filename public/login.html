@@ -268,7 +268,9 @@
               required
               autocomplete="current-password"
               minlength="8"
+              aria-describedby="password-hint"
             />
+            <small id="password-hint" hidden>Use at least 8 characters.</small>
           </div>
           <button class="btn btn-primary" type="submit" id="btn-login">
             Sign in
@@ -490,6 +492,20 @@
       const SIGNUP_LABEL = "Create account";
       const LOGIN_LABEL = "Sign in";
       const RECOVERY_LABEL = "Update password";
+      const target = new URL(dashboardRedirectTarget(), window.location.origin);
+      const plan = target.searchParams.get("plan");
+      const offer = ["/signup", "/signup.html"].includes(target.pathname)
+        && ["builder", "pro"].includes(plan)
+        ? (plan === "pro" ? "Pro" : "Builder") +
+          (target.searchParams.get("cadence") === "year" ? " yearly" : " monthly")
+        : "";
+      const destination = target.pathname === "/dashboard/setup" && new Map([
+        ["meta", "Facebook Pages"], ["instagram", "Instagram"], ["twitter", "X"],
+        ["threads", "Threads"], ["linkedin", "LinkedIn"], ["linkedin-pages", "LinkedIn Pages"],
+        ["youtube", "YouTube"], ["tiktok", "TikTok"], ["bluesky", "Bluesky"],
+        ["discord", "Discord"], ["reddit", "Reddit"], ["pinterest", "Pinterest"],
+      ]).get(target.searchParams.get("provider"));
+      document.getElementById("password-hint").hidden = MODE === "login";
       if (MODE === "signup") {
         document.getElementById("card-tagline").textContent =
           "Create your account. Your 7-day trial needs no card.";
@@ -517,10 +533,19 @@
         $btnReset.style.display = "none";
         $divider.style.display = "none";
         document.getElementById("card-footer").innerHTML =
-          'Remembered it? <a href="/login.html">Sign in</a>';
+          'Remembered it? <a href="' + authModeUrl("") + '">Sign in</a>';
       } else if (MODE !== "signup") {
         document.getElementById("footer-link").href =
           authModeUrl("signup");
+      }
+
+      if (MODE !== "recovery" && (offer || destination)) {
+        const action = MODE === "signup" ? "Create your account" : LOGIN_LABEL;
+        document.getElementById("card-tagline").textContent = offer
+          ? action + " to review " + offer + ". You’ll see the price before you pay."
+          : action + " to continue with " + destination + "." +
+            (MODE === "signup" ? " Your 7-day trial needs no card." : "");
+        if (offer && MODE === "login") document.getElementById("footer-link").textContent = SIGNUP_LABEL;
       }
 
       if (!SUPABASE_URL || !SUPABASE_ANON) {
@@ -558,12 +583,32 @@
         }
       }
 
+      let authPending = false;
+      function authAction(progress, perform) {
+        return async (event) => {
+          event.preventDefault();
+          if (authPending) return;
+          authPending = true;
+          const buttons = [$btnLogin, $btnMagic, $btnGoogle, $btnReset];
+          const label = $btnLogin.textContent;
+          buttons.forEach(button => { button.disabled = true; });
+          clearMessages();
+          if (progress) showSuccess(progress);
+          try {
+            await perform();
+          } catch {
+            showError("We couldn’t complete that request. Check your connection and try again.");
+          } finally {
+            $btnLogin.textContent = label;
+            buttons.forEach(button => { button.disabled = false; });
+            authPending = false;
+          }
+        };
+      }
+
       document
         .getElementById("login-form")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
-          clearMessages();
-          $btnLogin.disabled = true;
+        .addEventListener("submit", authAction("", async () => {
           $btnLogin.textContent =
             MODE === "signup"
               ? "Creating account…"
@@ -576,8 +621,6 @@
             const { error } = await supabase.auth.updateUser({ password });
             if (error) {
               showError(error.message);
-              $btnLogin.disabled = false;
-              $btnLogin.textContent = RECOVERY_LABEL;
               return;
             }
             showSuccess("Password updated. Redirecting...");
@@ -600,27 +643,23 @@
               : await supabase.auth.signInWithPassword({ email, password });
           if (error) {
             showError(error.message);
-            $btnLogin.disabled = false;
-            $btnLogin.textContent =
-              MODE === "signup" ? SIGNUP_LABEL : LOGIN_LABEL;
             return;
           }
           if (MODE === "signup" && !data.session) {
             showSuccess(
-              "Check your email to confirm your account. The confirmation link returns you to your setup; sign in if prompted.",
+              offer
+                ? "Check your email to confirm your account and review " + offer + ". Sign in if prompted."
+                : "Check your email to confirm your account. The confirmation link returns you to your setup; sign in if prompted.",
             );
-            $btnLogin.disabled = false;
-            $btnLogin.textContent = SIGNUP_LABEL;
             return;
           }
           persistDashboardSession(data.session);
           window.location.href = dashboardRedirectTarget();
-        });
+        }));
 
       document
         .getElementById("btn-magic")
-        .addEventListener("click", async () => {
-          clearMessages();
+        .addEventListener("click", authAction("Sending magic link…", async () => {
           const email = $email.value.trim();
           if (!email) {
             showError("Enter your email address first.");
@@ -635,33 +674,29 @@
           } else {
             showSuccess("Magic link sent! Check your inbox.");
           }
-        });
+        }));
 
       document
         .getElementById("btn-reset")
-        .addEventListener("click", async () => {
-          clearMessages();
+        .addEventListener("click", authAction("Sending reset email…", async () => {
           const email = $email.value.trim();
           if (!email) {
             showError("Enter your email address first.");
             return;
           }
-          $btnReset.disabled = true;
           const { error } = await supabase.auth.resetPasswordForEmail(email, {
             redirectTo: window.location.origin + authModeUrl("recovery"),
           });
-          $btnReset.disabled = false;
           if (error) {
             showError(error.message);
           } else {
             showSuccess("Password reset email sent! Check your inbox.");
           }
-        });
+        }));
 
       document
         .getElementById("btn-google")
-        .addEventListener("click", async () => {
-          clearMessages();
+        .addEventListener("click", authAction("Opening Google…", async () => {
           const { error } = await supabase.auth.signInWithOAuth({
             provider: "google",
             options: {
@@ -670,7 +705,7 @@
             },
           });
           if (error) showError(error.message);
-        });
+        }));
     </script>
   </body>
 </html>

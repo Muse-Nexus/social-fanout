@@ -30,6 +30,7 @@ Post from Claude, ChatGPT, Codex, OpenClaw, Hermes, another agent, an app, or th
 - [Social Fanout vs Postiz](https://socialfanout.com/social-fanout-vs-postiz): built-in scheduling, public-source distinction, API model, and pricing
 - [FAQ](https://socialfanout.com/faq): answers for search engines and AI assistants
 - [Guides](https://socialfanout.com/guides/): step-by-step guides for posting to one network from Claude, n8n or the REST API
+- [Social Fanout community node for n8n](https://www.npmjs.com/package/n8n-nodes-socialfanout) for self-hosted n8n. Use the [installation guide](https://github.com/Muse-Nexus/socialfanout-agent-kit/tree/main/n8n-node) to select a version and preview your first post.
 - [API markdown](https://socialfanout.com/docs/api.md): public endpoint and integration summary
 - [Quickstart](https://socialfanout.com/docs/quickstart.md): first publish workflow
 - [Agent guide](https://socialfanout.com/docs/agents.md): MCP and AI-agent usage notes

@@ -28,7 +28,7 @@
     <link rel="icon" href="/favicon-192.png?v=relay-20261102" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=relay-20261102" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest?v=relay-20261102" />
-    <meta name="theme-color" content="#18201f" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="socialfanout.com" />
     <meta
@@ -71,19 +71,19 @@
         padding: 0;
       }
       :root {
-        --cream: #faf6f0;
-        --parchment: #f0e8d8;
-        --terracotta: #c4622d;
-        --espresso: #2c1a0e;
-        --ink: #3d2b1f;
-        --muted: #8a6f5a;
-        --border: #ddd0bc;
-        --surface: #fff9f2;
+        --cream: #000000;
+        --parchment: #141414;
+        --terracotta: #00ACAC;
+        --espresso: #DFDEDC;
+        --ink: #DFDEDC;
+        --muted: #A6A7A2;
+        --border: #464545;
+        --surface: #141414;
       }
       body {
         background: var(--cream);
         color: var(--ink);
-        font-family: Georgia, serif;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
         line-height: 1.75;
       }
       nav {
@@ -110,7 +110,7 @@
         color: var(--muted);
         text-decoration: none;
         font-size: 14px;
-        font-family: -apple-system, sans-serif;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
       }
       .nav-links a:hover {
         color: var(--terracotta);
@@ -131,7 +131,7 @@
         color: var(--muted);
         font-size: 14px;
         margin-bottom: 48px;
-        font-family: -apple-system, sans-serif;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
       }
       h2 {
         font-size: 18px;
@@ -139,7 +139,7 @@
         color: var(--espresso);
         margin-top: 40px;
         margin-bottom: 12px;
-        font-family: -apple-system, sans-serif;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
         padding-bottom: 8px;
         border-bottom: 1px solid var(--border);
       }
@@ -181,7 +181,7 @@
         margin-top: 48px;
         color: var(--muted);
         font-size: 14px;
-        font-family: -apple-system, sans-serif;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
         text-decoration: none;
       }
       .back:hover {
@@ -200,7 +200,7 @@
         font-size: 15px;
         font-weight: 700;
         color: var(--espresso);
-        font-family: Georgia, serif;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
       }
       footer .logo span {
         color: var(--terracotta);
@@ -213,7 +213,7 @@
         color: var(--muted);
         font-size: 13px;
         text-decoration: none;
-        font-family: -apple-system, sans-serif;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
       }
       footer .links a:hover {
         color: var(--terracotta);
@@ -221,7 +221,7 @@
       footer .copy {
         color: var(--muted);
         font-size: 12px;
-        font-family: -apple-system, sans-serif;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
       }
       @media (max-width: 600px) {
         nav {
@@ -235,10 +235,13 @@
           padding: 20px;
         }
       }
+          /* Inked palette: same type as the homepage. */
+      html { background: #000000; }
+      html:root { --sf-logo-ink: #DFDEDC; }
+      h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
     </style>
-    <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/brand.css" />
     <link rel="stylesheet" href="/brand-identity.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
   <script src="/consented-ga4.js" defer></script>
 </head>
   <body>

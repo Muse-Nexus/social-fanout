@@ -21,7 +21,7 @@ const pins: Record<string, string[]> = {
     "f7df3c531c8e5a9db45408d7ea4bcffd4aa4c59b3cfe617c754610d901f2a32f"
   ],
   "public/login.html": [
-    "8de465e7e6a73936c0ba874ad168088e56626174ff510b4d62aa3922c650463b"
+    "9fa6f8c90bed8176d51fb9b257a54d14978022292b8bade9eb407255dee7846c"
   ],
   "public/oauth/consent.html": [
     "ced4d62f4bb7dfcfb69bda4fbe966683a7bffa3a14370de9cb1d550d14476697"
@@ -37,7 +37,7 @@ const pins: Record<string, string[]> = {
   ],
   "public/signup.html": [
     "bcdaa13f501977763074a0fb91af1e940bb87324468bd043b63f85098680234b",
-    "d9dd3b14cc0018ac27b95cf7a765515926da44abf11d90b6ca708c71d20c515c"
+    "9e91ea686d238a53aed109cb02e2b2db819283b2e828d1eae2373b3d66a6f90b"
   ],
   "public/social-fanout-vs-ayrshare.html": [
     "fafe098b2f398555e534aa466f228c518b5ce007a65d578afdbc773aba68b962",
@@ -69,7 +69,7 @@ const pins: Record<string, string[]> = {
     "a1f5379bd66c8b65ee16e1d8a8add8456f5df9241e33dd4b872935493a2e58b0"
   ],
   "src/dashboard/ui.html": [
-    "4df423ccb8ee6d7a4c0721d40211af7c8a673efda4a1b0ee5c4b1b75390dadfb"
+    "fad47b0d81a22e7fd25c54d3d94c372101af69588ccc8e3f28a7c5d82e134149"
   ]
 };
 const asset = read('public/assets/social-fanout-identity.svg');

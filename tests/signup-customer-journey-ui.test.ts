@@ -809,3 +809,22 @@ it("preserves readable price/cadence DOM without inserting HTML", () => {
     expect((children[1] as FakeElement).textContent).toBe("/mo");
   }
 });
+
+it("returns existing customers to the selected offer without starting checkout", async () => {
+  const server = await fixture();
+  server.billing.getAnnualAvailability = async () => annualFixture();
+  const undecided = browser();
+  expect(undecided.get("account-link").href).toBe("/login.html");
+  undecided.selectPlan("pro");
+  expect(undecided.get("account-link").href).toContain("plan%3Dpro");
+  const page = browser("?plan=builder&promo=sample20", new Map(), server.fetchImpl);
+  const next = () => new URL(page.get("account-link").href, "https://socialfanout.test").searchParams.get("next");
+  expect(next()).toBe("/signup.html?plan=builder&promo=SAMPLE20&resumeCheckout=1");
+  await page.refreshAnnualAvailability();
+  page.selectPlan("pro");
+  page.selectCadence("year");
+  expect(next()).toBe("/signup.html?plan=pro&cadence=year&resumeCheckout=1");
+  expect(server.checkoutCalls).toHaveLength(0);
+  const signedIn = browser("?plan=pro", new Map([["spa_sb_token", server.validToken]]), server.fetchImpl);
+  expect(signedIn.get("account-link").href).toBe("/dashboard");
+});

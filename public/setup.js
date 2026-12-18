@@ -32,6 +32,24 @@ export function initializeGuestSetup(document, environment=window) {
   const signInLink=document.getElementById('setup-signin-link');
   let selectedProvider=new URLSearchParams(environment.location.search).get('provider');
   if (!SETUP_PROVIDER_IDS.includes(selectedProvider)) selectedProvider=null;
+  // Keep campaign context on first-party pages only. Never nest it in auth callbacks.
+  const query = new URLSearchParams(environment.location.search);
+  const campaign = new URLSearchParams();
+  for (const field of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','ref']) {
+    const values = query.getAll(field);
+    if (values.length === 1 && values[0].trim() && values[0].length <= 500) {
+      campaign.set(field, values[0].trim());
+    }
+  }
+  function updateAccountLinks() {
+    const next = encodeURIComponent(setupReturnPath(selectedProvider));
+    const suffix = campaign.size ? '&' + campaign : '';
+    passwordLink.href = '/login.html?mode=signup&next=' + next + suffix;
+    signInLink.href = '/login.html?next=' + next + suffix;
+    document.getElementById('setup-create').href = passwordLink.href;
+    document.getElementById('setup-signin').href = signInLink.href;
+  }
+  updateAccountLinks();
   let lastTrigger=null, generation=0, busy=false, clientPromise;
   function showMessage(text) { message.textContent=text; message.hidden=false; }
   function setBusy(value) { busy=value;google.disabled=value;emailButton.disabled=value;email.disabled=value;dialog.setAttribute('aria-busy',String(value)); }
@@ -45,11 +63,9 @@ export function initializeGuestSetup(document, environment=window) {
     const name = trigger.closest('[data-provider]').querySelector('h2').textContent;
     document.getElementById('setup-auth-detail').textContent =
       'No card required. After signing in, you can connect ' + name + '.';
-    const next = encodeURIComponent(setupReturnPath(selectedProvider));
-    passwordLink.href = '/login.html?mode=signup&next=' + next;
-    signInLink.href = '/login.html?next=' + next;
-    // Provider names are public routing context, not identity or account data.
-    environment.history.replaceState(null,'',setupReturnPath(selectedProvider));
+    updateAccountLinks();
+    const path = setupReturnPath(selectedProvider) + (campaign.size ? '&' + campaign : '');
+    environment.history.replaceState(null,'',path);
     if(typeof dialog.showModal==='function') dialog.showModal();
     else environment.location.assign(passwordLink.href);
   }

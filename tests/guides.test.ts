@@ -70,3 +70,19 @@ describe("guides", () => {
     expect(slugs).not.toContain("claude-linkedin");
   });
 });
+
+describe("guide pages use the Inked palette", () => {
+  it("loads inked-pages.css and no legacy theme on every guide", async () => {
+    const { readdirSync, readFileSync } = await import("node:fs");
+    const dir = new URL("../public/guides/", import.meta.url);
+    const files = readdirSync(dir).filter((file) => file.endsWith(".html"));
+    expect(files.length).toBeGreaterThan(20);
+    for (const file of files) {
+      const html = readFileSync(new URL(file, dir), "utf8");
+      expect(html, file).toContain('href="/inked-pages.css?v=20261104"');
+      expect(html, file).toContain('class="trust-page guide-page inked sf-editorial sf-guide"');
+      expect(html, file).not.toContain('href="/brand.css"');
+      expect(html, file).not.toContain('src="/theme.js"');
+    }
+  });
+});

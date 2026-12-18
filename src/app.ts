@@ -965,7 +965,16 @@ export function createApp(options: CreateAppOptions) {
       res.redirect(302, "/dashboard/setup");
     } catch (err) { next(err); }
   });
-  app.get("/start", (_req, res) => res.redirect(302, "/dashboard/setup"));
+  app.get("/start", (req, res) => {
+    const campaign = new URLSearchParams();
+    for (const field of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref"]) {
+      const value = req.query[field];
+      if (typeof value === "string" && value.trim() && value.length <= 500) {
+        campaign.set(field, value.trim());
+      }
+    }
+    res.redirect(302, "/dashboard/setup" + (campaign.size ? "?" + campaign : ""));
+  });
   app.get(["/dashboard/setup", "/dashboard/setup/"], async (req, res, next) => {
     try {
       const token = cookieValue(req, DASHBOARD_SESSION_COOKIE);

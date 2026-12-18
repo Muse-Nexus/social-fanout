@@ -40,7 +40,7 @@ async function browser(search: string, signedIn = false) {
     document, storage, storage, { replaceState() {} },
     (text: string) => Buffer.from(text, "base64").toString(), { createClient: () => ({ auth }) },
   );
-  return { get, saved, document, location, calls, async trigger(id: string, event = "click") {
+  return { auth, get, saved, document, location, calls, async trigger(id: string, event = "click") {
     const handler = events.get(id + ":" + event);
     expect(handler).toBeDefined();
     await handler!({ preventDefault() {} });
@@ -65,7 +65,7 @@ describe("authentication continuity through the shipped login module", () => {
     } }]);
     expect(page.location.href).toBe("");
     expect(page.saved.has("spa_sb_token")).toBe(false);
-    expect(page.get("msg-success").textContent).toContain("confirmation link returns you to your setup");
+    expect(page.get("msg-success").textContent).toContain(destination.startsWith("/signup") ? "review Pro" : "confirmation link returns you to your setup");
     const verified = await browser("?next=" + encodeURIComponent(destination), true);
     expect(verified.location.href).toBe(destination);
     expect(verified.saved.get("spa_sb_token")).toBe(jwt);
@@ -116,4 +116,33 @@ it('returns an existing Google sign-in to the owner gate without granting owner 
   expect(returned.location.href).toBe(ownerNext);
   expect(returned.calls).toEqual([]);
   expect(returned.document.cookie).not.toContain('__Host-socialfanout_owner');
+});
+
+it("keeps the paid review distinct from trial and shows destination context", async () => {
+  const paid = await browser("?next=" + encodeURIComponent(annualNext));
+  expect(paid.get("card-tagline").textContent).toContain("review Pro yearly");
+  expect(paid.get("footer-link").textContent).toBe("Create account");
+  const signup = await browser(new URL(paid.get("footer-link").href, paid.location.origin).search);
+  expect(signup.get("card-tagline").textContent).toContain("review Pro yearly");
+  expect(signup.get("card-tagline").textContent).not.toContain("trial");
+  const guest = await browser("?mode=signup&next=" + encodeURIComponent(selectedNetwork));
+  expect(guest.get("card-tagline").textContent).toContain("Instagram");
+  expect(guest.get("card-tagline").textContent).toContain("7-day trial");
+});
+
+it("blocks repeated and competing auth requests and unlocks on network failure", async () => {
+  const page = await browser("");
+  page.get("email").value = "fixture@example.test";
+  const first = page.trigger("btn-magic");
+  expect(page.get("btn-google").disabled).toBe(true);
+  await Promise.all([first, page.trigger("btn-magic"), page.trigger("btn-reset"), page.trigger("login-form", "submit")]);
+  expect(page.calls.map(c => c.method)).toEqual(["signInWithOtp"]);
+  page.auth.signInWithOtp = async () => { throw new Error("internal fixture"); };
+  await page.trigger("btn-magic");
+  expect(page.get("msg-error").textContent).toContain("try again");
+  for (const button of ["btn-login", "btn-magic", "btn-google", "btn-reset"]) {
+    expect(page.get(button).disabled).toBe(false);
+  }
+  await page.trigger("btn-reset");
+  expect(page.calls.at(-1)?.method).toBe("resetPasswordForEmail");
 });

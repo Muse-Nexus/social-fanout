@@ -187,6 +187,7 @@
         border: none;
         transition: all 0.15s;
       }
+      #publishing-key-retry[hidden],
       #dashboard-session-notice[hidden],
       #dashboard-session-draft-error[hidden],
       #dashboard-session-draft-copy[hidden],
@@ -3051,7 +3052,7 @@
                 >
                   <option value="">Loading your keys…</option>
                 </select>
-                <div class="publishing-key-summary" id="publishing-key-summary" aria-live="polite">
+                <div class="publishing-key-summary" id="publishing-key-summary" aria-live="polite" tabindex="-1">
                   Loading publishing setup…
                 </div>
                 <div
@@ -3080,6 +3081,16 @@
               </button>
               <button class="btn" type="button" onclick="selectSection('keys')">
                 Key settings
+              </button>
+              <button
+                class="btn btn-primary"
+                type="button"
+                id="publishing-key-retry"
+                aria-describedby="publishing-key-capacity"
+                onclick="retrySetup()"
+                hidden
+              >
+                Retry setup
               </button>
             </div>
             <div class="key-meta" id="publishing-key-capacity" role="status" style="margin-top:8px">
@@ -3602,6 +3613,7 @@
       let dashboardKeys = [];
       let dashboardKeyLimit = null;
       let dashboardKeyInventoryReady = false;
+      let dashboardKeyInventoryError = "";
       let accountInventoryRequest = 0;
       let accountInventoryLoading = true;
       let postInventoryRequest = 0;
@@ -4423,7 +4435,7 @@
         );
       }
 
-      function renderKeyCapacity() {
+      function renderKeyCapacity(error = "") {
         const full = keyCreationLimitReached();
         const count = dashboardKeyLimit === null
           ? dashboardKeys.length + " active keys."
@@ -4435,7 +4447,7 @@
             : " New keys start without connections.");
         for (const id of ["publishing-key-capacity", "key-settings-capacity"]) {
           const hint = document.getElementById(id);
-          if (hint) hint.textContent = message;
+          if (hint) hint.textContent = error || message;
         }
         const locked = Boolean(
           publishingKeySwitchPending || publishingKeyCreationPending || pendingOAuthKey,
@@ -4454,7 +4466,7 @@
       }
 
       function renderPublishingKeyControl() {
-        renderKeyCapacity();
+        renderKeyCapacity(dashboardKeyInventoryError);
         const select = document.getElementById("publishing-key-select");
         const summary = document.getElementById("publishing-key-summary");
         const state = document.getElementById("publishing-key-state");
@@ -4504,7 +4516,7 @@
         if (!optionRows.length) {
           optionRows.push({
             value: "",
-            label: "No keys yet — create one below",
+            label: dashboardKeyInventoryError ? "Keys unavailable" : "No keys yet — create one below",
             selected: true,
             disabled: true,
           });
@@ -4526,6 +4538,9 @@
           summary.textContent =
             "Pasted key selected · connections below follow it. The secret remains masked here.";
           state.textContent = "Selected";
+        } else if (!dashboardKeys.length && dashboardKeyInventoryError) {
+          summary.textContent = "Retry setup to check your publishing keys.";
+          state.textContent = "Unavailable";
         } else if (!dashboardKeys.length) {
           summary.textContent = "Create your first key here. It will be selected automatically.";
           state.textContent = "No key";
@@ -4547,6 +4562,11 @@
               ? " · Finish the open connection before switching keys"
               : "");
           state.textContent = "Selected";
+        }
+        const retry = document.getElementById("publishing-key-retry");
+        if (retry) {
+          if (!dashboardKeyInventoryError && document.activeElement === retry) summary.focus();
+          retry.hidden = !dashboardKeyInventoryError;
         }
         const scopeName = selectedKey?.name || (pastedKey ? "Pasted key" : "your selected key");
         if (scope) scope.textContent = scopeName;
@@ -4735,7 +4755,7 @@
         const show =
           typeof force === "boolean" ? force : !form.classList.contains("show");
         if (show && (!dashboardKeyInventoryReady || keyCreationLimitReached())) {
-          renderKeyCapacity();
+          renderKeyCapacity(dashboardKeyInventoryError);
           return;
         }
         form.classList.toggle("show", show);
@@ -6167,13 +6187,14 @@
         return created;
       }
 
-      async function loadKeys() {
+      async function loadKeys(cache) {
         const revision = selectedKeyRevision;
         const requestId = ++keyInventoryRequest;
         const requestedKey = activeKey;
         const el = document.getElementById("keys-list");
         const sb = localStorage.getItem("spa_sb_token");
         if (!sb && !activeKey) {
+          dashboardKeyInventoryError = "";
           dashboardKeyInventoryReady = false;
           dashboardKeyLimit = null;
           renderPublishingKeyControl();
@@ -6189,6 +6210,7 @@
             sb
               ? { Authorization: "Bearer " + sb }
               : keyAuthHeaders(),
+            cache,
           );
           if (
             revision !== selectedKeyRevision ||
@@ -6208,6 +6230,9 @@
           const validLimit = Number.isInteger(d.keyLimit) && d.keyLimit > 0;
           dashboardKeyLimit = validLimit ? d.keyLimit : null;
           dashboardKeyInventoryReady = validLimit || d.keyLimit === null;
+          dashboardKeyInventoryError = dashboardKeyInventoryReady
+            ? ""
+            : "We couldn’t load your key limit. Try again to continue.";
           const storedId = activeKey.startsWith("id:")
             ? activeKey.slice(3)
             : "";
@@ -6221,6 +6246,7 @@
             localStorage.removeItem("spa_key");
             resetSelectedKeyUiState();
             await autoSelectKeyIfNeeded({ force: true });
+            if (requestId !== keyInventoryRequest) return;
             recoveredStaleSelection = true;
           }
           normalizeActiveOwnedKey(keys);
@@ -6303,8 +6329,23 @@
           dashboardKeys = [];
           dashboardKeyLimit = null;
           dashboardKeyInventoryReady = false;
+          dashboardKeyInventoryError = "We couldn’t load your publishing keys. Try again to continue.";
           renderPublishingKeyControl();
           el.innerHTML = '<div class="empty">Failed to load</div>';
+        }
+      }
+
+      async function retrySetup() {
+        const retry = document.getElementById("publishing-key-retry");
+        if (!retry || retry.hidden || retry.getAttribute("aria-disabled") === "true") return;
+        // Keep keyboard focus on a failed retry. Only loadKeys can start first-key creation.
+        retry.setAttribute("aria-disabled", "true");
+        retry.textContent = "Checking keys…";
+        try {
+          await loadKeys("no-store");
+        } finally {
+          retry.setAttribute("aria-disabled", "false");
+          retry.textContent = "Retry setup";
         }
       }
 
