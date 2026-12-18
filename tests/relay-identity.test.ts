@@ -21,7 +21,7 @@ const pins: Record<string, string[]> = {
     "f7df3c531c8e5a9db45408d7ea4bcffd4aa4c59b3cfe617c754610d901f2a32f"
   ],
   "public/login.html": [
-    "7d81c9c0c8d739efc5f10ff71ad2330b4d6f7a7243d70474a1940cdccc5f84db"
+    "f2bfaf934c456dac6ed26862148698924421249795de448e58f6e9bb32979885"
   ],
   "public/oauth/consent.html": [
     "87a3ede582e9f895660ff0809e6606733d659fd479da443c1cd533a8c20cad5f"

@@ -12,6 +12,10 @@ describe("key delivery onboarding", () => {
       trialExpiresAt: "2026-08-03T00:00:00.000Z",
     });
     const both = `${rendered.text}\n${rendered.html}`;
+    // A new account's key is on the 7-day trial, so the email must not call it Free.
+    expect(rendered.subject).toBe("Your Social Fanout trial API key");
+    expect(rendered.text).toContain("Your trial API key (Default):");
+    expect(both).not.toMatch(/Free<\/strong> API key|Your Free API key/);
 
     expect(rendered.text).toContain(
       "Your 7-day trial is live: every available destination, comments and messages, and up to 300 posts through",
@@ -53,6 +57,7 @@ describe("key delivery onboarding", () => {
       plan: "builder",
     });
 
+    expect(rendered.subject).toBe("Your Social Fanout Builder API key");
     expect(rendered.text).not.toContain("RIDEORDIE");
     expect(rendered.text).not.toContain("ref=g1-welcome");
     expect(rendered.html).not.toContain("keep going with Builder for $5.99/month");

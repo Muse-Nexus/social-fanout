@@ -600,6 +600,24 @@
       // script runs, so a mail scanner that only fetches the link cannot use it up.
       const emailTokenHash = params.get("token_hash");
       if (
+        MODE === "recovery" &&
+        emailTokenHash &&
+        /^[A-Za-z0-9_-]{16,256}$/.test(emailTokenHash)
+      ) {
+        // A password-reset link: verify it, then stay here so the person can
+        // choose a new password. The token is dropped from the address bar.
+        const { data, error } = await supabase.auth.verifyOtp({
+          token_hash: emailTokenHash,
+          type: "recovery",
+        });
+        if (error || !data?.session) {
+          showError(
+            "This reset link has expired or was already used. Ask for a new one from the sign-in page.",
+          );
+        } else {
+          window.history.replaceState(null, "", "/login.html?mode=recovery");
+        }
+      } else if (
         MODE !== "recovery" &&
         emailTokenHash &&
         /^[A-Za-z0-9_-]{16,256}$/.test(emailTokenHash)

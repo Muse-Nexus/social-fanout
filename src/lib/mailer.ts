@@ -122,17 +122,20 @@ export type KeyDeliveryEmail = {
 export function renderKeyDeliveryEmail(
   delivery: KeyDeliveryEmail,
 ): { subject: string; html: string; text: string } {
-  const subject = `Your Social Fanout ${capitalize(delivery.plan)} API key`;
   const dashboardUrl = delivery.dashboardUrl ?? "https://socialfanout.com/dashboard";
   const trialEnd = readableDate(delivery.trialExpiresAt);
   const hasReverseTrial = delivery.plan === "free" && Boolean(trialEnd);
+  // A new account's key is on the 7-day trial, so call it that; "Free" here
+  // contradicted the signup page's promise.
+  const keyLabel = hasReverseTrial ? "trial" : capitalize(delivery.plan);
+  const subject = `Your Social Fanout ${keyLabel} API key`;
   const builderPrice = formatUsd(BUILDER_LIST_PRICE_CENTS);
   const proPrice = formatUsd(PRO_LIST_PRICE_CENTS);
   const plansUrl = "https://socialfanout.com/signup?ref=g1-welcome";
   const text = [
     `Welcome to Social Fanout.`,
     ``,
-    `Your ${capitalize(delivery.plan)} API key (${delivery.keyName}):`,
+    `Your ${keyLabel} API key (${delivery.keyName}):`,
     ``,
     `    ${delivery.apiKey}`,
     ``,
@@ -168,7 +171,7 @@ export function renderKeyDeliveryEmail(
   <div style="max-width:600px;margin:0 auto;background:#202827;border:1px solid rgba(247,242,236,.14);border-radius:16px;padding:32px;">
     <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#2fb7a8;margin-bottom:10px;">One request. Multiple native receipts.</div>
     <h1 style="font-size:24px;margin:0 0 16px 0;">Welcome to Social<span style="color:#ff6f61">Fanout</span></h1>
-    <p style="margin:0 0 16px 0;color:#d8d2ca;">Your <strong style="color:#f7f2ec">${escapeHtml(capitalize(delivery.plan))}</strong> API key (<code>${escapeHtml(delivery.keyName)}</code>):</p>
+    <p style="margin:0 0 16px 0;color:#d8d2ca;">Your <strong style="color:#f7f2ec">${escapeHtml(keyLabel)}</strong> API key (<code>${escapeHtml(delivery.keyName)}</code>):</p>
     <pre style="background:#18201f;color:#75d8cf;padding:16px;border:1px solid rgba(47,183,168,.35);border-radius:10px;overflow-x:auto;font-size:13px;"><code>${escapeHtml(delivery.apiKey)}</code></pre>
     <p style="margin:16px 0;color:#d8d2ca;font-size:14px;"><strong style="color:#f7f2ec">Save it now.</strong> We hash keys at rest and cannot show this again. Lose it and you'll need to mint a new one.</p>
     ${

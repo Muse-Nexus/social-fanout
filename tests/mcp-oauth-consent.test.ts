@@ -406,6 +406,9 @@ describe("server-owned MCP OAuth consent", () => {
     expect(login).toContain("token_hash: emailTokenHash");
     expect(login).toContain("if (url.origin !== window.location.origin) return null;");
     expect(login).toContain('/^[A-Za-z0-9_-]{16,256}$/.test(emailTokenHash)');
+    // A password-reset link verifies as a recovery token and stays on the page.
+    expect(login).toContain('type: "recovery",');
+    expect(login).toContain('window.history.replaceState(null, "", "/login.html?mode=recovery");');
     expect(consent).not.toContain("getAuthorizationDetails(");
     expect(consent).not.toContain("approveAuthorization(");
     expect(consent).not.toContain("denyAuthorization(");
